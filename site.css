@@ -41,6 +41,45 @@ nav a:hover{color:var(--text);background:var(--line)}
 .moon,:root[data-theme="dark"] .sun{display:block}.sun,:root[data-theme="dark"] .moon{display:none}
 .menu-btn{display:none}
 
+/* Full-width hero + featured backdrop */
+.hero-featured-zone{
+  position:relative;
+  isolation:isolate;
+  margin:0 -24px;
+  padding:0 24px 32px;
+  color:#fff;
+}
+.hero-featured-zone::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:100vw;
+  transform:translateX(-50%);
+  background:#17152b;
+}
+.hero-featured-zone .intro p{color:rgba(255,255,255,.76)}
+.hero-featured-zone #today{color:#b8adff}
+/* Keep the Featured panel white in light mode */
+.hero-featured-zone #featured{
+  color:#0c0d10;
+  background:#fff;
+  border-color:rgba(12,13,16,.08);
+  box-shadow:0 1px 2px rgba(16,18,27,.04),0 18px 44px -26px rgba(16,18,27,.18);
+}
+:root[data-theme="dark"] .hero-featured-zone{color:#17152b}
+:root[data-theme="dark"] .hero-featured-zone::before{background:#f0edff}
+:root[data-theme="dark"] .hero-featured-zone .intro p{color:#625d78}
+:root[data-theme="dark"] .hero-featured-zone #today{color:#7257e8}
+:root[data-theme="dark"] .hero-featured-zone #featured{
+  color:var(--text);
+  background:var(--frost);
+  border-color:var(--line);
+  box-shadow:var(--shadow),var(--edge);
+}
+
 /* intro */
 .intro{padding:64px 0 34px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .intro h1{font-size:clamp(34px,5vw,56px);font-weight:300;letter-spacing:-.035em;line-height:1.1;max-width:700px}
@@ -151,6 +190,7 @@ dialog::backdrop{background:rgba(5,6,10,.35);-webkit-backdrop-filter:blur(8px);b
 }
 @media(max-width:760px){
   .wrap{padding:0 16px}
+  .hero-featured-zone{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
   .bar{gap:10px;padding-left:18px;position:relative}
   .menu-btn{display:grid}
   nav{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;padding:10px;border-radius:20px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow)}

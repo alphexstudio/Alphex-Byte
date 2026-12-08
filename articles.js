@@ -47,7 +47,7 @@ const ARTICLES = [
     summary: 'OpenAI, Nvidia, Microsoft and Notion back Interoperable Context to make AI agent skills, instructions and documents easier to share across platforms.',
     image: 'images/ai-agent-interoperability-openai-nvidia-microsoft/cover.png',
     featured: false,
-    trending: 2
+    trending: 5
   },
   {
     slug: 'nothing-ear-note-ai-earbuds-launch',
@@ -68,7 +68,7 @@ const ARTICLES = [
     summary: 'Explore 10 leading AI LLM models in 2026, including Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Mistral, Qwen and GLM. Compare their capabilities and use cases.',
     image: 'images/best-ai-llm-models-2026/cover.png',
     featured: false,
-    trending: 5
+    trending: 6
   },
   {
     slug: 'samsung-dram-price-hike-2026',
@@ -78,6 +78,16 @@ const ARTICLES = [
     summary: 'Samsung has reportedly raised major DRAM contract prices by around 20% in Q4 2026. Here’s why AI demand is tightening memory supply and what it could mean for smartphone and laptop buyers in India.',
     image: 'images/samsung-dram-price-hike-2026/cover.png',
     featured: true,
-    trending: 4
+    trending: 3
+  },
+  {
+    slug: 'aws-sagemaker-hyperpod-studio-update',
+    date: '2026-12-08',
+    category: 'AI',
+    title: 'Amazon Brings AI Training, Model Deployment and Monitoring to SageMaker Studio',
+    summary: 'AWS is expanding SageMaker HyperPod capabilities in SageMaker Studio, bringing distributed AI training, model deployment and workload monitoring into a more unified developer experience.',
+    image: 'images/aws-sagemaker-hyperpod-studio-update/cover.png',
+    featured: false,
+    trending: 2
   }
 ];

@@ -89,5 +89,15 @@ const ARTICLES = [
     image: 'images/aws-sagemaker-hyperpod-studio-update/cover.png',
     featured: false,
     trending: 2
+  },
+  {
+    slug: 'huawei-december-10-global-product-launch',
+    date: '2026-12-08',
+    category: 'Gadgets',
+    title: 'Huawei’s December 10 Launch: Pura X Max Foldable, WATCH Air and 6 More Products',
+    summary: 'Huawei is preparing to introduce eight products globally, including the Pura X Max foldable, ultra-thin WATCH Air, FreeBuds 7, new FreeClip earbuds, a tablet and a Wi-Fi mesh router.',
+    image: 'images/huawei-december-10-global-product-launch/cover.png',
+    featured: true,
+    launch: true
   }
 ];

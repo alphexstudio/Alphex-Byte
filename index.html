@@ -448,21 +448,20 @@ const slugify = s =>
 /* ARTICLES comes from articles.js */
 
 /* Sort newest dates first.
-   For articles published on the same date,
-   lower trending numbers appear first. */
+   For articles published on the same date, the one added LOWER in
+   articles.js (the newest entry) appears first. 'trending' does not affect
+   this order; it only controls the Trending box. */
 
 /* if articles.js is missing or fails, the page still works (theme, menu, search) with no stories */
 const POSTS = [...(typeof ARTICLES !== 'undefined' ? ARTICLES : [])]
-  .sort((a, b) => {
-    const dateCompare = b.date.localeCompare(a.date);
-
-    if (dateCompare !== 0) {
-      return dateCompare;
-    }
-
-    return (a.trending || 999) - (b.trending || 999);
+  .map((a, i) => ({ a, i }))
+  .sort((x, y) => {
+    const dx = Date.parse(x.a.date) || 0;
+    const dy = Date.parse(y.a.date) || 0;
+    if (dy !== dx) return dy - dx;   // newest date first
+    return y.i - x.i;                // same date: later entry in articles.js first
   })
-  .map((a, id) => ({
+  .map(({ a }, id) => ({
     ...a,
     id,
     slug: a.slug || slugify(a.title),

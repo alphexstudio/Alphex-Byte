@@ -21,7 +21,7 @@ const ARTICLES = [
   {
     slug: 'motorola-signature-27-india-launch',
     date: '2026-12-08',
-    category: 'Gadgets',
+    category: 'Tech' 'mobile',
     title: 'Motorola Signature 27 Is Coming to India: 200MP Camera, 7,000mAh Battery and More!',
     summary: 'Motorola Signature 27 arrives in India on December 9 with a 200MP periscope camera, 7,000mAh battery and Snapdragon flagship processor. Here are the key features.',
     image: 'images/motorola-signature-27-india-launch/cover.jpg',

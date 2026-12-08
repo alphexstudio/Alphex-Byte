@@ -24,7 +24,7 @@ const ARTICLES = [
     category: 'Tech',
     title: 'Motorola Signature 27 Is Coming to India: 200MP Camera, 7,000mAh Battery and More!',
     summary: 'Motorola Signature 27 arrives in India on December 9 with a 200MP periscope camera, 7,000mAh battery and Snapdragon flagship processor. Here are the key features.',
-    image: 'images/motorola-signature-27-india-launch/cover.jpg',
+    image: 'images/motorola-signature-27-india-launch/cover.png',
     featured: true,
     trending: 1
   }

@@ -25,8 +25,8 @@ const ARTICLES = [
     title: 'Motorola Signature 27 Is Coming to India: 200MP Camera, 7,000mAh Battery and More!',
     summary: 'Motorola Signature 27 arrives in India on December 9 with a 200MP periscope camera, 7,000mAh battery and Snapdragon flagship processor. Here are the key features.',
     image: 'images/motorola-signature-27-india-launch/cover.png',
-    featured: true,
-    trending: 1
+    featured: false,
+    trending: 3
   },
   {
     slug: 'ai-agent-interoperability-openai-nvidia-microsoft',
@@ -45,7 +45,7 @@ const ARTICLES = [
   title: 'Nothing Ear (note): AI Earbuds That Record and Summarise Conversations',
   summary: 'Nothing Ear (note) combines wireless earbuds with an AI recording case, cloud transcription and meeting summaries. Here’s how it works.',
   image: 'images/nothing-ear-note-ai-earbuds-launch/cover.png',
-  featured: false,
-  trending: 3
+  featured: true,
+  trending: 1
 }
 ];

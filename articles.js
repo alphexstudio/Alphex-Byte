@@ -1,17 +1,27 @@
 /* =====================================================================
    ADD YOUR DAILY ARTICLES HERE. Copy one block, edit it, save, upload.
-   The homepage sorts by date, so new articles move to the top by themselves.
+
+   ORDER: add each NEW article at the BOTTOM of the list. The homepage sorts
+   by date (newest first). For articles with the same date, the one lower in
+   this list is shown first. 'trending' does NOT affect this order.
 
    slug      REQUIRED, unique. lowercase-words-with-dashes. It becomes the page
              address (article.html?slug=your-slug) AND the file name of the
              full article: articles/your-slug.html
-   date      'YYYY-MM-DD'
+   date      'YYYY-MM-DD' (keep exactly this format, with leading zeros)
    category  'AI', 'Gadgets', 'Tech' or 'Articles'
    title     headline
    summary   one or two lines shown on cards and at the top of the article
    image     cover / thumbnail, e.g. 'images/your-slug/cover.jpg' (16:9, 1600x900)
-   featured  true puts it in Featured (the newest 3 are shown)
-   trending  1, 2, 3, 4 sets its place in Trending
+   featured  true puts it in the Featured section. Featured section shows 4
+             cards: featured articles first (newest first), then the newest
+             regular articles fill any remaining spots.
+   hero      optional. true makes it the FIRST, large Featured card (with
+             summary), even if it is older than other featured articles.
+             Use it on one article at a time.
+   launch    optional. true shows it in "Recent launches" (newest 4 are shown).
+             Leave it off for general news.
+   trending  1, 2, 3, 4 sets its place in the Trending box only
    author    optional (defaults to Alphex Byte)
    body      optional plain text for a quick text-only story (blank line = new
              paragraph). If you write articles/your-slug.html instead, leave
@@ -26,6 +36,7 @@ const ARTICLES = [
     summary: 'Motorola Signature 27 arrives in India on December 9 with a 200MP periscope camera, 7,000mAh battery and Snapdragon flagship processor. Here are the key features.',
     image: 'images/motorola-signature-27-india-launch/cover.png',
     featured: false,
+    launch: true,
     trending: 3
   },
   {
@@ -39,33 +50,34 @@ const ARTICLES = [
     trending: 2
   },
   {
-  slug: 'nothing-ear-note-ai-earbuds-launch',
-  date: '2026-12-08',
-  category: 'Gadgets',
-  title: 'Nothing Ear (note): AI Earbuds That Record and Summarise Conversations',
-  summary: 'Nothing Ear (note) combines wireless earbuds with an AI recording case, cloud transcription and meeting summaries. Here’s how it works.',
-  image: 'images/nothing-ear-note-ai-earbuds-launch/cover.png',
-  featured: true,
-  trending: 1
-},
-{
-  slug: 'best-ai-llm-models-2026',
-  date: '2026-12-08',
-  category: 'AI',
-  title: '10 Best AI LLM Models in 2026: The Top Models Compared',
-  summary: 'Explore 10 leading AI LLM models in 2026, including Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Mistral, Qwen and GLM. Compare their capabilities and use cases.',
-  image: 'images/best-ai-llm-models-2026/cover.png',
-  featured: false,
-  trending: 5
-},
-{
-  slug: 'samsung-dram-price-hike-2026',
-  date: '2026-12-08',
-  category: 'Tech',
-  title: 'Samsung Reportedly Raises DRAM Prices by 20%: Will Smartphones and Laptops Get More Expensive?',
-  summary: 'Samsung has reportedly raised major DRAM contract prices by around 20% in Q4 2026. Here’s why AI demand is tightening memory supply and what it could mean for smartphone and laptop buyers in India.',
-  image: 'images/samsung-dram-price-hike-2026/cover.png',
-  featured: true,
-  trending: 4
-},
+    slug: 'nothing-ear-note-ai-earbuds-launch',
+    date: '2026-12-08',
+    category: 'Gadgets',
+    title: 'Nothing Ear (note): AI Earbuds That Record and Summarise Conversations',
+    summary: 'Nothing Ear (note) combines wireless earbuds with an AI recording case, cloud transcription and meeting summaries. Here’s how it works.',
+    image: 'images/nothing-ear-note-ai-earbuds-launch/cover.png',
+    featured: true,
+    launch: true,
+    trending: 1
+  },
+  {
+    slug: 'best-ai-llm-models-2026',
+    date: '2026-12-08',
+    category: 'AI',
+    title: '10 Best AI LLM Models in 2026: The Top Models Compared',
+    summary: 'Explore 10 leading AI LLM models in 2026, including Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Mistral, Qwen and GLM. Compare their capabilities and use cases.',
+    image: 'images/best-ai-llm-models-2026/cover.png',
+    featured: false,
+    trending: 5
+  },
+  {
+    slug: 'samsung-dram-price-hike-2026',
+    date: '2026-12-08',
+    category: 'Tech',
+    title: 'Samsung Reportedly Raises DRAM Prices by 20%: Will Smartphones and Laptops Get More Expensive?',
+    summary: 'Samsung has reportedly raised major DRAM contract prices by around 20% in Q4 2026. Here’s why AI demand is tightening memory supply and what it could mean for smartphone and laptop buyers in India.',
+    image: 'images/samsung-dram-price-hike-2026/cover.png',
+    featured: true,
+    trending: 4
+  }
 ];

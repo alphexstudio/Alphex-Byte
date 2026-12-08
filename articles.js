@@ -29,16 +29,6 @@ const ARTICLES = [
     trending: 3
   },
   {
-  slug: 'samsung-dram-price-hike-2026',
-  date: '2026-12-08',
-  category: 'Tech',
-  title: 'Samsung Reportedly Raises DRAM Prices by 20%: Will Smartphones and Laptops Get More Expensive?',
-  summary: 'Samsung has reportedly raised major DRAM contract prices by around 20% in Q4 2026. Here’s why AI demand is tightening memory supply and what it could mean for smartphone and laptop buyers in India.',
-  image: 'images/samsung-dram-price-hike-2026/cover.png',
-  featured: true,
-  trending: 4
-},
-  {
     slug: 'ai-agent-interoperability-openai-nvidia-microsoft',
     date: '2026-12-08',
     category: 'AI',
@@ -67,5 +57,15 @@ const ARTICLES = [
   image: 'images/best-ai-llm-models-2026/cover.png',
   featured: false,
   trending: 5
-}
+},
+{
+  slug: 'samsung-dram-price-hike-2026',
+  date: '2026-12-08',
+  category: 'Tech',
+  title: 'Samsung Reportedly Raises DRAM Prices by 20%: Will Smartphones and Laptops Get More Expensive?',
+  summary: 'Samsung has reportedly raised major DRAM contract prices by around 20% in Q4 2026. Here’s why AI demand is tightening memory supply and what it could mean for smartphone and laptop buyers in India.',
+  image: 'images/samsung-dram-price-hike-2026/cover.png',
+  featured: true,
+  trending: 4
+},
 ];

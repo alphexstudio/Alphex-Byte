@@ -37,5 +37,15 @@ const ARTICLES = [
     image: 'images/ai-agent-interoperability-openai-nvidia-microsoft/cover.png',
     featured: false,
     trending: 2
-  }
+  },
+  {
+  slug: 'nothing-ear-note-ai-earbuds-launch',
+  date: '2026-12-08',
+  category: 'Gadgets',
+  title: 'Nothing Ear (note): AI Earbuds That Record and Summarise Conversations',
+  summary: 'Nothing Ear (note) combines wireless earbuds with an AI recording case, cloud transcription and meeting summaries. Here’s how it works.',
+  image: 'images/nothing-ear-note-ai-earbuds-launch/cover.png',
+  featured: false,
+  trending: 3
+}
 ];

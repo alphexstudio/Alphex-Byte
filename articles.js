@@ -35,7 +35,7 @@ const ARTICLES = [
     title: 'OpenAI, Nvidia and Microsoft Want AI Agents to Work Together — Here’s What’s Changing',
     summary: 'OpenAI, Nvidia, Microsoft and Notion back Interoperable Context to make AI agent skills, instructions and documents easier to share across platforms.',
     image: 'images/ai-agent-interoperability-openai-nvidia-microsoft/cover.png',
-    featured: true,
+    featured: false,
     trending: 2
   },
   {

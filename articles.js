@@ -18,9 +18,14 @@
              this out.
    ===================================================================== */
 const ARTICLES = [
-  /* Copy the block below, remove the comment marks, and edit it.
-  {slug:'my-first-story', date:'2026-12-09', category:'AI',
-   title:'Your headline', summary:'One or two lines on why it matters.',
-   image:'images/my-first-story/cover.jpg', featured:true, trending:1},
-  */
+  {
+    slug: 'motorola-signature-27-india-launch',
+    date: '2026-12-08',
+    category: 'Gadgets',
+    title: 'Motorola Signature 27 Is Coming to India: 200MP Camera, 7,000mAh Battery and More!',
+    summary: 'Motorola Signature 27 arrives in India on December 9 with a 200MP periscope camera, 7,000mAh battery and Snapdragon flagship processor. Here are the key features.',
+    image: 'images/motorola-signature-27-india-launch/cover.jpg',
+    featured: true,
+    trending: 1
+  }
 ];

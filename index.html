@@ -37,17 +37,15 @@
 </header>
 
 <main class="wrap" id="top">
-  <div class="hero-featured-zone">
-    <div class="intro">
-      <h1><span id="today"></span>Technology, explained <b>byte by byte.</b></h1>
-      <p>Daily tech news, gadget launches and AI.</p>
-    </div>
-
-    <section id="featured" class="block frost" style="margin-top:0" aria-label="Featured posts">
-      <div class="head"><h2>Featured</h2></div>
-      <div class="featured" id="featGrid"></div>
-    </section>
+  <div class="intro">
+    <h1><span id="today"></span>Technology, explained <b>byte by byte.</b></h1>
+    <p>Daily tech news, gadget launches and AI.</p>
   </div>
+
+  <section id="featured" class="block frost" style="margin-top:0" aria-label="Featured posts">
+    <div class="head"><h2>Featured</h2></div>
+    <div class="featured" id="featGrid"></div>
+  </section>
 
   <section class="block frost reveal" aria-label="Recent posts">
     <div class="head"><h2>Recent posts</h2><a href="#latest">View the full feed →</a></div>
@@ -63,7 +61,7 @@
         <button class="more frost" id="more">Load more</button>
       </div>
       <aside class="rail">
-        <div class="panel frost" id="gadgets"><h2>Gadget launches</h2><div id="launches"></div></div>
+        <div class="panel frost" id="gadgets"><h2>Recent launches</h2><div id="launches"></div></div>
         <div class="panel frost"><h2>Trending</h2><div id="trending"></div></div>
       </aside>
     </div>
@@ -109,7 +107,7 @@
 <script src="site.js"></script>
 <script>
 /* Homepage sections. Articles come from articles.js, helpers from site.js */
-const FEATURED = POSTS.filter(p=>p.featured).slice(0,3);
+const FEATURED = [...POSTS.filter(p=>p.featured),...POSTS.filter(p=>!p.featured)].slice(0,3);
 const REST = POSTS.filter(p=>!FEATURED.includes(p));
 
 const EMPTY = t => `<p class="empty">${t}</p>`;
@@ -128,7 +126,7 @@ fillSection('#recentGrid', recent, recent.map(card).join(''));
 fillSection('#aiGrid', aiList, aiList.map(card).join(''), '#ai');
 
 const mini = (p,lead,sub) => `<a class="post mini" href="${link(p)}">${lead}<span><h3>${esc(p.title)}</h3><span class="meta">${sub}</span></span></a>`;
-const gad = POSTS.filter(p=>['Gadgets','Tech'].includes(p.cat)).slice(0,4);
+const gad = POSTS.filter(p => ['Gadgets', 'Tech'].includes(p.cat)).slice(0,4);
 const trend = POSTS.filter(p=>p.trending).sort((a,b)=>a.trending-b.trending).slice(0,4);
 fillSection('#launches', gad, gad.map(p=>mini(p,art(p),day(p))).join(''), '#gadgets');
 fillSection('#trending', trend, trend.map((p,i)=>mini(p,`<span class="num">${i+1}</span>`,p.cat)).join(''));

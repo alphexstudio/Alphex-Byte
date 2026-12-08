@@ -1,0 +1,90 @@
+<p>Managing large AI training workloads can involve more than writing model code. Teams also need to configure compute, submit distributed jobs, deploy models and investigate failures across complex infrastructure. Amazon Web Services (AWS) is bringing more of that work into one place with new Amazon SageMaker Studio capabilities for SageMaker HyperPod clusters that use Amazon Elastic Kubernetes Service (Amazon EKS).</p>
+
+<p>The update lets data scientists submit distributed PyTorch and Ray jobs, deploy models, inspect workload metrics and logs, and manage task priorities through a visual interface. The aim is simple: reduce the need to switch between command-line tools and separate AWS consoles during everyday machine learning operations.</p>
+
+<figure>
+  <img src="images/aws-sagemaker-hyperpod-studio-update/hyperpod-studio-workloads.png" alt="AI training workloads represented in a cloud machine learning workspace" width="1600" height="900">
+  <figcaption>A unified workspace can make common AI infrastructure tasks easier to manage. Conceptual illustration.</figcaption>
+</figure>
+
+<h2>What is new in Amazon SageMaker Studio?</h2>
+
+<p>Previously, submitting training jobs and deploying custom models on EKS-orchestrated HyperPod clusters could require users to write Kubernetes manifests and run kubectl commands. Troubleshooting could also mean moving between monitoring and logging tools.</p>
+
+<p>AWS is now adding form-based workflows directly to SageMaker Studio. Users can configure a job or deployment on a single page, while a live YAML preview shows the Kubernetes configuration being generated in the background. This gives teams a visual starting point without hiding the underlying configuration.</p>
+
+<h2>Distributed AI training without writing every manifest</h2>
+
+<p>The training workflow supports distributed PyTorch jobs managed by the HyperPod Training Operator, as well as Ray workloads through the KubeRay integration. Users select their cluster, open the Workloads area and create a training job using a guided form.</p>
+
+<p>The form covers job details, namespace, compute, environment and storage. Teams can specify container images, commands, environment variables and storage locations for datasets or checkpoints. A live YAML preview updates as the settings are entered, allowing users to inspect the generated configuration before submitting the job.</p>
+
+<figure>
+  <img src="images/aws-sagemaker-hyperpod-studio-update/distributed-ai-training.png" alt="GPU servers connected for distributed AI model training" width="1600" height="900">
+  <figcaption>Distributed training spreads model workloads across multiple compute resources. Conceptual illustration.</figcaption>
+</figure>
+
+<h2>Reusable compute configurations can reduce setup work</h2>
+
+<p>Another useful addition is the ability to define reusable compute configurations. These presets can capture settings such as instance type, GPU count, CPU, memory and Elastic Fabric Adapter options.</p>
+
+<p>Instead of manually entering similar resource settings for every training run or deployment, teams can select a previously prepared configuration. Users with the required permissions can create and manage these presets for use across their HyperPod cluster.</p>
+
+<h2>Model deployment gets a guided workflow</h2>
+
+<p>SageMaker Studio also provides a form-based process for deploying models on HyperPod. Available model sources include Amazon SageMaker JumpStart, registered models, deployable models, Amazon S3 paths and Amazon FSx paths.</p>
+
+<p>When a JumpStart model is selected, the interface can populate relevant container and configuration fields. For custom models, users can provide the serving framework image and startup command. They can also choose compute resources and configure a SageMaker endpoint for request routing.</p>
+
+<p>As with training jobs, the deployment form includes a live YAML preview. Once deployed, the inference service appears in the workload list, where supported lifecycle actions can be managed from Studio.</p>
+
+<figure>
+  <img src="images/aws-sagemaker-hyperpod-studio-update/model-deployment.png" alt="AI model being deployed to a cloud inference service" width="1600" height="900">
+  <figcaption>Model deployment is now part of the HyperPod workflow in SageMaker Studio. Conceptual illustration.</figcaption>
+</figure>
+
+<h2>Monitoring and troubleshooting move into Studio</h2>
+
+<p>Training failures can be difficult to diagnose when metrics, pod status and logs are spread across different tools. AWS is bringing key diagnostic information into each workload's detail page in SageMaker Studio.</p>
+
+<p>The page includes views for pods, metrics, activity, settings and workload details. Users can inspect individual pod status, review metrics collected through HyperPod Observability and Amazon Managed Service for Prometheus, and examine Kubernetes conditions, events and CloudWatch logs.</p>
+
+<p>This consolidated view can help teams understand whether a workload is still starting, has become stuck or has encountered an error—without leaving the environment where the job was submitted.</p>
+
+<figure>
+  <img src="images/aws-sagemaker-hyperpod-studio-update/hyperpod-observability.png" alt="Monitoring view showing AI workload health, metrics and logs" width="1600" height="900">
+  <figcaption>Workload details bring pod information, metrics and diagnostic activity together. Conceptual illustration.</figcaption>
+</figure>
+
+<h2>Task governance helps teams prioritise shared workloads</h2>
+
+<p>On a shared AI cluster, multiple teams may compete for the same GPU capacity. HyperPod task governance uses a priority queue powered by Kueue to help manage resource allocation across workloads.</p>
+
+<p>With the new Studio view, users can see pending training jobs and inference deployments in a unified queue. People with the appropriate task-governance permissions can change a workload's priority class directly from the interface, helping teams move more urgent jobs ahead of lower-priority work when necessary.</p>
+
+<h2>There is one important limitation</h2>
+
+<p>These new Studio workflows are designed for SageMaker HyperPod clusters that use Amazon EKS orchestration. They should not be confused with a general update for every HyperPod cluster, including clusters using Slurm orchestration.</p>
+
+<p>The EKS cluster also needs the relevant HyperPod operators and add-ons for training, inference, Ray workloads, task governance and observability. An associated SageMaker AI domain with Studio access is required as well. In other words, the visual workflow makes day-to-day operations easier, but it does not remove the need for correct cluster setup, permissions or platform expertise.</p>
+
+<h2>Why this matters for AI development</h2>
+
+<p>As AI models grow, infrastructure management becomes a major part of the development process. A team may have a strong model-training pipeline but still lose time configuring resources, coordinating shared accelerators or tracing failed jobs.</p>
+
+<p>By bringing job submission, deployment, monitoring and priority management into SageMaker Studio, AWS is trying to make the operational side of AI development more accessible to data scientists. The biggest benefit is likely for organisations already running EKS-based HyperPod clusters and looking to simplify the experience for their machine learning teams.</p>
+
+<h2>The bigger picture</h2>
+
+<p>Competition in AI infrastructure is no longer only about who offers the most powerful accelerators. Cloud platforms also need to help customers use those resources efficiently, manage workloads reliably and move models into production.</p>
+
+<p>AWS's latest SageMaker Studio update focuses on that practical layer. It does not replace Kubernetes or eliminate infrastructure work, but it gives eligible HyperPod users a more integrated way to move from distributed training to model deployment and troubleshooting.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-studio-hyperpod/">AWS What's New — SageMaker Studio training job submission and model deployment for HyperPod, November 23, 2026</a></li>
+  <li><a href="https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/">AWS Machine Learning Blog — Training, model deployment and observability capabilities for SageMaker HyperPod EKS in Studio, December 7, 2026</a></li>
+  <li><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-studio-training.html">AWS Documentation — Submitting training jobs in Studio</a></li>
+</ul>
+
+<p><strong>Reporting note:</strong> This article is an original summary based on AWS's official announcement, technical walkthrough and documentation. Availability depends on EKS orchestration, supported AWS Regions, required operators, add-ons and permissions. The images referenced above are conceptual illustrations, not screenshots of the AWS interface.</p>

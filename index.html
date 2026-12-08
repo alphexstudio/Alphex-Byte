@@ -222,10 +222,10 @@ dialog::backdrop{background:rgba(5,6,10,.35);-webkit-backdrop-filter:blur(8px);b
 .featured.none{display:block}
 
 /* ===== nav bar: navy in light mode, white in dark mode ===== */
-:root{--hero-bg:#2e2699;--card-solid:#f7f8fa}
-:root[data-theme="dark"]{--card-solid:#121214}
+:root{--hero-bg:#050507;--card-solid:#f7f8fa}
+:root[data-theme="dark"]{--hero-bg:#ffffff;--card-solid:#121214}
 
-header .bar{
+header.over-band .bar{
   color:var(--text);
   --bg:#0d0a30; --text:#fff; --muted:rgba(255,255,255,.74); --line:rgba(255,255,255,.14); --accent:#a5a0ff;
   background:var(--bg); border:1px solid rgba(255,255,255,.12); box-shadow:0 14px 34px -14px rgba(8,6,36,.8);
@@ -243,10 +243,68 @@ main.wrap{padding-top:28px}
 @media(max-width:760px){.hero-band{padding-bottom:28px}main.wrap{padding-top:18px}}
 .grid4 .empty,.grid3 .empty{grid-column:1/-1}
 .panel .empty{padding:18px 0}
+
+header .bar{transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
+header:not(.over-band) .bar{box-shadow:0 10px 30px -18px rgba(16,18,27,.35),var(--edge)}
+
+
+/* ===== ticker ===== */
+.ticker{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding:7px 8px;border-radius:99px;color:#fff;overflow:hidden;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.t-label{flex:none;display:flex;align-items:center;gap:8px;padding:6px 15px;border-radius:99px;background:#fff;color:#2e2699;font-weight:600;font-size:12.5px;letter-spacing:.02em}
+.t-label i{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.t-track{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.t-move{display:flex;width:max-content;animation:tick 40s linear infinite}
+.t-move:hover{animation-play-state:paused}
+.t-group{display:flex;gap:38px;padding-right:38px}
+.t-group a{white-space:nowrap;font-size:14px;color:rgba(255,255,255,.92);display:flex;align-items:center;gap:9px}
+.t-group a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.t-group b{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.t-track{overflow-x:auto}.t-label i{animation:none!important}}
+@media(max-width:760px){.t-label{padding:5px 11px}}
+
+
+/* ===== band: flat black in light mode, flat white in dark mode ===== */
+.hero-band{background:var(--hero-bg)}
+.hero-band .intro h1{color:#fff}.hero-band .intro p{color:rgba(255,255,255,.78)}.hero-band #today{color:#b9b4ff}
+:root[data-theme="dark"] .hero-band .intro h1{color:#0c0d10}
+:root[data-theme="dark"] .hero-band .intro p{color:#4b4f58}
+:root[data-theme="dark"] .hero-band #today{color:#4f46e5}
+header.over-band .bar{--bg:#141419;--accent:#a5a0ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px -14px rgba(0,0,0,.6)}
+
+/* ticker: flat, no glass */
+.ticker{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ticker::after{display:none}
+:root[data-theme="dark"] .ticker{background:rgba(12,13,16,.04);border-color:rgba(12,13,16,.12);color:#0c0d10}
+:root[data-theme="dark"] .t-label{background:#0c0d10;color:#fff}
+:root[data-theme="dark"] .t-group a{color:#0c0d10}
+:root[data-theme="dark"] .t-group b{background:rgba(12,13,16,.08);color:#0c0d10}
+
+/* dark mode: nav flips to white once it is over the black page */
+:root[data-theme="dark"] header:not(.over-band) .bar{
+  --bg:#fff; --text:#0c0d10; --muted:#4b4f58; --line:rgba(12,13,16,.12); --accent:#4f46e5;
+  color:var(--text); background:#fff; border:1px solid rgba(12,13,16,.06);
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.7)}
+
+/* ===== nav bar matches whatever it is touching: black over black, white over white ===== */
+:root:not([data-theme="dark"]) header.over-band .bar,
+:root[data-theme="dark"] header:not(.over-band) .bar{
+  --bg:#050507; --text:#fff; --muted:rgba(255,255,255,.74); --line:rgba(255,255,255,.14); --accent:#a5a0ff;
+  color:#fff; background:#050507; border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 12px 30px -16px rgba(0,0,0,.8)}
+:root:not([data-theme="dark"]) header:not(.over-band) .bar,
+:root[data-theme="dark"] header.over-band .bar{
+  --bg:#fff; --text:#0c0d10; --muted:#4b4f58; --line:rgba(12,13,16,.12); --accent:#4f46e5;
+  color:#0c0d10; background:#fff; border:1px solid rgba(12,13,16,.1);
+  box-shadow:0 12px 30px -18px rgba(16,18,27,.35)}
 </style>
 </head>
 <body>
-<header class="wrap">
+<header class="wrap over-band">
   <div class="bar frost">
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--text)"/><g style="fill:var(--bg)"><rect x="7" y="7" width="5" height="5" rx="1.5"/><rect x="13.5" y="7" width="5" height="5" rx="1.5"/><rect x="7" y="13.5" width="5" height="5" rx="1.5"/><rect x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="7" y="20" width="5" height="5" rx="1.5"/><rect x="13.5" y="20" width="5" height="5" rx="1.5"/><rect x="20" y="20" width="5" height="5" rx="1.5"/></g><rect x="21" y="6" width="5" height="5" rx="1.5" style="fill:#6d63ff"/></svg><b class="word"><em>alphex</em><span>byte</span></b></a>
     <nav id="nav" aria-label="Main">
@@ -271,6 +329,8 @@ main.wrap{padding-top:28px}
     <p>Daily tech news, gadget launches and AI.</p>
   </div>
 
+  <div class="ticker" id="ticker" aria-label="Latest headlines"><span class="t-label"><i></i>Latest</span><div class="t-track"><div class="t-move" id="tMove"></div></div></div>
+
   <section id="featured" class="block frost" style="margin-top:0" aria-label="Featured posts">
     <div class="head"><h2>Featured</h2></div>
     <div class="featured" id="featGrid"></div>
@@ -278,11 +338,6 @@ main.wrap{padding-top:28px}
 </div></div>
 
 <main class="wrap">
-
-  <section class="block frost reveal" aria-label="Recent posts">
-    <div class="head"><h2>Recent posts</h2><a href="#latest">View the full feed →</a></div>
-    <div class="grid4" id="recentGrid"></div>
-  </section>
 
   <section id="latest" class="reveal">
     <div class="split">
@@ -525,7 +580,6 @@ $('#year').textContent = new Date().getFullYear();
 
 /* Homepage sections. Articles come from articles.js, helpers from site.js */
 const FEATURED = [...POSTS.filter(p=>p.featured),...POSTS.filter(p=>!p.featured)].slice(0,3);
-const REST = POSTS.filter(p=>!FEATURED.includes(p));
 
 const EMPTY = t => `<p class="empty">${t}</p>`;
 $('#featGrid').innerHTML = FEATURED.length ? FEATURED.map((p,i)=>`
@@ -538,8 +592,7 @@ const fillSection = (gridSel, list, html, navHref, emptyMsg) => {
   grid.innerHTML = list.length ? html : EMPTY(emptyMsg || 'Stories coming soon.');
   box.hidden = false;
 };
-const recent = REST.slice(0,4), aiList = POSTS.filter(p=>p.cat==='AI').slice(0,3);
-fillSection('#recentGrid', recent, recent.map(card).join(''), null, 'More stories are on the way.');
+const aiList = POSTS.filter(p=>p.cat==='AI').slice(0,3);
 fillSection('#aiGrid', aiList, aiList.map(card).join(''), '#ai', 'AI stories are on the way.');
 
 const mini = (p,lead,sub) => `<a class="post mini" href="${link(p)}">${lead}<span><h3>${esc(p.title)}</h3><span class="meta">${sub}</span></span></a>`;
@@ -547,6 +600,15 @@ const gad = POSTS.filter(p => ['Gadgets', 'Tech'].includes(p.cat)).slice(0,4);
 const trend = POSTS.filter(p=>p.trending).sort((a,b)=>a.trending-b.trending).slice(0,4);
 fillSection('#launches', gad, gad.map(p=>mini(p,art(p),day(p))).join(''), '#gadgets', 'No launches yet.');
 fillSection('#trending', trend, trend.map((p,i)=>mini(p,`<span class="num">${i+1}</span>`,p.cat)).join(''), null, 'Nothing trending yet.');
+
+/* news ticker: scrolling headlines */
+(function(){
+  const items=POSTS.slice(0,8), mv=$('#tMove');
+  if(!items.length){ mv.innerHTML='<span class="t-group"><a>Fresh stories are on the way. Check back soon.</a></span>'; return; }
+  const group='<span class="t-group">'+items.map(p=>`<a href="${link(p)}"><b>${p.cat}</b>${esc(p.title)}</a>`).join('')+'</span>';
+  mv.innerHTML=group+group.replace('<span','<span aria-hidden="true"');
+  mv.style.animationDuration=Math.max(24,items.length*7)+'s';
+})();
 
 /* latest feed with topic filters */
 let filter='All', shown=6;
@@ -566,6 +628,19 @@ if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.04});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+/* adaptive nav */
+(function(){
+  const header=document.querySelector('header'), band=document.querySelector('.hero-band');
+  let tick=false;
+  function update(){
+    tick=false;
+    if(band) header.classList.toggle('over-band', band.getBoundingClientRect().bottom > 43);
+  }
+  const req=()=>{ if(!tick){tick=true;requestAnimationFrame(update)} };
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',req);
+  update();
+})();
 </script>
 </body>
 </html>

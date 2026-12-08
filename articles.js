@@ -1,0 +1,26 @@
+/* =====================================================================
+   ADD YOUR DAILY ARTICLES HERE. Copy one block, edit it, save, upload.
+   The homepage sorts by date, so new articles move to the top by themselves.
+
+   slug      REQUIRED, unique. lowercase-words-with-dashes. It becomes the page
+             address (article.html?slug=your-slug) AND the file name of the
+             full article: articles/your-slug.html
+   date      'YYYY-MM-DD'
+   category  'AI', 'Gadgets', 'Tech' or 'Articles'
+   title     headline
+   summary   one or two lines shown on cards and at the top of the article
+   image     cover / thumbnail, e.g. 'images/your-slug/cover.jpg' (16:9, 1600x900)
+   featured  true puts it in Featured (the newest 3 are shown)
+   trending  1, 2, 3, 4 sets its place in Trending
+   author    optional (defaults to Alphex Byte)
+   body      optional plain text for a quick text-only story (blank line = new
+             paragraph). If you write articles/your-slug.html instead, leave
+             this out.
+   ===================================================================== */
+const ARTICLES = [
+  /* Copy the block below, remove the comment marks, and edit it.
+  {slug:'my-first-story', date:'2026-12-09', category:'AI',
+   title:'Your headline', summary:'One or two lines on why it matters.',
+   image:'images/my-first-story/cover.jpg', featured:true, trending:1},
+  */
+];

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story — Alphex Byte</title>
+<meta name="description" content="Daily tech news, gadget launches and AI articles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230c0d10'/%3E%3Cg fill='%23fff'%3E%3Crect x='7' y='7' width='5' height='5' rx='1.5'/%3E%3Crect x='13.5' y='7' width='5' height='5' rx='1.5'/%3E%3Crect x='7' y='13.5' width='5' height='5' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='5' height='5' rx='1.5'/%3E%3Crect x='7' y='20' width='5' height='5' rx='1.5'/%3E%3Crect x='13.5' y='20' width='5' height='5' rx='1.5'/%3E%3Crect x='20' y='20' width='5' height='5' rx='1.5'/%3E%3C/g%3E%3Crect x='21' y='6' width='5' height='5' rx='1.5' fill='%236d63ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script>
+  // Set the theme before paint so there is no flash
+  (function(){var t;try{t=localStorage.getItem('ab-theme')}catch(e){}
+  document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();
+</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="bar frost">
+    <a class="logo" href="index.html#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--text)"/><g style="fill:var(--bg)"><rect x="7" y="7" width="5" height="5" rx="1.5"/><rect x="13.5" y="7" width="5" height="5" rx="1.5"/><rect x="7" y="13.5" width="5" height="5" rx="1.5"/><rect x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="7" y="20" width="5" height="5" rx="1.5"/><rect x="13.5" y="20" width="5" height="5" rx="1.5"/><rect x="20" y="20" width="5" height="5" rx="1.5"/></g><rect x="21" y="6" width="5" height="5" rx="1.5" style="fill:#6d63ff"/></svg><b class="word"><em>alphex</em><span>byte</span></b></a>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html#featured">Featured</a><a href="index.html#latest">Latest</a><a href="index.html#gadgets">Gadgets</a><a href="index.html#ai">AI</a>
+    </nav>
+    <div class="tools">
+      <button class="search-btn" id="openSearch" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search stories</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" id="theme" aria-label="Switch light or dark mode">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <article class="a-wrap" id="article" aria-live="polite"></article>
+
+  <section class="block frost" id="moreWrap" aria-label="More stories" hidden>
+    <div class="head"><h2>Keep reading</h2><a href="index.html#latest">View the full feed →</a></div>
+    <div class="grid3" id="moreGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="index.html#top" style="color:var(--text);margin-bottom:8px"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--text)"/><g style="fill:var(--bg)"><rect x="7" y="7" width="5" height="5" rx="1.5"/><rect x="13.5" y="7" width="5" height="5" rx="1.5"/><rect x="7" y="13.5" width="5" height="5" rx="1.5"/><rect x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="7" y="20" width="5" height="5" rx="1.5"/><rect x="13.5" y="20" width="5" height="5" rx="1.5"/><rect x="20" y="20" width="5" height="5" rx="1.5"/></g><rect x="21" y="6" width="5" height="5" rx="1.5" style="fill:#6d63ff"/></svg><b class="word"><em>alphex</em><span>byte</span></b></a>Daily tech news, gadget launches and AI articles.</div>
+      <div><strong>Sections</strong><a href="index.html#featured">Featured</a><a href="index.html#latest">Latest news</a><a href="index.html#gadgets">Gadget launches</a><a href="index.html#ai">AI</a></div>
+      <div><strong>Company</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+    </div>
+    <div class="copy">© <span id="year"></span> Alphex Byte.</div>
+  </div>
+</footer>
+
+<dialog id="search" class="frost" aria-label="Search stories">
+  <div class="s-top">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search AI, phones, laptops…" autocomplete="off">
+    <button class="close" data-close>Esc</button>
+  </div>
+  <div id="results"></div>
+</dialog>
+
+<script src="articles.js"></script>
+<script src="site.js"></script>
+<script>
+const setTag=(attr,key,val)=>{let el=document.head.querySelector(`meta[${attr}="${key}"]`);if(!el){el=document.createElement('meta');el.setAttribute(attr,key);document.head.appendChild(el);}el.content=val;};
+const BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const root=$('#article');
+const slug=new URLSearchParams(location.search).get('slug');
+const p=POSTS.find(x=>x.slug===slug);
+
+function notFound(){
+  document.title='Story not found — Alphex Byte';
+  root.innerHTML=`<div class="a-col"><a class="back" href="index.html">${BACK}All stories</a><h1>We couldn’t find that story</h1><p class="a-sum">The link may be old or mistyped. Head back to the homepage to browse the latest stories.</p></div>`;
+}
+
+async function loadBody(p){
+  if(p.body) return p.body.split(/\n{2,}/).map(t=>`<p>${esc(t.trim())}</p>`).join('');
+  try{
+    const r=await fetch('articles/'+encodeURIComponent(p.slug)+'.html',{cache:'no-cache'});
+    const t=await r.text();
+    if(r.ok&&t.trim()&&!/^\s*<!doctype|^\s*<html/i.test(t)) return t;
+  }catch(e){}
+  return `<p>The full article will appear here.</p>`;
+}
+
+async function render(){
+  if(!p) return notFound();
+  document.title=`${p.title} — Alphex Byte`;
+  setTag('name','description',p.summary);
+  setTag('property','og:type','article');
+  setTag('property','og:title',p.title);
+  setTag('property','og:description',p.summary);
+  if(p.image) setTag('property','og:image',new URL(p.image,location.href).href);
+  let c=document.head.querySelector('link[rel="canonical"]');
+  if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c);}
+  c.href=new URL(link(p),location.href).href;
+
+  root.innerHTML=`
+    <div class="a-col">
+      <a class="back" href="index.html">${BACK}All stories</a>
+      <span class="tag">${p.cat}</span>
+      <h1>${esc(p.title)}</h1>
+      <p class="a-sum">${esc(p.summary)}</p>
+      <span class="meta" id="metaLine">${meta(p)}</span>
+    </div>
+    <div class="a-cover">${art(p,p.title)}</div>
+    <div class="a-col a-body" id="body"></div>`;
+
+  const body=$('#body');
+  body.innerHTML=await loadBody(p);
+  body.querySelectorAll('img').forEach(i=>{i.loading='lazy';i.decoding='async';});
+  const words=body.textContent.trim().split(/\s+/).length;
+  if(words>80) $('#metaLine').innerHTML=meta(p,Math.max(1,Math.round(words/200))+' min read');
+
+  const more=[...POSTS.filter(x=>x!==p&&x.cat===p.cat),...POSTS.filter(x=>x!==p&&x.cat!==p.cat)].slice(0,3);
+  if(more.length){$('#moreGrid').innerHTML=more.map(card).join('');$('#moreWrap').hidden=false;}
+}
+render();
+</script>
+</body>
+</html>

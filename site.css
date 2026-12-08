@@ -53,7 +53,7 @@ nav a:hover{color:var(--text);background:var(--line)}
   content:"";
   position:absolute;
   z-index:-1;
-  top:-180px; /* Extend backdrop behind the navigation bar */
+  top:0;
   bottom:0;
   left:50%;
   width:100vw;

@@ -35,7 +35,7 @@ const ARTICLES = [
   title: 'Samsung Reportedly Raises DRAM Prices by 20%: Will Smartphones and Laptops Get More Expensive?',
   summary: 'Samsung has reportedly raised major DRAM contract prices by around 20% in Q4 2026. Here’s why AI demand is tightening memory supply and what it could mean for smartphone and laptop buyers in India.',
   image: 'images/samsung-dram-price-hike-2026/cover.png',
-  featured: false,
+  featured: true,
   trending: 4
 },
   {

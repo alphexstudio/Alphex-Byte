@@ -620,7 +620,7 @@ const aiList = POSTS.filter(p=>p.cat==='AI').slice(0,3);
 fillSection('#aiGrid', aiList, aiList.map(card).join(''), '#ai', 'AI stories are on the way.');
 
 const mini = (p,lead,sub) => `<a class="post mini" href="${link(p)}">${lead}<span><h3>${esc(p.title)}</h3><span class="meta">${sub}</span></span></a>`;
-const gad = POSTS.filter(p => ['Gadgets', 'Tech'].includes(p.cat)).slice(0,4);
+const gad = POSTS.filter(p => p.launch).slice(0,4);
 const trend = POSTS.filter(p=>p.trending).sort((a,b)=>a.trending-b.trending).slice(0,4);
 fillSection('#launches', gad, gad.map(p=>mini(p,art(p),day(p))).join(''), '#gadgets', 'No launches yet.');
 fillSection('#trending', trend, trend.map((p,i)=>mini(p,`<span class="num">${i+1}</span>`,p.cat)).join(''), null, 'Nothing trending yet.');

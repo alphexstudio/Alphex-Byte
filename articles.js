@@ -36,7 +36,7 @@ const ARTICLES = [
   summary: 'Samsung has reportedly raised major DRAM contract prices by around 20% in Q4 2026. Here’s why AI demand is tightening memory supply and what it could mean for smartphone and laptop buyers in India.',
   image: 'images/samsung-dram-price-hike-2026/cover.png',
   featured: false,
-  trending: 5
+  trending: 4
 },
   {
     slug: 'ai-agent-interoperability-openai-nvidia-microsoft',
@@ -66,6 +66,6 @@ const ARTICLES = [
   summary: 'Explore 10 leading AI LLM models in 2026, including Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Mistral, Qwen and GLM. Compare their capabilities and use cases.',
   image: 'images/best-ai-llm-models-2026/cover.png',
   featured: false,
-  trending: 4
+  trending: 5
 }
 ];

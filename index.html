@@ -646,7 +646,34 @@ $('#chips').onclick = e => { const b=e.target.closest('[data-cat]'); if(!b)retur
 $('#more').onclick = () => { shown+=6; renderFeed(); };
 renderFeed();
 
-$('#form').onsubmit=e=>{e.preventDefault();$('#formMsg').textContent='Preview only: sign-ups are not being saved yet.';};
+/* Newsletter sign-up.
+   Saves emails to the Google Sheet through the Apps Script Web App. */
+const SUBSCRIBE_URL = 'https://script.google.com/macros/s/AKfycbxf6VKpWvgua-qaa-Xc9UtI8KHb4Ovrlp9_j8Zx1rLC1WVgXDLF4LwxVQK91aHy2nFxWQ/exec';
+
+$('#form').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, msg = $('#formMsg'), btn = form.querySelector('button');
+  const email = form.querySelector('input[type=email]').value.trim();
+
+  if (!SUBSCRIBE_URL.startsWith('https://')) {
+    msg.textContent = 'Sign-ups are not connected yet.';
+    return;
+  }
+  btn.disabled = true; btn.textContent = 'Subscribing…'; msg.textContent = '';
+  try {
+    await fetch(SUBSCRIBE_URL, {
+      method: 'POST',
+      mode: 'no-cors',   // Apps Script does not send CORS headers; the request still goes through
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ email, source: location.href })
+    });
+    form.reset();
+    msg.textContent = 'Thanks! You are subscribed.';
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Please try again.';
+  }
+  btn.disabled = false; btn.textContent = 'Subscribe';
+};
 $('#today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.04});

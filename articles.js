@@ -103,7 +103,7 @@ const ARTICLES = [
   {
   slug: 'oneplus-pad-go-2r-india-launch',
   date: '2026-12-09',
-  category: 'Gadgets',
+  category: 'Tech',
   title: 'OnePlus Pad Go 2r Launched in India at ₹39,999: Specs, Offers and Sale Date',
   summary: 'OnePlus Pad Go 2r arrives in India with a 2.4K display, 11,000mAh battery and bundled Smart Stylus. Explore its price, offers, specifications and sale date.',
   image: 'images/oneplus-pad-go-2r-india-launch/cover.png',
@@ -113,7 +113,7 @@ const ARTICLES = [
 {
   slug: 'motorola-razr-flex-2027-leak',
   date: '2026-12-09',
-  category: 'Gadgets',
+  category: 'Tech',
   title: 'Motorola Razr Flex 2027 Leak Reveals Stylus Support, Fast Charging and New Design',
   summary: 'Fresh leaked renders of the Motorola Razr Flex 2027 reveal a book-style foldable design, possible Moto Pen Ultra support, fast charging hints and multiple colour options.',
   image: 'images/motorola-razr-flex-2027/cover.png',

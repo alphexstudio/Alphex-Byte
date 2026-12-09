@@ -374,7 +374,8 @@ a.solid{display:inline-flex;align-items:center}
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label class="full">Topic<select name="topic"><option>Story tip</option><option>Correction</option><option>Advertising or partnership</option><option>Privacy request</option><option>Something else</option></select></label>
 <label class="full">Message<textarea name="message" required></textarea></label>
-<div class="full"><button class="solid">Send message</button><span id="formMsg" role="status"></span></div></form></div>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+<div class="full"><button class="solid" type="submit">Send message</button><span id="formMsg" role="status"></span></div></form></div>
 <div class="side">
 <div class="frost"><h2>Story tips</h2><p>Tell us what you saw and add a link or source if you have one.</p></div>
 <div class="frost"><h2>Corrections</h2><p>Share the article link and what needs fixing.</p></div>
@@ -601,14 +602,30 @@ $('#theme').onclick=()=>{
     {duration:600,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'}));
 };
 
-/* PUT YOUR EMAIL ADDRESS BETWEEN THE QUOTES */
-const CONTACT_EMAIL='';
-$('#cform').onsubmit=e=>{
+/* Messages are sent straight to this address via FormSubmit (no email app needed) */
+const CONTACT_EMAIL='team@alphexai.com';
+$('#cform').onsubmit=async e=>{
   e.preventDefault();
-  if(!CONTACT_EMAIL){$('#formMsg').textContent='Preview only: this message has not been sent.';return}
-  const f=new FormData(e.target);
-  location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(f.get('topic')+' from '+f.get('name'))}&body=${encodeURIComponent(f.get('message')+'\n\n'+f.get('name')+' ('+f.get('email')+')')}`;
-  $('#formMsg').textContent='Your email app should open with the message ready to send.';
+  const form=e.target, msg=$('#formMsg'), btn=form.querySelector('button[type=submit]');
+  const f=new FormData(form);
+  if(f.get('_honey')) return;                       /* spam bot filled the hidden field */
+  f.append('_subject', f.get('topic')+' from '+f.get('name')+' | Alphex Byte');
+  f.append('_template','table');
+  f.append('_captcha','false');
+  btn.disabled=true; msg.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+CONTACT_EMAIL,{method:'POST',headers:{'Accept':'application/json'},body:f});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok && String(d.success)!=='false'){
+      msg.textContent='Thank you! Your message has been sent. We will get back to you soon.';
+      form.reset();
+    }else{
+      msg.textContent='Sorry, the message could not be sent. Please email us at '+CONTACT_EMAIL+'.';
+    }
+  }catch(err){
+    msg.textContent='Network error. Please try again or email us at '+CONTACT_EMAIL+'.';
+  }
+  btn.disabled=false;
 };
 </script>
 </body>

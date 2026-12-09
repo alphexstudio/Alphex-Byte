@@ -106,7 +106,7 @@ const ARTICLES = [
   category: 'Gadgets',
   title: 'OnePlus Pad Go 2r Launched in India at ₹39,999: Specs, Offers and Sale Date',
   summary: 'OnePlus Pad Go 2r arrives in India with a 2.4K display, 11,000mAh battery and bundled Smart Stylus. Explore its price, offers, specifications and sale date.',
-  image: 'images/oneplus-pad-go-2r-india-launch/launch-promo.webp',
+  image: 'images/oneplus-pad-go-2r-india-launch/cover.png',
   featured: false
 }
 ];

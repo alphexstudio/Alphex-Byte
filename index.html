@@ -640,7 +640,7 @@ function renderFeed(){
   const list = POSTS.filter(p=>filter==='All'||p.cat===filter);
   $('#feed').innerHTML = list.slice(0,shown).map(p=>`<a class="post row" href="${link(p)}"><span><span class="tag">${p.cat}</span><h3>${esc(p.title)}</h3><span class="ex">${esc(p.summary)}</span><span class="meta">${meta(p)}</span></span>${art(p)}</a>`).join('') || '<p class="empty">No stories in this topic yet.</p>';
   $('#more').hidden = shown>=list.length;
-  $('#chips').innerHTML = ['All','AI','Gadgets','Tech','Articles'].map(c=>`<button class="chip" aria-pressed="${c===filter}" data-cat="${c}">${c}</button>`).join('');
+  $('#chips').innerHTML = ['All','AI','Gadgets','Tech'].map(c=>`<button class="chip" aria-pressed="${c===filter}" data-cat="${c}">${c}</button>`).join('');
 }
 $('#chips').onclick = e => { const b=e.target.closest('[data-cat]'); if(!b)return; filter=b.dataset.cat; shown=6; renderFeed(); $('#chips [aria-pressed="true"]').focus(); };
 $('#more').onclick = () => { shown+=6; renderFeed(); };

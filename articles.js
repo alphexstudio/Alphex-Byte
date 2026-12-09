@@ -88,7 +88,7 @@ const ARTICLES = [
     summary: 'AWS is expanding SageMaker HyperPod capabilities in SageMaker Studio, bringing distributed AI training, model deployment and workload monitoring into a more unified developer experience.',
     image: 'images/aws-sagemaker-hyperpod-studio-update/cover.png',
     featured: false,
-    trending: 2
+    trending: 7
   },
   {
     slug: 'huawei-december-10-global-product-launch',
@@ -109,5 +109,15 @@ const ARTICLES = [
   image: 'images/oneplus-pad-go-2r-india-launch/cover.png',
   featured: false,
   launch: true
+},
+{
+  slug: 'motorola-razr-flex-2027-leak',
+  date: '2026-12-09',
+  category: 'Gadgets',
+  title: 'Motorola Razr Flex 2027 Leak Reveals Stylus Support, Fast Charging and New Design',
+  summary: 'Fresh leaked renders of the Motorola Razr Flex 2027 reveal a book-style foldable design, possible Moto Pen Ultra support, fast charging hints and multiple colour options.',
+  image: 'images/motorola-razr-flex-2027/cover.png',
+  featured: true,
+  trending: 2
 }
 ];

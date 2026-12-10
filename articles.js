@@ -119,5 +119,14 @@ const ARTICLES = [
   image: 'images/motorola-razr-flex-2027/cover.png',
   featured: true,
   trending: 2
+},
+{
+  slug: 'realme-17-ultra-india-launch-confirmed',
+  date: '2026-12-10',
+  category: 'Gadgets',
+  title: 'Realme 17 Ultra Confirmed for India: Own Your Game Signals a New Gaming Focus',
+  summary: 'Realme has confirmed the Realme 17 Ultra for India and introduced its new Own Your Game slogan. Here is what is official, what leaks suggest and what remains unknown.',
+  image: 'images/realme-17-ultra-india-launch-confirmed/cover.png',
+  featured: false
 }
 ];

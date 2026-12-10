@@ -126,7 +126,7 @@ const ARTICLES = [
   category: 'Gadgets',
   title: 'Realme 17 Ultra Confirmed for India: Own Your Game Signals a New Gaming Focus',
   summary: 'Realme has confirmed the Realme 17 Ultra for India and introduced its new Own Your Game slogan. Here is what is official, what leaks suggest and what remains unknown.',
-  image: 'images/realme-17-ultra-india-launch-confirmed/cover.png',
+  image: 'images/realme-17-ultra-india-launch-confirmed/cover.jpeg',
   featured: false
 }
 ];

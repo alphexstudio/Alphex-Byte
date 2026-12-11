@@ -58,7 +58,7 @@ const ARTICLES = [
     image: 'images/nothing-ear-note-ai-earbuds-launch/cover.png',
     featured: true,
     launch: true,
-    trending: 1
+    trending: 7
   },
   {
     slug: 'best-ai-llm-models-2026',

@@ -135,7 +135,7 @@ const ARTICLES = [
   category: 'Gadgets',
   title: 'Infinix Note 70 Pro Leaked Images Show White Design and Bigger Camera Island',
   summary: 'Leaked renders reveal the Infinix Note 70 Pro in white with a larger camera island. Earlier listings suggest a 144Hz display, Snapdragon platform and 7,000mAh battery.',
-  image: 'images/infinix-note-70-pro-design-leak/cover.jpg',
+  image: 'images/infinix-note-70-pro-design-leak/cover.png',
   featured: true,
   trending: 2
 }

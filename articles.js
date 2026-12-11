@@ -155,6 +155,7 @@ const ARTICLES = [
   title: 'Xiaomi 18 Launched With Dual 200MP Cameras, Snapdragon 8 Elite Gen 6 and 7,250mAh Battery',
   summary: 'Xiaomi 18 has launched in China with dual 200MP Leica cameras, Snapdragon 8 Elite Gen 6, a 7,250mAh battery and 100W fast charging.',
   image: 'images/xiaomi-18-launched-dual-200mp-cameras/cover.png',
-  featured: true
+  featured: true,
+  launch: true
 }
 ];

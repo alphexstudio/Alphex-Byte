@@ -78,7 +78,7 @@ const ARTICLES = [
     summary: 'Samsung has reportedly raised major DRAM contract prices by around 20% in Q4 2026. Here’s why AI demand is tightening memory supply and what it could mean for smartphone and laptop buyers in India.',
     image: 'images/samsung-dram-price-hike-2026/cover.png',
     featured: true,
-    trending: 3
+    trending: 4
   },
   {
     slug: 'aws-sagemaker-hyperpod-studio-update',
@@ -118,7 +118,7 @@ const ARTICLES = [
   summary: 'Fresh leaked renders of the Motorola Razr Flex 2027 reveal a book-style foldable design, possible Moto Pen Ultra support, fast charging hints and multiple colour options.',
   image: 'images/motorola-razr-flex-2027/cover.png',
   featured: true,
-  trending: 2
+  trending: 3
 },
 {
   slug: 'realme-17-ultra-india-launch-confirmed',
@@ -128,5 +128,15 @@ const ARTICLES = [
   summary: 'Realme has confirmed the Realme 17 Ultra for India and introduced its new Own Your Game slogan. Here is what is official, what leaks suggest and what remains unknown.',
   image: 'images/realme-17-ultra-india-launch-confirmed/cover.jpeg',
   featured: false
+},
+{
+  slug: 'infinix-note-70-pro-design-leak',
+  date: '2026-12-11',
+  category: 'Gadgets',
+  title: 'Infinix Note 70 Pro Leaked Images Show White Design and Bigger Camera Island',
+  summary: 'Leaked renders reveal the Infinix Note 70 Pro in white with a larger camera island. Earlier listings suggest a 144Hz display, Snapdragon platform and 7,000mAh battery.',
+  image: 'images/infinix-note-70-pro-design-leak/cover.jpg',
+  featured: true,
+  trending: 2
 }
 ];

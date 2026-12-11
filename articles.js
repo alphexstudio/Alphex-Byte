@@ -138,5 +138,14 @@ const ARTICLES = [
   image: 'images/infinix-note-70-pro-design-leak/cover.png',
   featured: true,
   trending: 2
+},
+{
+  slug: 'vivo-v80-fe-india-launch',
+  date: '2026-12-11',
+  category: 'Gadgets',
+  title: 'vivo V80 FE India Launch on December 17: 50MP ZEISS Cameras, 7,000mAh Battery Confirmed',
+  summary: 'vivo V80 FE will launch in India on December 17 with a 50MP ZEISS camera system, 7,000mAh battery, 90W charging and a 120Hz OLED display.',
+  image: 'images/vivo-v80-fe-india-launch/cover.jpg',
+  featured: true
 }
 ];

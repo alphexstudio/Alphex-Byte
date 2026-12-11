@@ -78,7 +78,7 @@ const ARTICLES = [
     summary: 'Samsung has reportedly raised major DRAM contract prices by around 20% in Q4 2026. Here’s why AI demand is tightening memory supply and what it could mean for smartphone and laptop buyers in India.',
     image: 'images/samsung-dram-price-hike-2026/cover.png',
     featured: true,
-    trending: 4
+    trending: 5
   },
   {
     slug: 'aws-sagemaker-hyperpod-studio-update',
@@ -171,7 +171,7 @@ const ARTICLES = [
 {
   slug: "vivo-x500-ultra-global-eec-certification",
   date: "2026-12-11",
-  category: "Gadgets",
+  category: "Tech",
   title: "Vivo X500 Ultra Global Variant Spotted on EEC Database: V2660 Certification Details",
   summary: "Vivo's suspected X500 Ultra global variant has appeared in the EEC database under model number V2660. Here's what the certification reveals about its possible international launch.",
   image: "images/vivo-x500-ultra-global-eec-certification/cover.png",

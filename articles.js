@@ -169,6 +169,16 @@ const ARTICLES = [
   trending: 2
 },
 {
+  slug: "vivo-x500-ultra-global-eec-certification",
+  date: "2026-12-11",
+  category: "Gadgets",
+  title: "Vivo X500 Ultra Global Variant Spotted on EEC Database: V2660 Certification Details",
+  summary: "Vivo's suspected X500 Ultra global variant has appeared in the EEC database under model number V2660. Here's what the certification reveals about its possible international launch.",
+  image: "images/vivo-x500-ultra-global-eec-certification/cover.webp",
+  featured: true,
+  trending: 4
+},
+{
   slug: 'oneplus-turbo-7-series',
   date: '2026-12-11',
   category: 'Tech',

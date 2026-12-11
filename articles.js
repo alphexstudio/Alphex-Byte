@@ -147,5 +147,14 @@ const ARTICLES = [
   summary: 'vivo V80 FE will launch in India on December 17 with a 50MP ZEISS camera system, 7,000mAh battery, 90W charging and a 120Hz OLED display.',
   image: 'images/vivo-v80-fe-india-launch/cover.jpg',
   featured: true
+},
+{
+  slug: 'xiaomi-18-launched-dual-200mp-cameras',
+  date: '2026-12-11',
+  category: 'Tech',
+  title: 'Xiaomi 18 Launched With Dual 200MP Cameras, Snapdragon 8 Elite Gen 6 and 7,250mAh Battery',
+  summary: 'Xiaomi 18 has launched in China with dual 200MP Leica cameras, Snapdragon 8 Elite Gen 6, a 7,250mAh battery and 100W fast charging.',
+  image: 'images/xiaomi-18-launched-dual-200mp-cameras/cover.png',
+  featured: true
 }
 ];

@@ -159,6 +159,16 @@ const ARTICLES = [
   launch: true
 },
 {
+  slug: 'iqoo-16-16s-india-launch',
+  date: '2026-12-11',
+  category: 'Tech',
+  title: 'iQOO 16 and iQOO 16s Set for India Launch on January 7: Specs, Cameras and What to Expect',
+  summary: 'iQOO 16 and iQOO 16s are coming to India on January 7, 2027, with Snapdragon processors, upgraded cameras and long-term software support.',
+  image: 'images/iqoo-16-series-india-launch/iqoo-16-design.webp',
+  featured: true,
+  trending: 2
+},
+{
   slug: 'oneplus-turbo-7-series',
   date: '2026-12-11',
   category: 'Tech',

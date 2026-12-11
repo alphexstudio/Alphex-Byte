@@ -157,5 +157,15 @@ const ARTICLES = [
   image: 'images/xiaomi-18-launched-dual-200mp-cameras/cover.png',
   featured: true,
   launch: true
+},
+{
+  slug: 'oneplus-turbo-7-series',
+  date: '2026-12-11',
+  category: 'Tech',
+  title: 'OnePlus Turbo 7 and Turbo 7 Pro: Colours, Design and Cooling Fan Revealed',
+  summary: 'OnePlus has revealed the Turbo 7 Pro colours, design and Wind God Armour cooling case. Here is what is confirmed and what remains a rumour.',
+  image: 'images/oneplus-turbo-7-series/cover.webp',
+  featured: true,
+  trending: 1
 }
 ];

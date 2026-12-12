@@ -547,20 +547,14 @@ footer{border-top-color:var(--line)}
 
 /* ===== Featured: the one dark section ===== */
 #featured,:root:not([data-theme="dark"]) #featured{
-  --text:#f5f5f7;--muted:#aeb0b8;--faint:#929bbb;--accent:#b8b2ff;--line:rgba(255,255,255,.11);--thumb:#1b2850;
+  --text:#f5f5f7;--muted:#aeb0b8;--faint:#8b8d96;--accent:#b0a9ff;--line:rgba(255,255,255,.1);--thumb:#1c1c21;
   --glass:rgba(255,255,255,.06);--glass-hi:rgba(255,255,255,.11);--rim:rgba(255,255,255,.22);--rim-lo:rgba(255,255,255,.06);--edge-line:rgba(255,255,255,.05);
-  color:var(--text);background:#101b3d;
-  box-shadow:0 30px 60px -30px rgba(16,27,61,.45),inset 0 0 24px -10px rgba(255,255,255,.14)}
+  color:var(--text);background:#09090b;
+  box-shadow:0 30px 60px -30px rgba(10,10,20,.45),inset 0 0 24px -10px rgba(255,255,255,.14)}
 :root[data-theme="dark"] #featured{
   --text:#111114;--muted:#55565d;--faint:#83848c;--accent:#5546e0;--line:rgba(17,17,20,.08);--thumb:#f4f4f6;
   --glass:rgba(255,255,255,.7);--glass-hi:#fff;--rim:#fff;--rim-lo:rgba(17,17,20,.05);--edge-line:rgba(17,17,20,.06);
   color:var(--text);background:#fff}
-
-/* ===== Featured: deep accent violet ===== */
-#featured,:root:not([data-theme="dark"]) #featured,:root[data-theme="dark"] #featured{
-  --text:#f6f5ff;--muted:#c3bfe6;--faint:#a29dcc;--accent:#c6c0ff;--line:rgba(214,208,255,.14);--thumb:#352a80;
-  --glass:rgba(214,208,255,.08);--glass-hi:rgba(214,208,255,.14);--rim:rgba(226,222,255,.26);--rim-lo:rgba(226,222,255,.08);--edge-line:rgba(226,222,255,.07);
-  color:var(--text);background:#261c66;box-shadow:0 30px 60px -32px rgba(38,28,102,.55),inset 0 0 0 1px rgba(226,222,255,.08)}
 </style>
 </head>
 <body>
@@ -954,6 +948,7 @@ function onScroll(){
   $('#progress').style.transform=`scaleX(${max>0?scrollY/max:0})`;
   let current='';
   ['featured','latest','ai'].forEach(id=>{if(document.getElementById(id).getBoundingClientRect().top<innerHeight*.4)current=id});
+  if(current==='latest'&&filter==='Gadgets') current='gadgets';
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+current));
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -1051,9 +1046,29 @@ $('.giant').addEventListener('pointermove',e=>{
 function tabs(){
   let cur='';
   ['featured','latest','ai'].forEach(id=>{if(document.getElementById(id).getBoundingClientRect().top<innerHeight*.4)cur=id});
+  if(cur==='latest'&&filter==='Gadgets') cur='gadgets';
   document.querySelectorAll('.tabbar a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(cur||'featured')));
 }
 addEventListener('scroll',tabs,{passive:true});tabs();
+
+/* Gadgets opens the Latest feed filtered to gadget news; Latest shows everything again */
+function showTopic(topic){
+  filter=topic; shown=6; renderFeed(); enter(0);
+  $('#latest').classList.add('in');
+  $('#latest').scrollIntoView({behavior:calm.matches?'auto':'smooth'});
+  refresh();
+}
+function refresh(){ onScroll(); tabs(); frame(); navG.rest(); chipG.rest(); }
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href="#gadgets"],a[href="#latest"]');
+  if(!a) return;
+  e.preventDefault();
+  const topic=a.hash==='#gadgets'?'Gadgets':'All';
+  history.replaceState(null,'',a.hash);
+  showTopic(topic);
+});
+$('#chips').addEventListener('click',refresh);
+if(location.hash==='#gadgets') showTopic('Gadgets');
 </script>
 </body>
 </html>

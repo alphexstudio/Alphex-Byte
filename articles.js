@@ -202,7 +202,7 @@ const ARTICLES = [
   slug: "openai-gpt-6-3-astra-persistent-reasoning",
   date: "2026-12-12",
   category: "AI",
-  title: "GPT-6.3 Astra: OpenAI Expands AI Capabilities Across Coding, Audio and Video",
+  title: "OpenAI's GPT-6.3 Astra Brings Smarter Coding and Enhanced Audio-Video Capabilities",
   summary: "OpenAI introduces GPT-6.3 Astra with persistent reasoning, native audio input, video understanding and improvements in coding and professional workflows.",
   image: "images/openai-gpt-6-3-astra-persistent-reasoning/cover.webp",
   featured: false,

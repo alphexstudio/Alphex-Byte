@@ -320,92 +320,6 @@ nav a.on{color:var(--text);background:var(--line)}
 /* footer: four columns */
 .foot{grid-template-columns:2fr 1fr 1fr 1fr}
 @media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
-
-/* ===== motion and finish ===== */
-:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1)}
-::selection{background:#6d63ff;color:#fff}
-
-/* large panels sit on a flat page, so blurring behind them only slows scrolling */
-.block.frost,.panel.frost,.news.frost{-webkit-backdrop-filter:none;backdrop-filter:none}
-
-/* header condenses into a floating island once you scroll */
-.bar{margin:0 auto;max-width:1152px;transition:max-width .6s var(--ease),height .45s var(--ease),box-shadow .45s}
-header.scrolled .bar{max-width:940px;height:56px;box-shadow:0 14px 34px -18px rgba(16,18,27,.3),var(--edge)}
-.logo svg{transition:transform .5s var(--spring)}.logo:hover svg{transform:rotate(-8deg) scale(1.08)}
-
-/* gliding highlight behind nav links and topic chips */
-.glider{position:absolute;left:0;top:0;border-radius:99px;pointer-events:none;opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),height .45s var(--ease),opacity .25s}
-@media(min-width:761px){
-  nav{position:relative}
-  nav a{position:relative;z-index:1}
-  nav a:hover,nav a.on{background:none}
-  nav .glider{background:var(--line)}
-}
-@media(max-width:760px){nav .glider{display:none}}
-.chips{position:relative}
-.chip{position:relative;z-index:1;transition:color .35s,border-color .35s}
-.chip:not([aria-pressed="true"]):hover{color:var(--text)}
-.chip[aria-pressed="true"]{background:transparent;border-color:transparent}
-.chips .glider{background:var(--text)}
-
-/* tactile buttons */
-.chip:active,.icon-btn:active,.search-btn:active,.solid:active,.more:active{transform:scale(.95)}
-.icon-btn,.search-btn,.solid,.more{transition:transform .25s var(--spring),background .25s,border-color .25s}
-.solid:hover{transform:translateY(-2px)}
-.more:hover{transform:translateY(-2px);border-color:var(--accent)}
-#theme svg{transition:transform .6s var(--spring)}#theme:hover svg{transform:rotate(30deg)}
-.news input{transition:border-color .25s,box-shadow .25s}
-.news input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(109,99,255,.18)}
-
-/* stories */
-.reveal{transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{transform:none}
-.card{transition:transform .5s var(--ease)}.card:hover{transform:translateY(-5px)}
-.card .art,.feat .art,.row .art{transition:box-shadow .5s var(--ease)}
-.post:hover .art{box-shadow:0 20px 34px -20px rgba(16,18,27,.45)}
-.art img{transition:transform .9s var(--ease),opacity .7s}
-.post:hover .art img{transform:scale(1.06)}
-.art img.wait{opacity:0}
-.art>svg{transition:transform .5s var(--spring),color .3s}
-.post:hover .art>svg{transform:scale(1.16);color:var(--accent)}
-.post h3{background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;display:inline;transition:background-size .5s var(--ease),color .25s}
-.post:hover h3{background-size:100% 1px}
-.post h3+.ex,.post h3+.meta{margin-top:8px}
-.mini h3+.meta{margin-top:2px}
-.mini:hover h3,.row:hover h3{transform:none}
-.mini .num,.mini .art{transition:color .25s,transform .4s var(--spring)}
-.mini:hover .num{color:var(--accent);transform:translateX(3px) scale(1.12)}
-.mini:hover .art{transform:scale(1.07)}
-.head a{transition:color .2s}
-
-/* hero mark reacts to the pointer */
-.mark{cursor:pointer;touch-action:manipulation}
-.px{transition:transform .35s var(--spring),fill .35s}
-.px:hover{fill:#6d63ff;transform:scale(.9)}
-
-/* dialog and menu open and close softly */
-dialog{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .25s,transform .35s var(--ease),overlay .35s allow-discrete,display .35s allow-discrete}
-dialog[open]{opacity:1;transform:none;animation:none}
-@starting-style{dialog[open]{opacity:0;transform:translateY(14px) scale(.97)}}
-.result{transition:background .2s,padding .3s var(--ease)}.result.on{padding-left:16px}
-@media(max-width:760px){
-  nav{display:flex;visibility:hidden;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .25s,transform .35s var(--ease),visibility .35s}
-  nav.open{visibility:visible;opacity:1;transform:none}
-}
-
-/* footer wordmark lights up under the pointer */
-.giant{opacity:1;--mx:50%;--my:50%;--spot:0px;color:transparent;transition:--spot .5s var(--ease);
-  background:radial-gradient(circle var(--spot) at var(--mx) var(--my),#6d63ff 0,#6d63ff 35%,transparent 100%),linear-gradient(color-mix(in srgb,var(--text) 9%,transparent),color-mix(in srgb,var(--text) 9%,transparent));
-  -webkit-background-clip:text;background-clip:text}
-.giant:hover{--spot:220px}
-@property --spot{syntax:'<length>';inherits:false;initial-value:0px}
-
-/* back to top */
-#toTop{position:fixed;right:20px;bottom:20px;z-index:25;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--text);color:var(--bg);opacity:0;visibility:hidden;transform:translateY(16px) scale(.8);transition:opacity .3s,transform .45s var(--spring),visibility .45s}
-#toTop.show{opacity:1;visibility:visible;transform:none}
-#toTop:hover{transform:translateY(-4px)}
-
-@media(prefers-reduced-motion:reduce){.reveal{transform:none}}
 </style>
 </head>
 <body>
@@ -498,8 +412,6 @@ dialog[open]{opacity:1;transform:none;animation:none}
     </div>
   </div>
 </footer>
-
-<button id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <dialog id="search" class="frost" aria-label="Search stories">
   <div class="s-top">
@@ -735,12 +647,10 @@ function renderFeed(){
   const list = POSTS.filter(p=>filter==='All'||p.cat===filter);
   $('#feed').innerHTML = list.slice(0,shown).map(p=>`<a class="post row" href="${link(p)}"><span><span class="tag">${p.cat}</span><h3>${esc(p.title)}</h3><span class="ex">${esc(p.summary)}</span><span class="meta">${meta(p)}</span></span>${art(p)}</a>`).join('') || '<p class="empty">No stories in this topic yet.</p>';
   $('#more').hidden = shown>=list.length;
-  const box=$('#chips');
-  if(!box.querySelector('.chip')) box.innerHTML = ['All','AI','Gadgets','Tech'].map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join('');
-  box.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===filter));
+  $('#chips').innerHTML = ['All','AI','Gadgets','Tech'].map(c=>`<button class="chip" aria-pressed="${c===filter}" data-cat="${c}">${c}</button>`).join('');
 }
-$('#chips').onclick = e => { const b=e.target.closest('[data-cat]'); if(!b)return; filter=b.dataset.cat; shown=6; renderFeed(); enter(0); };
-$('#more').onclick = () => { const from=shown; shown+=6; renderFeed(); enter(from); };
+$('#chips').onclick = e => { const b=e.target.closest('[data-cat]'); if(!b)return; filter=b.dataset.cat; shown=6; renderFeed(); $('#chips [aria-pressed="true"]').focus(); };
+$('#more').onclick = () => { shown+=6; renderFeed(); };
 renderFeed();
 
 /* Newsletter sign-up.
@@ -795,96 +705,6 @@ function onScroll(){
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+current));
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-/* ===== motion and finish ===== */
-const calm = matchMedia('(prefers-reduced-motion:reduce)');
-
-/* new feed rows slide in one after another */
-function enter(from){
-  if(calm.matches) return;
-  [...document.querySelectorAll('#feed > *')].slice(from).forEach((el,i)=>el.animate(
-    [{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
-    {duration:550,delay:i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
-}
-
-/* gliding highlight */
-function glider(box, pick){
-  const g=document.createElement('span'); g.className='glider'; g.setAttribute('aria-hidden','true'); box.prepend(g);
-  const move=el=>{
-    if(!el){g.style.opacity=0;return}
-    g.style.opacity=1; g.style.width=el.offsetWidth+'px'; g.style.height=el.offsetHeight+'px';
-    g.style.transform=`translate(${el.offsetLeft}px,${el.offsetTop}px)`;
-  };
-  const rest=()=>move(box.querySelector(pick));
-  addEventListener('resize',rest); document.fonts?.ready.then(rest); rest();
-  return {move,rest};
-}
-const navG=glider($('#nav'),'a.on');
-$('#nav').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)navG.move(a)});
-$('#nav').addEventListener('pointerleave',navG.rest);
-const chipG=glider($('#chips'),'[aria-pressed="true"]');
-$('#chips').addEventListener('click',chipG.rest);
-
-/* header, back to top, nav highlight */
-let lastOn=null;
-function frame(){
-  document.querySelector('header').classList.toggle('scrolled',scrollY>40);
-  $('#toTop').classList.toggle('show',scrollY>700);
-  const on=$('#nav a.on');
-  if(on!==lastOn){lastOn=on;navG.rest()}
-}
-addEventListener('scroll',frame,{passive:true});frame();
-$('.bar').addEventListener('transitionend',navG.rest);
-$('#toTop').onclick=()=>scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});
-
-/* thumbnails fade in when they load */
-function soften(root){
-  root.querySelectorAll('.art img').forEach(img=>{
-    if(img.complete) return;
-    img.classList.add('wait');
-    img.addEventListener('load',()=>img.classList.remove('wait'),{once:true});
-  });
-}
-soften(document);
-new MutationObserver(()=>{soften($('#feed'));soften(results)}).observe(document.body,{childList:true,subtree:true});
-
-/* hero mark: pixels move away from the pointer; a click sends a wave through them */
-(function(){
-  const mark=$('.mark'), px=[...mark.querySelectorAll('.px')];
-  if(!('translate' in mark.style)) return;
-  const pos=px.map(()=>({x:0,y:0})), intro=mark.closest('.intro');
-  let mouse=null, raf=0;
-  function tick(){
-    const box=mark.getBoundingClientRect(), k=box.width/220; let moving=false;
-    px.forEach((el,i)=>{
-      let tx=0,ty=0;
-      if(mouse){
-        const cx=box.left+(+el.getAttribute('x')+42)*k, cy=box.top+(+el.getAttribute('y')+42)*k;
-        const dx=cx-mouse.x, dy=cy-mouse.y, d=Math.hypot(dx,dy)||1, f=Math.max(0,1-d/150);
-        tx=dx/d*f*f*34; ty=dy/d*f*f*34;
-      }
-      const p=pos[i]; p.x+=(tx-p.x)*.14; p.y+=(ty-p.y)*.14;
-      if(Math.abs(tx-p.x)+Math.abs(ty-p.y)>.1) moving=true;
-      el.style.translate=`${p.x}px ${p.y}px`;
-    });
-    raf=moving?requestAnimationFrame(tick):0;
-  }
-  const go=()=>{raf=raf||requestAnimationFrame(tick)};
-  intro.addEventListener('pointermove',e=>{if(calm.matches||e.pointerType!=='mouse')return;mouse={x:e.clientX,y:e.clientY};go()});
-  intro.addEventListener('pointerleave',()=>{mouse=null;go()});
-  mark.addEventListener('click',()=>{
-    if(calm.matches) return;
-    px.forEach(el=>el.animate([{scale:1},{scale:.6},{scale:1}],
-      {duration:520,delay:(+el.getAttribute('x')+ +el.getAttribute('y'))*1.2,easing:'cubic-bezier(.34,1.4,.5,1)'}));
-  });
-})();
-
-/* footer wordmark spotlight */
-$('.giant').addEventListener('pointermove',e=>{
-  const g=e.currentTarget, r=g.getBoundingClientRect();
-  g.style.setProperty('--mx',e.clientX-r.left+'px');
-  g.style.setProperty('--my',e.clientY-r.top+'px');
-});
 </script>
 </body>
 </html>

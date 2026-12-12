@@ -187,5 +187,15 @@ const ARTICLES = [
   image: 'images/oneplus-turbo-7-series/cover.webp',
   featured: true,
   trending: 1
-}
+},
+{
+  slug: "dell-pro-essential-laptops-wildcat-lake",
+  date: "2026-12-12",
+  category: "Tech",
+  title: "Dell Pro Essential 14 and 15 Laptops Arrive with Intel Wildcat Lake Processors",
+  summary: "Dell's refreshed Pro Essential 14 and 15 laptops feature Intel Series 3 Core processors, configurable DDR5 memory, SSD storage and updated business-focused designs.",
+  image: "images/dell-pro-essential-laptops-wildcat-lake/cover.webp",
+  featured: false,
+  trending: 2
+},
 ];

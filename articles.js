@@ -198,4 +198,14 @@ const ARTICLES = [
   featured: false,
   trending: 2
 },
+{
+  slug: "openai-gpt-6-3-astra-persistent-reasoning",
+  date: "2026-12-12",
+  category: "AI",
+  title: "OpenAI Launches GPT-6.3 Astra with Persistent Reasoning and 24-Hour AI Workflows",
+  summary: "OpenAI introduces GPT-6.3 Astra with persistent reasoning, native audio input, video understanding and improvements in coding and professional workflows.",
+  image: "images/openai-gpt-6-3-astra-persistent-reasoning/cover.webp",
+  featured: false,
+  trending: 1
+},
 ];

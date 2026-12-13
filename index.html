@@ -242,8 +242,12 @@ dialog::backdrop{background:rgba(5,6,10,.35);-webkit-backdrop-filter:blur(8px);b
 .follow{display:inline-flex;align-items:center;padding:8px 18px;border-radius:99px;background:var(--text);font-weight:500}
 .head a.follow,.head a.follow:hover{color:var(--bg)}
 .follow:hover{opacity:.85}
-.xpost{max-width:550px;margin:0 auto;min-height:120px;display:grid;align-content:center}
-.xpost>*{min-width:0;width:100%}
+.xpost{min-height:120px;display:grid;place-content:center}
+.xfeed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.xcard{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--bg);transition:border-color .2s,transform .3s}
+.xcard:hover{border-color:var(--accent);transform:translateY(-4px)}
+.xcard p{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.xcard .tag{margin-top:auto}
 .xpost .empty a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 
 /* make the hidden attribute always win (used for empty sections and pagination) */
@@ -693,39 +697,27 @@ $('#pager').onclick = e => {
 };
 renderFeed();
 
-/* Latest post from X.
-   By default this shows one post from the @alphexbyte timeline. X decides which one,
-   and it may not be the newest. To show a particular post, paste its link below,
-   e.g. 'https://x.com/alphexbyte/status/1234567890'. */
-const X_POST_URL = '';
+/* Latest posts from X.
+   X_FEED_URL: the /exec address of the x-feed.gs script (updates automatically).
+   X_MANUAL_POSTS: shown while there is no feed, e.g.
+   [{ text:'Post text', date:'2026-12-13', url:'https://x.com/alphexbyte/status/123' }] */
+const X_FEED_URL = '';
+const X_MANUAL_POSTS = [];
 
 (function(){
-  const box=$('#xPost'), id=(X_POST_URL.match(/status\/(\d+)/)||[])[1];
-  let run=0, started=false;
-  function draw(){
-    const mine=++run, holder=document.createElement('div');
-    const opts={theme:document.documentElement.dataset.theme,dnt:true,align:'center'};
-    box.appendChild(holder);
-    const made = id
-      ? twttr.widgets.createTweet(id,holder,opts)
-      : twttr.widgets.createTimeline({sourceType:'profile',screenName:'alphexbyte'},holder,{...opts,tweetLimit:1});
-    made.then(el=>{
-      if(el && mine===run) [...box.children].forEach(c=>{if(c!==holder)c.remove()});
-      else holder.remove();   // failed or outdated: keep what is already showing
-    }).catch(()=>holder.remove());
+  const box=$('#xPost');
+  function show(posts){
+    const ok=(posts||[]).filter(p=>p&&p.text!=null&&String(p.url).startsWith('https://x.com/')).slice(0,3);
+    if(!ok.length) return;   // keep what is already showing
+    box.className='xfeed';
+    box.innerHTML=ok.map(p=>{
+      const d=new Date(p.date);
+      const when=isNaN(d)?'':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+      return `<a class="xcard" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="meta">@alphexbyte${when?' · '+when:''}</span><p>${esc(p.text)}</p><span class="tag">View on X</span></a>`;
+    }).join('');
   }
-  /* load X's script only when the reader gets close to this section */
-  function load(){
-    const js=document.createElement('script');
-    js.src='https://platform.twitter.com/widgets.js'; js.async=true;
-    js.onload=()=>window.twttr&&twttr.ready(()=>{started=true;draw()});
-    document.head.appendChild(js);
-  }
-  if('IntersectionObserver' in window){
-    const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();load()}},{rootMargin:'600px'});
-    near.observe($('#x'));
-  }else load();
-  new MutationObserver(()=>{if(started)draw()}).observe(document.documentElement,{attributeFilter:['data-theme']});
+  show(X_MANUAL_POSTS);
+  if(X_FEED_URL) fetch(X_FEED_URL).then(r=>r.json()).then(d=>show(d.posts)).catch(()=>{});
 })();
 
 /* Newsletter sign-up.

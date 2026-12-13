@@ -238,6 +238,14 @@ dialog::backdrop{background:rgba(5,6,10,.35);-webkit-backdrop-filter:blur(8px);b
 @media(min-width:1000px){.a-body figure.wide{margin-left:-110px;margin-right:-110px}}
 @media(max-width:760px){.a-wrap{padding-top:28px}.a-body{font-size:16.5px}.a-cover{margin:22px auto 28px}}
 
+/* latest post from X */
+.follow{display:inline-flex;align-items:center;padding:8px 18px;border-radius:99px;background:var(--text);font-weight:500}
+.head a.follow,.head a.follow:hover{color:var(--bg)}
+.follow:hover{opacity:.85}
+.xpost{max-width:550px;margin:0 auto;min-height:120px;display:grid;align-content:center}
+.xpost>*{min-width:0;width:100%}
+.xpost .empty a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
 /* make the hidden attribute always win (used for empty sections and pagination) */
 [hidden]{display:none!important}
 .featured.none{display:block}
@@ -389,6 +397,11 @@ header .bar{background:rgba(250,250,251,.94)}
     <div class="grid3" id="aiGrid"></div>
   </section>
 
+  <section id="x" class="block frost reveal">
+    <div class="head"><h2>Latest on X</h2><a class="follow" href="https://x.com/alphexbyte" target="_blank" rel="noopener">Follow @alphexbyte</a></div>
+    <div class="xpost" id="xPost"><p class="empty"><a href="https://x.com/alphexbyte" target="_blank" rel="noopener">See our latest posts on X</a></p></div>
+  </section>
+
   <div class="news frost reveal">
     <h2>The day in tech, in your inbox</h2>
     <p>One short email with the stories that matter.</p>
@@ -405,7 +418,7 @@ header .bar{background:rgba(250,250,251,.94)}
     <div class="foot">
       <div><a class="logo" href="#top" style="color:var(--text);margin-bottom:8px"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--text)"/><g style="fill:var(--bg)"><rect x="7" y="7" width="5" height="5" rx="1.5"/><rect x="13.5" y="7" width="5" height="5" rx="1.5"/><rect x="7" y="13.5" width="5" height="5" rx="1.5"/><rect x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="7" y="20" width="5" height="5" rx="1.5"/><rect x="13.5" y="20" width="5" height="5" rx="1.5"/><rect x="20" y="20" width="5" height="5" rx="1.5"/></g><rect x="21" y="6" width="5" height="5" rx="1.5" style="fill:#6d63ff"/></svg><b class="word"><em>alphex</em><span>byte</span></b></a>Daily tech news, gadget launches and AI articles.</div>
       <div><strong>Sections</strong><a href="#featured">Featured</a><a href="#latest">Latest news</a><a href="#gadgets">Gadget launches</a><a href="#ai">AI</a></div>
-      <div><strong>Get to know us</strong><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      <div><strong>Get to know us</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://x.com/alphexbyte" target="_blank" rel="noopener">X (@alphexbyte)</a></div>
       <div><strong>Legal</strong><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="rss.html">RSS</a></div>
     </div>
     <div class="giant" aria-hidden="true"><b>alphex</b>byte</div>
@@ -679,6 +692,41 @@ $('#pager').onclick = e => {
   $('#latest').scrollIntoView();   // start the new page from the top of the list
 };
 renderFeed();
+
+/* Latest post from X.
+   By default this shows one post from the @alphexbyte timeline. X decides which one,
+   and it may not be the newest. To show a particular post, paste its link below,
+   e.g. 'https://x.com/alphexbyte/status/1234567890'. */
+const X_POST_URL = '';
+
+(function(){
+  const box=$('#xPost'), id=(X_POST_URL.match(/status\/(\d+)/)||[])[1];
+  let run=0, started=false;
+  function draw(){
+    const mine=++run, holder=document.createElement('div');
+    const opts={theme:document.documentElement.dataset.theme,dnt:true,align:'center'};
+    box.appendChild(holder);
+    const made = id
+      ? twttr.widgets.createTweet(id,holder,opts)
+      : twttr.widgets.createTimeline({sourceType:'profile',screenName:'alphexbyte'},holder,{...opts,tweetLimit:1});
+    made.then(el=>{
+      if(el && mine===run) [...box.children].forEach(c=>{if(c!==holder)c.remove()});
+      else holder.remove();   // failed or outdated: keep what is already showing
+    }).catch(()=>holder.remove());
+  }
+  /* load X's script only when the reader gets close to this section */
+  function load(){
+    const js=document.createElement('script');
+    js.src='https://platform.twitter.com/widgets.js'; js.async=true;
+    js.onload=()=>window.twttr&&twttr.ready(()=>{started=true;draw()});
+    document.head.appendChild(js);
+  }
+  if('IntersectionObserver' in window){
+    const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();load()}},{rootMargin:'600px'});
+    near.observe($('#x'));
+  }else load();
+  new MutationObserver(()=>{if(started)draw()}).observe(document.documentElement,{attributeFilter:['data-theme']});
+})();
 
 /* Newsletter sign-up.
    Saves emails to the Google Sheet through the Apps Script Web App. */

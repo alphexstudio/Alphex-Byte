@@ -208,4 +208,14 @@ const ARTICLES = [
   featured: false,
   trending: 1
 },
+{
+  slug: "india-sim-binding-whatsapp-messaging-apps-2027",
+  date: "2026-12-14",
+  category: "Tech",
+  title: "India Makes SIM Binding Mandatory for New WhatsApp Accounts From January 2027",
+  summary: "India's Department of Telecommunications will require messaging apps to verify SIM presence for new registrations from January 1, 2027. Existing accounts will also undergo automated checks, with phased restrictions possible for users who do not comply.",
+  image: "images/india-sim-binding-whatsapp-messaging-apps-2027/cover.png",
+  featured: true,
+  trendingRank: 0
+},
 ];

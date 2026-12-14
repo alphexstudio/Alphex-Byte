@@ -227,5 +227,15 @@ const ARTICLES = [
   image: "images/qualcomm-firewheel-ai-chip-xiaomi-global-phone/cover.png",
   featured: false,
   trending: 0
+},   
+{
+  slug: "realme-17-ultra-design-cooling-system-india",
+  date: "2026-12-14",
+  category: "Gadgets",
+  title: "Realme 17 Ultra Design Revealed Ahead of India Launch; Gaming-Focused Cooling System Teased",
+  summary: "Realme has revealed the Realme 17 Ultra in Ultra Red and Ultra Silver, showcasing its metal frame, rear lighting, airflow outlets and Power Pins ahead of its India launch. The chipset, battery, pricing and complete cooling details remain unconfirmed.",
+  image: "images/realme-17-ultra-design-cooling-system-india/cover.webp",
+  featured: true,
+  trendingRank: 0
 },
 ];

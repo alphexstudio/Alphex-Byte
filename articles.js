@@ -225,7 +225,7 @@ const ARTICLES = [
   title: "Qualcomm’s Dedicated AI Chip Could Debut in a Xiaomi Phone Headed for Global Markets",
   summary: "Xiaomi is reportedly developing a global smartphone featuring Qualcomm’s dedicated Firewheel AI coprocessor alongside the Snapdragon 8 Elite Extreme Gen 6. The unconfirmed device could bring more powerful on-device AI, although thermal management remains a major challenge.",
   image: "images/qualcomm-firewheel-ai-chip-xiaomi-global-phone/cover.png",
-  featured: true,
-  trendingRank: 0
+  featured: false,
+  trending: 0
 },
 ];

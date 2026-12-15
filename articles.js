@@ -259,4 +259,14 @@ const ARTICLES = [
   featured: true,
   trending: 1
 },
+{
+  slug: 'iqoo-15r-price-hike-india-december-2026',
+  date: '2026-12-15',
+  category: 'Gadgets',
+  title: 'iQOO 15R Price Increased by Up to ₹10,000 in India: Check New Prices',
+  summary: 'iQOO has raised the 15R price in India by up to ₹10,000. Check the revised prices, launch-to-current price history, specifications and what buyers should know.',
+  image: 'images/iqoo-15r-price-hike-india-december-2026/cover.png',
+  featured: true,
+  trending: 1
+},
 ];

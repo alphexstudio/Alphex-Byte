@@ -269,4 +269,14 @@ const ARTICLES = [
   featured: true,
   trending: 1
 },
+{
+  slug: 'xiaomi-18t-bis-india-december-2026',
+  date: '2026-12-15',
+  category: 'Gadgets',
+  title: 'Xiaomi 18T Could Be Coming to India: BIS Listing Sparks Camera and Display Buzz',
+  summary: 'An alleged Xiaomi 18T India variant has appeared in a BIS listing. Here is what the certification confirms, what the leaks suggest, and what remains unverified.',
+  image: 'images/xiaomi-18t-bis-india-december-2026/cover.png',
+  featured: true,
+  trending: 1
+},
 ];

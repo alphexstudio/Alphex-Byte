@@ -246,7 +246,8 @@ const ARTICLES = [
   summary: "Lenovo Yoga Tab Gen 2 arrives in India at ₹69,999 with an 11.1-inch 4K 144Hz display, Dimensity 9500s chipset, 11,000mAh battery and Android 17.",
   image: "images/lenovo-yoga-tab-gen-2-india-launch/cover.webp",
   featured: false,
-  trending: 1
+  trending: 1,
+  launch: true
 },
 {
   slug: "samsung-galaxy-s27-pro-camera-bump-leak",
@@ -256,7 +257,6 @@ const ARTICLES = [
   summary: "A new CAD-based leak suggests the Samsung Galaxy S27 Pro could have a 4.26mm camera bump, taking its maximum thickness to 12.23mm. The raised lens rings may also leave some desk wobble.",
   image: "images/samsung-galaxy-s27-pro-camera-bump-leak/cover.webp",
   featured: true,
-  trending: 1,
-  launch: true
+  trending: 1
 },
 ];

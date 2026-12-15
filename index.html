@@ -97,8 +97,8 @@ section{margin-top:72px}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
 .head h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
 .head h2 small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
-.head a{font-size:14px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:6px;transition:color .2s}
-.head a:hover{color:var(--text)}
+.head a,.head button{font-size:14px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:6px;transition:color .2s}
+.head a:hover,.head button:hover{color:var(--text)}
 
 /* ---------- featured: dark elevated block ---------- */
 /* full-width dark band, edge to edge */
@@ -178,6 +178,17 @@ section{margin-top:72px}
 .new{position:absolute;left:12px;top:12px;z-index:2;padding:4px 10px;border-radius:99px;background:var(--text);color:var(--bg);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .grid3 .empty,.grid4 .empty{grid-column:1/-1}
 
+/* ---------- launches slider ---------- */
+.slider{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-top:6px;margin-top:-6px}
+.slider::-webkit-scrollbar{display:none}
+.slider>*{scroll-snap-align:start}
+.slider .card h3{font-size:16.5px}
+.slider .empty{grid-column:1/-1;width:100%}
+.slider-nav{display:flex;gap:8px}
+.slider-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--text);transition:background .2s,color .2s,border-color .2s}
+.slider-nav button:hover:not(:disabled){background:var(--text);color:var(--bg);border-color:var(--text)}
+.slider-nav button:disabled{opacity:.3;cursor:default}
+
 /* ---------- newsletter ---------- */
 .news{margin-top:80px;border-radius:30px;padding:56px 48px;display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap;color:var(--text);position:relative;overflow:hidden;
   background:var(--soft);border:1px solid var(--line)}
@@ -226,6 +237,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
   .rail{position:static;grid-template-columns:1fr 1fr;align-items:start}
   .grid3{grid-template-columns:repeat(2,1fr)}
   .grid4{grid-template-columns:repeat(2,1fr)}
+  .slider{grid-auto-columns:calc((100% - 24px)/2)}
   .search-btn{min-width:0;width:40px;padding:0;justify-content:center}.search-btn span,.search-btn kbd{display:none}
 }
 @media(max-width:760px){
@@ -246,7 +258,8 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
   .row .art{order:2;aspect-ratio:1}.row .ex{display:none}.row h3{font-size:16.5px;margin:6px 0}
   .rail,.grid3,.grid4{grid-template-columns:1fr}
   .grid4{grid-template-columns:repeat(2,1fr);gap:24px 14px}
-  .grid4 .card h3{font-size:15px}
+  .grid4 .card h3,.slider .card h3{font-size:15px}
+  .slider{grid-auto-columns:calc((100% - 14px)/2);gap:14px}
   .foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}
   .news{padding:34px 22px;border-radius:24px;margin-top:56px}.news form{flex-direction:column}.news input{flex:none}
   #formMsg{text-align:left;margin-top:-22px}
@@ -338,8 +351,13 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
   </section>
 
   <section id="gadgets">
-    <div class="head"><h2><small>Just announced</small>Recent launches</h2><a href="#latest" data-go="Gadgets">All gadgets <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="grid4" id="launches"></div>
+    <div class="head"><h2>Recent launches</h2>
+      <div class="slider-nav" id="lNav" hidden>
+        <button id="lPrev" aria-label="Previous launches"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button id="lNext" aria-label="Next launches"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="slider" id="launches"></div>
   </section>
 
   <section id="ai">
@@ -502,8 +520,23 @@ const fillSection = (gridSel, list, html, emptyMsg) => {
 const aiList = POSTS.filter(p=>p.cat==='AI').slice(0,3);
 fillSection('#aiGrid', aiList, aiList.map(p=>card(p)).join(''), 'AI stories are on the way.');
 
-const gad = POSTS.filter(p => p.launch).slice(0,4);
+/* Recent launches: only stories with launch: true, slid with Previous / Next */
+const gad = POSTS.filter(p => p.launch);
 fillSection('#launches', gad, gad.map(p=>card(p, '<span class="new">New</span>')).join(''), 'No launches yet.');
+(function(){
+  const lt=$('#launches'), prev=$('#lPrev'), next=$('#lNext'), nav=$('#lNav');
+  const gap=()=>parseFloat(getComputedStyle(lt).columnGap)||0;
+  const upd=()=>{
+    nav.hidden = !(lt.scrollWidth > lt.clientWidth + 2);
+    prev.disabled = lt.scrollLeft <= 2;
+    next.disabled = lt.scrollLeft + lt.clientWidth >= lt.scrollWidth - 2;
+  };
+  prev.onclick=()=>lt.scrollBy({left:-(lt.clientWidth+gap()),behavior:'smooth'});
+  next.onclick=()=>lt.scrollBy({left:lt.clientWidth+gap(),behavior:'smooth'});
+  lt.addEventListener('scroll',upd,{passive:true});
+  addEventListener('resize',upd);
+  upd(); setTimeout(upd,400);
+})();
 
 const mini = (p,lead,sub) => `<a class="post mini" href="${link(p)}">${lead}<span><h3>${esc(p.title)}</h3><span class="meta">${sub}</span></span></a>`;
 const trend = POSTS.filter(p=>p.trending).sort((a,b)=>a.trending-b.trending).slice(0,4);

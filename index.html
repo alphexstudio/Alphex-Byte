@@ -110,29 +110,26 @@ section{margin-top:72px}
 #featured .label{display:flex;align-items:center;justify-content:space-between;padding:0 0 18px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 #featured .label b{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:700}
 #featured .label b::before{content:"";width:9px;height:9px;border-radius:3px;background:#fff}
-.hero{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:64px;align-items:stretch}
-.lead{position:relative;min-height:580px;border-radius:28px;overflow:hidden;isolation:isolate;box-shadow:0 60px 110px -50px rgba(0,0,0,.9)}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.lead{position:relative;min-height:540px;border-radius:24px;overflow:hidden;isolation:isolate}
 .lead .art{position:absolute;inset:0;border-radius:0}
 .lead::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,8,0) 32%,rgba(5,5,8,.5) 64%,rgba(5,5,8,.93))}
-.lead .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:46px 120px 46px 46px;color:#fff;display:block}
+.lead .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 96px 40px 40px;color:#fff;display:block}
 .lead .tag{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:7px 14px;border-radius:99px;color:#fff}
 .lead h3{font-size:clamp(30px,4vw,56px);font-weight:700;letter-spacing:-.045em;line-height:1.04;margin:20px 0 14px;max-width:18ch;text-wrap:balance}
 .lead:hover h3{color:#fff}
 .lead .ex{font-size:17px;line-height:1.55;color:rgba(255,255,255,.75);max-width:54ch;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lead .meta{color:rgba(255,255,255,.55)}
-.lead .go{position:absolute;right:40px;bottom:46px;z-index:3;width:58px;height:58px;border-radius:50%;background:#fff;color:#0c0d10;display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.lead .go{position:absolute;right:32px;bottom:40px;z-index:3;width:52px;height:52px;border-radius:50%;background:#fff;color:#0c0d10;display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .lead .go svg{width:22px;height:22px;stroke-width:1.8}
 .lead:hover .go{transform:rotate(-45deg) scale(1.08)}
-.side{display:flex;flex-direction:column;justify-content:center}
-.also{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-bottom:20px}
-.side .post{display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:12px;align-items:start;padding:26px 0;border-top:1px solid var(--line);transition:padding .35s cubic-bezier(.2,.8,.2,1)}
-.side .post:last-child{border-bottom:1px solid var(--line)}
-.side .post:hover{padding-left:10px}
-.side .n{font-size:13px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.04em;padding-top:5px}
-.side h3{font-size:22px;font-weight:600;letter-spacing:-.028em;line-height:1.22;margin:8px 0 10px;color:var(--text)}
+.side{display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
+.side .post{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:22px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.side .post:first-child{border-top:0;padding-top:0}
+.side .post:last-child{padding-bottom:0}
+.side .art{order:2;aspect-ratio:4/3;border-radius:16px}
+.side h3{font-size:19px;font-weight:600;letter-spacing:-.025em;line-height:1.25;margin:8px 0;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .side .post:hover h3{color:#fff}
-.side .arr{width:20px;height:20px;margin-top:6px;color:var(--faint);opacity:0;transform:translate(-8px,8px);transition:.35s cubic-bezier(.2,.8,.2,1)}
-.side .post:hover .arr{opacity:1;transform:none;color:#fff}
 
 /* ---------- latest ---------- */
 .split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
@@ -222,8 +219,9 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
 
 /* ---------- responsive ---------- */
 @media(max-width:1060px){
-  .hero{grid-template-columns:1fr;gap:40px}
-  .lead{min-height:480px}
+  .hero{grid-template-columns:1fr;gap:28px}
+  .lead{min-height:460px}
+  .side{grid-template-rows:none}
   .split{grid-template-columns:1fr;gap:48px}
   .rail{position:static;grid-template-columns:1fr 1fr;align-items:start}
   .grid3{grid-template-columns:repeat(2,1fr)}
@@ -243,7 +241,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
   #featured .label{padding:0 0 14px}
   .lead{min-height:440px;border-radius:22px}.lead .cap{padding:24px 24px 26px}
   .lead .go{width:46px;height:46px;right:18px;top:18px;bottom:auto}.lead .go svg{width:18px;height:18px}
-  .side .post{padding:20px 0}.side h3{font-size:18px}
+  .side .post{grid-template-columns:minmax(0,1fr) 96px;gap:16px;padding:18px 0}.side h3{font-size:16.5px}
   .row{grid-template-columns:minmax(0,1fr) 104px;gap:16px;padding:18px 0}
   .row .art{order:2;aspect-ratio:1}.row .ex{display:none}.row h3{font-size:16.5px;margin:6px 0}
   .rail,.grid3,.grid4{grid-template-columns:1fr}
@@ -492,7 +490,7 @@ if (FEATURED.length) {
   const [lead, ...rest] = FEATURED;
   $('#featGrid').innerHTML =
     `<a class="post lead" href="${link(lead)}">${art(lead)}<span class="cap"><span class="tag">${lead.cat}</span><h3>${esc(lead.title)}</h3><span class="ex">${esc(lead.summary)}</span><span class="meta">${meta(lead)}</span></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>` +
-    `<div class="side"><span class="also">Also featured</span>${rest.map((p,i)=>`<a class="post" href="${link(p)}"><span class="n">0${i+2}</span><span><span class="tag">${p.cat}</span><h3>${esc(p.title)}</h3><span class="meta">${meta(p)}</span></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`).join('')}</div>`;
+    `<div class="side">${rest.map(p=>`<a class="post" href="${link(p)}"><span><span class="tag">${p.cat}</span><h3>${esc(p.title)}</h3><span class="meta">${meta(p)}</span></span>${art(p)}</a>`).join('')}</div>`;
 } else {
   $('#featGrid').style.display = 'block';
   $('#featGrid').innerHTML = EMPTY('Our first stories are on the way. Check back soon.');

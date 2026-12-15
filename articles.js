@@ -256,6 +256,7 @@ const ARTICLES = [
   summary: "A new CAD-based leak suggests the Samsung Galaxy S27 Pro could have a 4.26mm camera bump, taking its maximum thickness to 12.23mm. The raised lens rings may also leave some desk wobble.",
   image: "images/samsung-galaxy-s27-pro-camera-bump-leak/cover.webp",
   featured: true,
-  trending: 1
+  trending: 1,
+  launch: true
 },
 ];

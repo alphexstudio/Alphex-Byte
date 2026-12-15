@@ -18,6 +18,126 @@
   document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();
 </script>
 <link rel="stylesheet" href="site.css">
+<style>
+/* ===== Article page (scoped to .a-page so it never touches the rest of the site) ===== */
+.a-page{
+  --ab-acc:#6d63ff;
+  --ab-line:color-mix(in srgb,var(--text) 12%,transparent);
+  --ab-muted:color-mix(in srgb,var(--text) 62%,var(--bg));
+  --ab-navy:#0a2a66;
+  --ab-sum-bg:color-mix(in srgb,#6d63ff 7%,var(--bg));
+  --ab-sum-line:color-mix(in srgb,#6d63ff 20%,var(--bg));
+  --ab-tr-bg:color-mix(in srgb,#ffb648 16%,var(--bg));
+  --ab-tr-line:color-mix(in srgb,#d68a1a 28%,var(--bg));
+  padding:0 0 64px;
+}
+[data-theme="dark"] .a-page{--ab-navy:#cfe0ff}
+
+/* Hero */
+.ah{position:relative;overflow:hidden;color:#fff;padding:40px 0 140px;
+  background:
+    radial-gradient(60% 80% at 62% 62%,#0b63c4 0%,rgba(11,99,196,0) 70%),
+    linear-gradient(160deg,#03275c 0%,#021a43 100%)}
+.ah::before{content:"";position:absolute;right:-70px;top:34%;width:230px;height:230px;border-radius:50%;
+  border:36px solid rgba(90,170,255,.2);pointer-events:none}
+.ah::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-1px;height:80px;background:var(--bg);
+  border-radius:50% 50% 0 0/100% 100% 0 0}
+.ah .wrap{position:relative;z-index:1}
+.ah-back{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;color:rgba(255,255,255,.75);text-decoration:none;margin-bottom:22px}
+.ah-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ah-back:hover{color:#fff}
+.ah-tag{display:inline-block;margin:0 0 14px 0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:.8rem;font-weight:600}
+.ah h1{margin:0;max-width:920px;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.12;font-weight:600;letter-spacing:-.02em;color:#fff}
+.ah-sum{margin:20px 0 0;max-width:880px;font-size:clamp(1.02rem,1.6vw,1.25rem);line-height:1.55;color:#cfe0ff}
+.ah-row{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.ah-by{display:flex;align-items:center;gap:12px;color:#cfe0ff;font-size:.98rem;min-width:0}
+.ah-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;color:#fff;
+  background:linear-gradient(135deg,#6d63ff,#2d8cff);border:2px solid rgba(255,255,255,.35)}
+.ah-by b{color:#fff;font-weight:700}
+.ah-by i{width:1px;height:22px;background:rgba(255,255,255,.35);font-style:normal}
+.ah-share{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:0;border-radius:999px;background:#fff;color:#0a2a66;
+  font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+.ah-share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ah-share:hover{background:#e8f0ff}
+.ah-share:focus-visible{outline:3px solid #9cc3ff;outline-offset:2px}
+
+/* Cover overlaps hero */
+.ac{position:relative;z-index:2;margin:-96px auto 0}
+.ac-img{border-radius:22px;overflow:hidden;aspect-ratio:2/1;max-height:540px;width:100%;background:#0b1d3a;box-shadow:0 18px 50px rgba(2,26,67,.25)}
+.ac-img>*{display:block;width:100%;height:100%;object-fit:cover}
+.ac-cap{margin:14px 0 0;text-align:center;font-style:italic;font-size:.92rem;color:var(--ab-muted)}
+
+/* Main grid */
+.ag{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;margin-top:36px;align-items:start}
+.ag-main{min-width:0}
+
+/* Highlights */
+.hl{background:var(--ab-sum-bg);border:1px solid var(--ab-sum-line);border-radius:22px;padding:28px 30px;margin:0 0 32px}
+.hl h2{margin:0 0 14px;font-size:1.6rem;line-height:1.2;font-weight:700;color:var(--text)}
+.hl ul{margin:0;padding:0 0 0 22px;display:grid;gap:14px}
+.hl li{font-size:1.08rem;line-height:1.55;font-weight:500;color:var(--ab-navy)}
+.hl li::marker{color:var(--ab-navy)}
+
+/* Body */
+.a-page .a-body{max-width:none;padding:0;margin:0}
+.a-page .a-body>*:first-child{margin-top:0}
+.a-page .a-body p{margin:0 0 1.15em;font-size:1.1rem;line-height:1.75;color:var(--text)}
+.a-page .a-body h2{margin:1.8em 0 .6em;font-size:1.55rem;line-height:1.25;letter-spacing:-.01em}
+.a-page .a-body h3{margin:1.5em 0 .5em;font-size:1.25rem;line-height:1.3}
+.a-page .a-body ul,.a-page .a-body ol{margin:0 0 1.2em;padding-left:1.4em;font-size:1.08rem;line-height:1.7}
+.a-page .a-body a{color:var(--ab-acc);text-decoration:underline;text-underline-offset:3px}
+.a-page .a-body img{max-width:100%;height:auto;border-radius:14px}
+.a-page .a-body blockquote{margin:1.4em 0;padding:4px 0 4px 18px;border-left:4px solid var(--ab-acc);color:var(--ab-muted);font-size:1.12rem}
+.a-page .a-body table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;margin:0 0 1.3em}
+.a-page .a-body th,.a-page .a-body td{padding:10px 14px;border:1px solid var(--ab-line);text-align:left}
+
+/* Trending sidebar */
+.tr{position:sticky;top:88px;background:var(--ab-tr-bg);border:1px solid var(--ab-tr-line);border-radius:22px;padding:24px 22px 8px}
+.tr h2{margin:0 0 14px;padding-bottom:16px;border-bottom:1px solid var(--ab-tr-line);text-align:center;font-size:1.55rem;font-weight:700;color:var(--ab-navy)}
+.tr a{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ab-tr-line);text-decoration:none;color:inherit}
+.tr a:last-child{border-bottom:0}
+.tr-th{flex:none;width:76px;height:76px;border-radius:12px;overflow:hidden;background:#0b1d3a}
+.tr-th>*{display:block;width:100%;height:100%;object-fit:cover}
+.tr-tx{min-width:0}
+.tr-tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:1rem;line-height:1.35;color:var(--ab-navy)}
+.tr a:hover .tr-tt{text-decoration:underline}
+.tr-m{margin-top:6px;font-size:.82rem;color:var(--ab-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Related carousel */
+.rl{position:relative;margin-top:56px}
+.rl-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
+.rl-head h2{margin:0;font-size:1.5rem}
+.rl-head a{font-size:.95rem;font-weight:600;color:var(--ab-acc);text-decoration:none}
+.rl-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 2px 10px;scroll-behavior:smooth}
+.rl-track::-webkit-scrollbar{display:none}
+.rl-card{flex:none;width:min(340px,80vw);scroll-snap-align:start;display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--ab-line);border-radius:16px;
+  background:var(--bg);text-decoration:none;color:inherit}
+.rl-card:hover{border-color:var(--ab-acc)}
+.rl-card .tr-th{width:88px;height:88px}
+.rl-card .tr-tt{-webkit-line-clamp:3;color:var(--text)}
+.rl-next{position:absolute;right:-6px;top:calc(50% + 14px);width:44px;height:44px;border-radius:50%;border:1px solid var(--ab-line);background:var(--bg);
+  color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.rl-next svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rl-next:focus-visible,.rl-card:focus-visible,.tr a:focus-visible{outline:3px solid var(--ab-acc);outline-offset:2px}
+
+/* Not found */
+.nf{padding:80px 0;max-width:640px}
+.nf h1{margin:16px 0 10px}
+.nf a{color:var(--ab-acc)}
+
+@media (max-width:960px){
+  .ag{grid-template-columns:1fr}
+  .tr{position:static}
+}
+@media (max-width:640px){
+  .ah{padding:28px 0 110px}
+  .ac{margin-top:-78px}
+  .ac-img{aspect-ratio:4/3;border-radius:16px}
+  .hl{padding:22px 20px}
+  .ah-row{align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.rl-track{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -41,13 +161,8 @@
   </div>
 </header>
 
-<main class="wrap" id="top">
-  <article class="a-wrap" id="article" aria-live="polite"></article>
-
-  <section id="moreWrap" aria-label="More stories" hidden>
-    <div class="head"><h2><small>More to read</small>Keep reading</h2><a href="index.html#latest">View the full feed <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="grid3" id="moreGrid"></div>
-  </section>
+<main id="top">
+  <article class="a-page" id="article" aria-live="polite"></article>
 </main>
 
 <footer>
@@ -81,14 +196,16 @@
 <script>
 const setTag=(attr,key,val)=>{let el=document.head.querySelector(`meta[${attr}="${key}"]`);if(!el){el=document.createElement('meta');el.setAttribute(attr,key);document.head.appendChild(el);}el.content=val;};
 const BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+const NEXT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 const root=$('#article');
 const slug=new URLSearchParams(location.search).get('slug');
 const p=POSTS.find(x=>x.slug===slug);
-const dateLine=(p,extra)=>esc(`${p.author||'Alphex Byte'} · ${day(p)}${extra?' · '+extra:''}`);
+const initials=n=>(n||'Alphex Byte').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
 function notFound(){
   document.title='Story not found — Alphex Byte';
-  root.innerHTML=`<div class="a-col"><a class="back" href="index.html">${BACK}All stories</a><h1>We couldn’t find that story</h1><p class="a-sum">The link may be old or mistyped. Head back to the homepage to browse the latest stories.</p></div>`;
+  root.innerHTML=`<div class="wrap"><div class="nf"><a class="ah-back" style="color:inherit" href="index.html">${BACK}All stories</a><h1>We couldn’t find that story</h1><p>The link may be old or mistyped. <a href="index.html">Head back to the homepage</a> to browse the latest stories.</p></div></div>`;
 }
 
 async function loadBody(p){
@@ -99,6 +216,57 @@ async function loadBody(p){
     if(r.ok&&t.trim()&&!/^\s*<!doctype|^\s*<html/i.test(t)) return t;
   }catch(e){}
   return `<p>The full article will appear here.</p>`;
+}
+
+/* ---------- Automatic highlights ----------
+   Picks the most informative sentences from the article body.
+   Override any time by adding  highlights:["...","..."]  to a post in articles.js. */
+function sentenceSplitter(){
+  try{return new RegExp('(?<!\\b(?:Rs|Mr|Mrs|Ms|Dr|vs|No|Inc|Ltd|Co|St|approx)\\.)(?<=[.!?])\\s+(?=[A-Z0-9“"‘\'₹$])');}
+  catch(e){return /(?<=[.!?])\s+(?=[A-Z0-9])/;} // very old browsers: simple fallback
+}
+const tokens=s=>new Set((s.toLowerCase().match(/[a-z0-9]{4,}/g)||[]));
+const overlap=(a,b)=>{if(!a.size||!b.size)return 0;let n=0;a.forEach(w=>{if(b.has(w))n++});return n/Math.min(a.size,b.size);};
+
+function pickHighlights(p,bodyEl){
+  if(Array.isArray(p.highlights)&&p.highlights.length) return p.highlights.slice(0,5);
+  const words=bodyEl.textContent.trim().split(/\s+/).length;
+  if(words<60) return [];
+  const SPLIT=sentenceSplitter();
+  const skip=/(click here|subscribe|follow us|read (also|more)|sponsored|affiliate|image credit|source:|also read|stay tuned|let us know|in the comments)/i;
+  const nodes=[...bodyEl.querySelectorAll('p,li')].filter(n=>!n.closest('blockquote,figure,figcaption,table'));
+  const cands=[];
+  nodes.forEach((n,pi)=>{
+    const t=n.textContent.replace(/\s+/g,' ').trim();
+    if(!t) return;
+    t.split(SPLIT).forEach(raw=>{
+      const s=raw.trim();
+      if(s.length<45||s.length>230||/\?$/.test(s)||skip.test(s)) return;
+      let score=0;
+      if(/\d/.test(s)) score+=2;
+      if(/(₹|\bRs\.?\s?\d|\$\s?\d|€|£|%|\b\d+\s?(GB|TB|MP|mAh|Hz|W|nm|inch|mm|fps|GHz)\b)/i.test(s)) score+=2;
+      const kw=(s.match(/\b(launch|unveil|announc|reveal|introduc|releas|price|priced|hike|raised|cut|available|sale|starts?|confirm|support|feature|battery|camera|display|processor|chip|rollout|rolling out|update|beta|partnership|acquir|report)\w*/gi)||[]).length;
+      score+=Math.min(kw,3)*0.9;
+      if(/^[A-Z][\w&.\-]+(\s[A-Z0-9][\w&.\-]+)*\s(has|have|is|are|will|launched|announced|unveiled|raised|confirmed)/.test(s)) score+=1;
+      score+= pi===0?1.5 : pi===1?1 : pi===2?0.5 : 0;
+      if(/^(also|but|however|meanwhile|that said|and|so)\b/i.test(s)) score-=0.5;
+      cands.push({s,score,i:cands.length,tk:tokens(s)});
+    });
+  });
+  const sumTk=tokens(p.summary||'');
+  const limit=words>600?4:3;
+  const picked=[];
+  cands.filter(c=>c.score>=2.5).sort((a,b)=>b.score-a.score||a.i-b.i).forEach(c=>{
+    if(picked.length>=limit) return;
+    if(overlap(c.tk,sumTk)>0.8) return;                       // just repeats the subtitle
+    if(picked.some(x=>overlap(x.tk,c.tk)>0.6)) return;        // near-duplicate
+    picked.push(c);
+  });
+  return picked.sort((a,b)=>a.i-b.i).map(c=>c.s);
+}
+
+function trendItem(x,cls){
+  return `<a ${cls?`class="${cls}" `:''}href="${link(x)}"><div class="tr-th">${art(x,x.title)}</div><div class="tr-tx"><div class="tr-tt">${esc(x.title)}</div><div class="tr-m">${esc(`${x.author||'Alphex Byte'} | ${day(x)}`)}</div></div></a>`;
 }
 
 async function render(){
@@ -113,25 +281,81 @@ async function render(){
   if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c);}
   c.href=new URL(link(p),location.href).href;
 
-  root.innerHTML=`
-    <div class="a-col">
-      <a class="back" href="index.html">${BACK}All stories</a>
-      <span class="tag">${p.cat}</span>
-      <h1>${esc(p.title)}</h1>
-      <p class="a-sum">${esc(p.summary)}</p>
-      <span class="meta" id="metaLine">${dateLine(p)}</span>
-    </div>
-    <div class="a-cover">${art(p,p.title)}</div>
-    <div class="a-col a-body" id="body"></div>`;
+  const author=p.author||'Alphex Byte';
+  const others=POSTS.filter(x=>x!==p);
+  const trending=others.slice(0,4);
+  const related=[...others.filter(x=>x.cat===p.cat),...others.filter(x=>x.cat!==p.cat)].slice(0,8);
 
+  root.innerHTML=`
+    <section class="ah">
+      <div class="wrap">
+        <a class="ah-back" href="index.html">${BACK}All stories</a><br>
+        <span class="ah-tag">${esc(p.cat)}</span>
+        <h1>${esc(p.title)}</h1>
+        <p class="ah-sum">${esc(p.summary)}</p>
+        <div class="ah-row">
+          <div class="ah-by"><span class="ah-av" aria-hidden="true">${esc(initials(author))}</span><span>by <b>${esc(author)}</b></span><i></i><span id="metaLine">Published: ${esc(day(p))}</span></div>
+          <button class="ah-share" id="share" type="button">${SHARE}<span id="shareLbl">Share</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <figure class="ac" style="margin-bottom:0">
+        <div class="ac-img">${art(p,p.title)}</div>
+        <figcaption class="ac-cap">Image Credit: ${esc(p.credit||p.imageCredit||'Alphex Byte')}</figcaption>
+      </figure>
+
+      <div class="ag">
+        <div class="ag-main">
+          <section class="hl" id="hl" aria-labelledby="hlT" hidden><h2 id="hlT">Highlights</h2><ul id="hlList"></ul></section>
+          <div class="a-body" id="body"></div>
+        </div>
+        <aside class="tr" aria-label="Trending news">
+          <h2>Trending News</h2>
+          ${trending.map(x=>trendItem(x)).join('')}
+        </aside>
+      </div>
+
+      ${related.length?`<section class="rl" aria-label="Keep reading">
+        <div class="rl-head"><h2>Keep reading</h2><a href="index.html#latest">View the full feed</a></div>
+        <div class="rl-track" id="rlTrack">${related.map(x=>trendItem(x,'rl-card')).join('')}</div>
+        <button class="rl-next" id="rlNext" type="button" aria-label="Scroll to next stories">${NEXT}</button>
+      </section>`:''}
+    </div>`;
+
+  // Share
+  const lbl=$('#shareLbl');
+  $('#share').addEventListener('click',async()=>{
+    const url=location.href;
+    try{
+      if(navigator.share){await navigator.share({title:p.title,text:p.summary,url});return;}
+      await navigator.clipboard.writeText(url);
+      lbl.textContent='Link copied';setTimeout(()=>lbl.textContent='Share',2000);
+    }catch(e){}
+  });
+
+  // Carousel arrow
+  const track=$('#rlTrack'),next=$('#rlNext');
+  if(track&&next){
+    next.addEventListener('click',()=>{
+      const atEnd=track.scrollLeft+track.clientWidth>=track.scrollWidth-8;
+      track.scrollTo({left:atEnd?0:track.scrollLeft+360});
+    });
+  }
+
+  // Body + highlights
   const body=$('#body');
   body.innerHTML=await loadBody(p);
   body.querySelectorAll('img').forEach(i=>{i.loading='lazy';i.decoding='async';});
   const words=body.textContent.trim().split(/\s+/).length;
-  if(words>80) $('#metaLine').innerHTML=dateLine(p,Math.max(1,Math.round(words/200))+' min read');
+  if(words>80) $('#metaLine').textContent=`Published: ${day(p)} · ${Math.max(1,Math.round(words/200))} min read`;
 
-  const more=[...POSTS.filter(x=>x!==p&&x.cat===p.cat),...POSTS.filter(x=>x!==p&&x.cat!==p.cat)].slice(0,3);
-  if(more.length){$('#moreGrid').innerHTML=more.map(x=>card(x)).join('');$('#moreWrap').hidden=false;}
+  const hl=pickHighlights(p,body);
+  if(hl.length>=2||(Array.isArray(p.highlights)&&hl.length)){
+    $('#hlList').innerHTML=hl.map(h=>`<li>${esc(h)}</li>`).join('');
+    $('#hl').hidden=false;
+  }
 }
 render();
 </script>

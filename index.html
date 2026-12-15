@@ -153,7 +153,7 @@ section{margin-top:64px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .card{padding:14px 14px 22px;border:1px solid var(--line);border-radius:26px;background:var(--bg);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s}
 .card:hover{transform:translateY(-5px);border-color:var(--accent)}
-.card .art{aspect-ratio:4/3;border-radius:18px}
+.card .art{aspect-ratio:16/10;border-radius:18px}
 .card h3{font-size:18px;padding:18px 8px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ov{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:10px;padding:36px 14px 12px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(5,5,8,.72))}
 .ov b{font-weight:500}.ov i{font-style:normal;opacity:.85}
@@ -217,8 +217,8 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
  .srow{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:10px;border-radius:20px}.srow .art{min-height:104px}.tx h3{font-size:16.5px}
  .row{grid-template-columns:minmax(0,1fr) 108px;gap:14px;padding:14px;border-radius:20px;margin-bottom:18px}.row .art{aspect-ratio:1}.row h3{font-size:16.5px}
  .group{padding-left:20px}.when::before{left:-21.5px}
- .rail,.grid4{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr);gap:14px}
- .card{padding:8px 8px 16px;border-radius:20px}.card h3{font-size:15px;padding:12px 4px 0}.slider{grid-auto-columns:calc((100% - 14px)/2);gap:14px}
+ .rail,.grid4{grid-template-columns:1fr}.grid4{gap:16px}.head{flex-wrap:wrap;row-gap:6px}.head h2{font-size:26px}.head a{font-size:14px;white-space:nowrap}.slider-nav{display:none}
+ .card{padding:10px 10px 20px;border-radius:22px}.card h3{font-size:17px;padding:14px 6px 0}.slider{grid-auto-columns:86%;gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
  .band{margin-top:72px;padding:44px 0 48px}
  .news{padding:36px 22px;border-radius:26px;margin-top:72px}.news form{flex-direction:column}.news input{flex:none}
  .foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}
@@ -368,7 +368,7 @@ const meta = p => esc(`${p.author || 'Alphex Byte'} · ${ago(p)}`);
 const link = p => 'article.html?slug=' + encodeURIComponent(p.slug);
 const art = (p, alt = '', badge = '') => `<span class="art">${badge}<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[DEFAULT_ICON[p.cat]]}</svg>${p.image ? `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : ''}</span>`;
 const by = p => esc(p.author || 'Alphex Byte');
-const card = (p, badge='') => `<a class="post card" href="${link(p)}">${art(p, '', badge + `<span class="ov"><b>${by(p)}</b><i>${ago(p)}</i></span>`)}<h3>${esc(p.title)}</h3></a>`;
+const card = (p, badge='') => `<a class="post card" href="${link(p)}">${art(p, '', badge)}<h3>${esc(p.title)}</h3></a>`;
 const _unused = (p, badge) => `<a class="post card" href="${link(p)}">${art(p, '', badge)}<span class="body"><span class="tag">${p.cat}</span><h3>${esc(p.title)}</h3><span class="meta">${meta(p)}</span></span></a>`;
 
 $('#today').textContent = new Date().toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long' });

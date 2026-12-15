@@ -38,7 +38,7 @@ const ago = p => {
 const meta = (p, extra) => esc(`${p.author || 'Alphex Byte'} · ${ago(p)}${extra ? ' · ' + extra : ''}`);
 const link = p => 'article.html?slug=' + encodeURIComponent(p.slug);
 const art = (p, alt = '', badge = '') => `<span class="art">${badge}<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[DEFAULT_ICON[p.cat]]}</svg>${p.image ? `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : ''}</span>`;
-const card = (p, badge) => `<a class="post card" href="${link(p)}">${art(p, '', badge)}<span class="body"><span class="tag">${p.cat}</span><h3>${esc(p.title)}</h3><span class="meta">${meta(p)}</span></span></a>`;
+const card = (p, badge = '') => `<a class="post card" href="${link(p)}">${art(p, '', badge)}<h3>${esc(p.title)}</h3></a>`;
 
 /* Search */
 const search = $('#search'), q = $('#q'), results = $('#results');
@@ -71,12 +71,9 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => {
   if (e.target.closest('[data-close]') || e.target.tagName === 'DIALOG') e.target.closest('dialog').close();
-  if (!e.target.closest('#menu')) setMenu(false);
 });
 
 /* Theme, menu, year */
-function setMenu(open) { $('#nav').classList.toggle('open', open); $('#menu').setAttribute('aria-expanded', open); }
-$('#menu').onclick = () => setMenu(!$('#nav').classList.contains('open'));
 $('#year').textContent = new Date().getFullYear();
 
 const flip = () => {

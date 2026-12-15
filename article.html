@@ -7,8 +7,9 @@
 <meta name="description" content="Daily tech news, gadget launches and AI articles.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230c0d10'/%3E%3Cg fill='%23fff'%3E%3Crect x='7' y='7' width='5' height='5' rx='1.5'/%3E%3Crect x='13.5' y='7' width='5' height='5' rx='1.5'/%3E%3Crect x='7' y='13.5' width='5' height='5' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='5' height='5' rx='1.5'/%3E%3Crect x='7' y='20' width='5' height='5' rx='1.5'/%3E%3Crect x='13.5' y='20' width='5' height='5' rx='1.5'/%3E%3Crect x='20' y='20' width='5' height='5' rx='1.5'/%3E%3C/g%3E%3Crect x='21' y='6' width='5' height='5' rx='1.5' fill='%236d63ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css" rel="stylesheet">
 <script>
@@ -17,26 +18,14 @@
   document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();
 </script>
 <link rel="stylesheet" href="site.css">
-<style>
-/* current footer */
-.foot{grid-template-columns:2fr 1fr 1fr 1fr}
-.giant{font-size:clamp(56px,17.5vw,214px);font-weight:300;letter-spacing:-.06em;line-height:1;white-space:nowrap;text-align:center;margin-top:48px;color:var(--text);opacity:.09;user-select:none}
-.giant b{font-weight:600}
-@media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
-/* social icons */
-.social{display:flex;gap:8px}
-.social a,.foot .social a{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:99px;border:1px solid var(--line);color:var(--text);font-size:18px;transition:background .2s,color .2s}
-.social a:hover,.foot .social a:hover{background:var(--text);color:var(--bg)}
-.foot .social{margin-top:16px}
-
-</style>
 </head>
 <body>
-<header class="wrap">
-  <div class="bar frost">
-    <a class="logo" href="index.html#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--text)"/><g style="fill:var(--bg)"><rect x="7" y="7" width="5" height="5" rx="1.5"/><rect x="13.5" y="7" width="5" height="5" rx="1.5"/><rect x="7" y="13.5" width="5" height="5" rx="1.5"/><rect x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="7" y="20" width="5" height="5" rx="1.5"/><rect x="13.5" y="20" width="5" height="5" rx="1.5"/><rect x="20" y="20" width="5" height="5" rx="1.5"/></g><rect x="21" y="6" width="5" height="5" rx="1.5" style="fill:#6d63ff"/></svg><b class="word"><em>alphex</em><span>byte</span></b></a>
+<div id="progress" aria-hidden="true"></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--text)"/><g style="fill:var(--bg)"><rect x="7" y="7" width="5" height="5" rx="1.5"/><rect x="13.5" y="7" width="5" height="5" rx="1.5"/><rect x="7" y="13.5" width="5" height="5" rx="1.5"/><rect x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="7" y="20" width="5" height="5" rx="1.5"/><rect x="13.5" y="20" width="5" height="5" rx="1.5"/><rect x="20" y="20" width="5" height="5" rx="1.5"/></g><rect x="21" y="6" width="5" height="5" rx="1.5" style="fill:#6d63ff"/></svg><b class="word"><em>alphex</em><span>byte</span></b></a>
     <nav id="nav" aria-label="Main">
-      <a href="index.html#featured">Featured</a><a href="index.html#latest">Latest</a><a href="index.html#gadgets">Gadgets</a><a href="index.html#ai">AI</a>
+      <a href="index.html#featured">Featured</a><a href="index.html#latest">Latest Tech News</a><a href="index.html#gadgets">Recent Launches</a><a href="index.html#ai">AI &amp; Articles</a>
     </nav>
     <div class="tools">
       <button class="search-btn" id="openSearch" aria-label="Search">
@@ -46,6 +35,7 @@
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
       </button>
+      <a class="sub-btn" href="index.html#subscribe">Subscribe</a>
       <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
@@ -54,8 +44,8 @@
 <main class="wrap" id="top">
   <article class="a-wrap" id="article" aria-live="polite"></article>
 
-  <section class="block frost" id="moreWrap" aria-label="More stories" hidden>
-    <div class="head"><h2>Keep reading</h2><a href="index.html#latest">View the full feed →</a></div>
+  <section id="moreWrap" aria-label="More stories" hidden>
+    <div class="head"><h2><small>More to read</small>Keep reading</h2><a href="index.html#latest">View the full feed <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="grid3" id="moreGrid"></div>
   </section>
 </main>
@@ -64,16 +54,20 @@
   <div class="wrap">
     <div class="foot">
       <div><a class="logo" href="index.html" style="color:var(--text);margin-bottom:8px"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--text)"/><g style="fill:var(--bg)"><rect x="7" y="7" width="5" height="5" rx="1.5"/><rect x="13.5" y="7" width="5" height="5" rx="1.5"/><rect x="7" y="13.5" width="5" height="5" rx="1.5"/><rect x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="7" y="20" width="5" height="5" rx="1.5"/><rect x="13.5" y="20" width="5" height="5" rx="1.5"/><rect x="20" y="20" width="5" height="5" rx="1.5"/></g><rect x="21" y="6" width="5" height="5" rx="1.5" style="fill:#6d63ff"/></svg><b class="word"><em>alphex</em><span>byte</span></b></a>Daily tech news, gadget launches and AI articles.<div class="social"><a href="https://www.instagram.com/alphexbyte" target="_blank" rel="noopener" aria-label="Alphex Byte on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://x.com/alphexbyte" target="_blank" rel="noopener" aria-label="Alphex Byte on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></div></div>
-      <div><strong>Sections</strong><a href="index.html#featured">Featured</a><a href="index.html#latest">Latest news</a><a href="index.html#gadgets">Gadget launches</a><a href="index.html#ai">AI</a></div>
+      <div><strong>Sections</strong><a href="index.html#featured">Featured</a><a href="index.html#latest">Latest news</a><a href="index.html#gadgets">Recent launches</a><a href="index.html#ai">AI</a></div>
       <div><strong>Get to know us</strong><a href="about.html">About</a><a href="contact.html">Contact</a></div>
       <div><strong>Legal</strong><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="rss.html">RSS</a></div>
     </div>
-    <div class="giant" aria-hidden="true"><b>alphex</b>byte</div>
     <div class="copy">© <span id="year"></span> Alphex Byte.</div>
+    <div class="copy">
+      <a href="https://weblylaunch.com/byte.alphexai.com">
+        <img src="https://weblylaunch.com/b/byte.alphexai.com.svg?score" alt="Alphex Byte on WeblyLaunch">
+      </a>
+    </div>
   </div>
 </footer>
 
-<dialog id="search" class="frost" aria-label="Search stories">
+<dialog id="search" aria-label="Search stories">
   <div class="s-top">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search AI, phones, laptops…" autocomplete="off">
@@ -90,6 +84,7 @@ const BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-
 const root=$('#article');
 const slug=new URLSearchParams(location.search).get('slug');
 const p=POSTS.find(x=>x.slug===slug);
+const dateLine=(p,extra)=>esc(`${p.author||'Alphex Byte'} · ${day(p)}${extra?' · '+extra:''}`);
 
 function notFound(){
   document.title='Story not found — Alphex Byte';
@@ -124,7 +119,7 @@ async function render(){
       <span class="tag">${p.cat}</span>
       <h1>${esc(p.title)}</h1>
       <p class="a-sum">${esc(p.summary)}</p>
-      <span class="meta" id="metaLine">${meta(p)}</span>
+      <span class="meta" id="metaLine">${dateLine(p)}</span>
     </div>
     <div class="a-cover">${art(p,p.title)}</div>
     <div class="a-col a-body" id="body"></div>`;
@@ -133,10 +128,10 @@ async function render(){
   body.innerHTML=await loadBody(p);
   body.querySelectorAll('img').forEach(i=>{i.loading='lazy';i.decoding='async';});
   const words=body.textContent.trim().split(/\s+/).length;
-  if(words>80) $('#metaLine').innerHTML=meta(p,Math.max(1,Math.round(words/200))+' min read');
+  if(words>80) $('#metaLine').innerHTML=dateLine(p,Math.max(1,Math.round(words/200))+' min read');
 
   const more=[...POSTS.filter(x=>x!==p&&x.cat===p.cat),...POSTS.filter(x=>x!==p&&x.cat!==p.cat)].slice(0,3);
-  if(more.length){$('#moreGrid').innerHTML=more.map(card).join('');$('#moreWrap').hidden=false;}
+  if(more.length){$('#moreGrid').innerHTML=more.map(x=>card(x)).join('');$('#moreWrap').hidden=false;}
 }
 render();
 </script>

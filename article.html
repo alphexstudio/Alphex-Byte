@@ -39,35 +39,35 @@ main#top{padding-top:0!important;margin-top:0!important}
 /* Hero */
 .ah{position:relative;overflow:hidden;color:#fff;padding:40px 0 140px;
   background:
-    radial-gradient(60% 80% at 62% 62%,#6d63ff 0%,rgba(109,99,255,0) 70%),
-    linear-gradient(160deg,#241a6b 0%,#150f45 100%)}
+    radial-gradient(55% 75% at 70% 60%,#23242d 0%,rgba(35,36,45,0) 70%),
+    linear-gradient(160deg,#14151a 0%,#0c0d10 100%)}
 .ah::before{content:"";position:absolute;right:-70px;top:34%;width:230px;height:230px;border-radius:50%;
-  border:36px solid rgba(170,160,255,.2);pointer-events:none}
+  border:36px solid rgba(255,255,255,.06);pointer-events:none}
 .ah::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-1px;height:80px;background:var(--bg);
   border-radius:50% 50% 0 0/100% 100% 0 0}
 .ah .wrap{position:relative;z-index:1}
 .ah-back{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;color:rgba(255,255,255,.75);text-decoration:none;margin-bottom:22px}
 .ah-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ah-back:hover{color:#fff}
-.ah-tag{display:inline-block;margin:0 0 14px 0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:.8rem;font-weight:600}
+.ah-tag{display:inline-block;margin:0 0 14px 0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.8rem;font-weight:600}
 .ah h1{margin:0;max-width:920px;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.12;font-weight:600;letter-spacing:-.02em;color:#fff}
-.ah-sum{margin:20px 0 0;max-width:880px;font-size:clamp(1.02rem,1.6vw,1.25rem);line-height:1.55;color:#e4e0ff}
+.ah-sum{margin:20px 0 0;max-width:880px;font-size:clamp(1.02rem,1.6vw,1.25rem);line-height:1.55;color:rgba(255,255,255,.8)}
 .ah-row{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.ah-by{display:flex;align-items:center;gap:12px;color:#e4e0ff;font-size:.98rem;min-width:0}
+.ah-by{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.8);font-size:.98rem;min-width:0}
 .ah-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;color:#fff;
-  background:linear-gradient(135deg,#8b7dff,#5a49e8);border:2px solid rgba(255,255,255,.35)}
+  background:#6d63ff;border:2px solid rgba(255,255,255,.35)}
 .ah-by b{color:#fff;font-weight:700}
 .ah-by i{width:1px;height:22px;background:rgba(255,255,255,.35);font-style:normal}
-.ah-share{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:0;border-radius:999px;background:#fff;color:#2b2370;
+.ah-share{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:0;border-radius:999px;background:#fff;color:#0c0d10;
   font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
 .ah-share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ah-share:hover{background:#efecff}
-.ah-share:focus-visible{outline:3px solid #c4bdff;outline-offset:2px}
+.ah-share:hover{background:#ececf0}
+.ah-share:focus-visible{outline:3px solid #6d63ff;outline-offset:2px}
 
 /* Cover overlaps hero */
 .ac{position:relative;z-index:2;margin:-96px auto 0}
-.ac-img{border-radius:22px;overflow:hidden;width:100%;background:color-mix(in srgb,var(--text) 5%,var(--bg));box-shadow:0 18px 50px rgba(21,15,69,.28)}
-.ac-img>*{display:block;width:100%;height:auto;max-height:640px;object-fit:contain}
+.ac-img{border-radius:22px;overflow:hidden;width:100%;background:color-mix(in srgb,var(--text) 5%,var(--bg));box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.ac-img img{display:block;width:100%;height:auto;max-width:100%}
 .ac-cap{margin:14px 0 0;text-align:center;font-style:italic;font-size:.92rem;color:var(--ab-muted)}
 
 /* Main grid */
@@ -272,6 +272,17 @@ function trendItem(x,cls){
   return `<a ${cls?`class="${cls}" `:''}href="${link(x)}"><div class="tr-th">${art(x,x.title)}</div><div class="tr-tx"><div class="tr-tt">${esc(x.title)}</div><div class="tr-m">${esc(`${x.author||'Alphex Byte'} | ${day(x)}`)}</div></div></a>`;
 }
 
+function fixGap(){
+  const hero=root.querySelector('.ah'),hd=document.querySelector('header');
+  if(!hero||!hd) return;
+  root.style.marginTop='0px';
+  const gap=Math.round(hero.getBoundingClientRect().top+window.scrollY-hd.offsetHeight);
+  root.style.marginTop=gap>0?(-gap)+'px':'0px';
+}
+addEventListener('resize',fixGap);
+addEventListener('load',fixGap);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fixGap);
+
 async function render(){
   if(!p) return notFound();
   document.title=`${p.title} — Alphex Byte`;
@@ -305,7 +316,7 @@ async function render(){
 
     <div class="wrap">
       <figure class="ac" style="margin-bottom:0">
-        <div class="ac-img">${art(p,p.title)}</div>
+        <div class="ac-img" id="acImg"></div>
         <figcaption class="ac-cap">Image Credit: ${esc(p.credit||p.imageCredit||'Alphex Byte')}</figcaption>
       </figure>
 
@@ -326,6 +337,15 @@ async function render(){
         <button class="rl-next" id="rlNext" type="button" aria-label="Scroll to next stories">${NEXT}</button>
       </section>`:''}
     </div>`;
+
+  // Cover: the real image at its natural proportions (never cropped); fall back to art() if it can't load
+  const ci=$('#acImg');
+  const useArt=()=>{ci.innerHTML=art(p,p.title);};
+  if(p.image){const im=new Image();im.alt=p.title;im.decoding='async';im.onerror=useArt;im.src=p.image;ci.appendChild(im);}
+  else useArt();
+
+  // Close any leftover gap between the navbar and the hero (whatever spacing site.css adds)
+  fixGap();
 
   // Share
   const lbl=$('#shareLbl');

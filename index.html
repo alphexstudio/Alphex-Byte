@@ -102,6 +102,20 @@ section{margin-top:64px}
 .srow .art{height:100%;min-height:130px}
 .tx{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:6px 8px 4px 0}
 .tx h3{font-size:22px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+.ticker{display:flex;align-items:center;height:56px;margin-bottom:28px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);overflow:hidden}
+.tk-label{display:flex;align-items:center;gap:10px;height:100%;padding:0 24px;flex:none;background:var(--text);color:var(--bg);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.tk-label i{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(109,99,255,.7)}70%,100%{box-shadow:0 0 0 9px rgba(109,99,255,0)}}
+.tk-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-track{display:flex;width:max-content;animation:tk 60s linear infinite}
+.tk-view:hover .tk-track{animation-play-state:paused}
+.tk-track a{display:flex;align-items:center;white-space:nowrap;padding-left:30px;font-size:15px;font-weight:500;transition:color .2s}
+.tk-track a::before{content:"";width:5px;height:5px;margin-right:14px;border-radius:50%;background:var(--accent)}
+.tk-track a:hover{color:var(--accent)}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tk-view{overflow-x:auto;scrollbar-width:none}}
+@media(max-width:760px){.ticker{height:48px}.tk-label{padding:0 16px;font-size:12px}.tk-track a{font-size:14px;padding-left:22px}}
 /* latest */
 .split{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start}
 .chips{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin-bottom:28px}
@@ -259,8 +273,8 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
 <div class="navbar"><nav class="wrap" id="nav" aria-label="Main"><a href="#featured">Featured</a><a href="#latest">Latest News</a><a href="#gadgets">Recent Launches</a><a href="#ai">AI &amp; Articles</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div>
 <h1 class="sr" id="top">Alphex Byte: tech, AI and gadget news</h1>
 <section id="featured" aria-label="Featured posts"><div class="wrap">
-<div class="ttl"><h2>News</h2><i></i><span id="today"></span></div>
-<div class="trend"><b><svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg>Trending</b><div class="tags" id="tags"></div></div>
+<div class="ttl"><h2>Featured</h2><i></i><span id="today"></span></div>
+<div class="ticker" id="ticker" hidden><span class="tk-label"><i></i>Latest</span><div class="tk-view"><div class="tk-track" id="tkTrack"></div></div></div>
 <div class="hero" id="featGrid"></div>
 </div></section>
 <main>
@@ -413,7 +427,12 @@ $('#theme').onclick = () => {
 /* Featured: lead card + three side stories */
 const FEATURED = [...POSTS.filter(p=>p.featured), ...POSTS.filter(p=>!p.featured)].slice(0,4);
 const EMPTY = t => `<p class="empty">${t}</p>`;
-$('#tags').innerHTML = ['AI','Gadgets','Tech','Articles'].map(c=>`<a href="#latest" data-go="${c}">#${c.toLowerCase()}</a>`).join('');
+if (POSTS.length) {
+  const items = POSTS.slice(0,8).map(p=>`<a href="${link(p)}">${esc(p.title)}</a>`).join('');
+  $('#tkTrack').innerHTML = items + items.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
+  $('#tkTrack').style.animationDuration = Math.max(30, Math.min(POSTS.length,8)*8) + 's';
+  $('#ticker').hidden = false;
+}
 if (FEATURED.length) {
   const [lead, ...rest] = FEATURED;
   $('#featGrid').innerHTML =
@@ -480,7 +499,7 @@ function renderFeed(){
     `<button data-page="${page-1}" aria-label="Previous page"${page===1?' disabled':''}>‹</button>`+
     pageList(page,total).map(n=>n==='…'?'<span class="gap">…</span>':`<button data-page="${n}" aria-label="Page ${n}"${n===page?' aria-current="page"':''}>${n}</button>`).join('')+
     `<button data-page="${page+1}" aria-label="Next page"${page===total?' disabled':''}>›</button>`;
-  $('#chips').innerHTML = ['All','AI','Gadgets','Tech','Articles'].map(c=>`<button class="chip" aria-pressed="${c===filter}" data-cat="${c}">${c}</button>`).join('');
+  $('#chips').innerHTML = ['All','AI','Gadgets','Tech'].map(c=>`<button class="chip" aria-pressed="${c===filter}" data-cat="${c}">${c}</button>`).join('');
 }
 $('#chips').onclick = e => { const b=e.target.closest('[data-cat]'); if(!b)return; filter=b.dataset.cat; page=1; renderFeed(); onScroll(); $('#chips [aria-pressed="true"]').focus(); };
 $('#pager').onclick = e => {

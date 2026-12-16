@@ -299,5 +299,15 @@ const ARTICLES = [
   featured: false,
   trending: 8
 },
+{
+  slug: 'recycled-memory-smartphones-2027-50-million',
+  date: '2026-12-16',
+  category: 'Tech',
+  title: '50 Million Smartphones Could Use Recycled Memory in 2027: What Buyers Need to Know',
+  summary: 'Counterpoint Research forecasts over 50 million smartphones with refurbished memory in 2027 as AI demand and rising chip prices push phone makers towards cheaper components. Here is how recycled memory works and what buyers should watch.',
+  image: 'images/recycled-memory-smartphones-2027-50-million/cover.png',
+  featured: false,
+  trending: 9
+},
 
 ];

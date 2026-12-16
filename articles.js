@@ -289,4 +289,15 @@ const ARTICLES = [
   featured: true,
   trending: 1
 },
+{
+  slug: 'nvidia-ai-chip-shipments-china-suspension-december-2026',
+  date: '2026-12-16',
+  category: 'Tech',
+  title: 'Nvidia Pauses AI Chip Shipments to China: L20, RTX Pro Models Affected',
+  summary: 'Nvidia has reportedly suspended shipments of several AI chips to China, including the L20 and RTX Pro models, while cancelling planned RTX Pro 5500 deliveries and a 256-card system.',
+  image: 'images/nvidia-ai-chip-shipments-china-suspension-december-2026/cover.png',
+  featured: false,
+  trending: 8
+},
+
 ];

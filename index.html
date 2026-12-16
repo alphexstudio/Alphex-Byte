@@ -30,8 +30,8 @@
 </script>
 
 <style>
-:root{--bg:#fff;--text:#0b0b0f;--muted:#555a63;--faint:#80858e;--line:rgba(11,11,15,.1);--soft:#f6f8f4;--thumb:#e6eee1;--accent:#5a4de6;--brand:#6d63ff;--sage:#d5e2cb;--sage-soft:#eef4ea;--sage-deep:#8fa881;--lav:#e8e4ff}
-:root[data-theme="dark"]{--bg:#050507;--text:#f2f3f5;--muted:#a3a7b0;--faint:#787c86;--line:rgba(255,255,255,.1);--soft:#0e0e12;--thumb:#1a1a20;--accent:#b4adff;--sage:#2b3527;--sage-soft:#10140f;--sage-deep:#a5bb97;--lav:#17142b}
+:root{--bg:#fff;--text:#0b0b0f;--muted:#555a63;--faint:#80858e;--line:rgba(11,11,15,.1);--soft:#f6f7f9;--thumb:#eceef2;--accent:#5a4de6;--brand:#6d63ff;--sage:#d5e2cb;--sage-soft:#eef4ea;--sage-deep:#8fa881;--lav:#e8e4ff;--blush:#f6e3ee}
+:root[data-theme="dark"]{--bg:#050507;--text:#f2f3f5;--muted:#a3a7b0;--faint:#787c86;--line:rgba(255,255,255,.1);--soft:#0e0e12;--thumb:#1a1a20;--accent:#b4adff;--sage:#2b3527;--sage-soft:#10140f;--sage-deep:#a5bb97;--lav:#17142b;--blush:#1f1520}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
 body{background:var(--bg);color:var(--text);font:400 15px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
@@ -74,7 +74,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .empty{padding:28px 0;color:var(--muted);text-align:center}
 section{margin-top:64px}
 #latest{margin-top:104px}
-#ai{margin-top:104px;padding:64px 0 72px;background:var(--sage)}
+#ai{margin-top:0;padding:48px 0 72px;background:var(--sage)}
 .head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;margin-bottom:28px}
 .head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--text))}
 .head h2{font-size:clamp(28px,3vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
@@ -149,7 +149,7 @@ section{margin-top:64px}
 .pager button:disabled{opacity:.35;cursor:default}
 .pager .gap{min-width:20px;text-align:center;color:var(--faint)}
 /* cards */
-.band{margin-top:104px;padding:64px 0 72px;background:linear-gradient(180deg,var(--bg),var(--lav))}
+.band{margin-top:104px;padding:64px 0 48px;background:linear-gradient(180deg,var(--bg),var(--lav))}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .card{padding:14px 14px 22px;border:1px solid var(--line);border-radius:26px;background:var(--bg);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s}
 .card:hover{transform:translateY(-5px);border-color:var(--accent)}
@@ -211,7 +211,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
  .wrap{padding:0 16px}.bar{gap:10px;height:68px}.logo{font-size:19px}.logo svg{width:30px;height:30px}
  .search-btn{width:44px;flex:none;margin-left:auto;padding:0;justify-content:center}.search-btn span,.search-btn kbd{display:none}
  .sub-btn{display:none}#nav{justify-content:flex-start}
- section{margin-top:48px}#latest,#ai{margin-top:72px}#ai{padding:44px 0 48px}#featured{padding:30px 0 48px}
+ section{margin-top:48px}#latest{margin-top:72px}#ai{padding:32px 0 48px}#featured{padding:30px 0 48px}
  .ttl{gap:14px}.trend{flex-direction:column;align-items:flex-start;gap:12px}.tags{width:100%;padding:10px}.tags a{padding:8px 20px}
  .lead{min-height:420px;border-radius:24px}.glass{left:12px;right:12px;bottom:12px;padding:20px}
  .srow{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:10px;border-radius:20px}.srow .art{min-height:104px}.tx h3{font-size:16.5px}
@@ -219,7 +219,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
  .group{padding-left:20px}.when::before{left:-21.5px}
  .rail,.grid4{grid-template-columns:1fr}.grid4{gap:16px}.head{flex-wrap:wrap;row-gap:6px}.head h2{font-size:26px}.head a{font-size:14px;white-space:nowrap}.slider-nav{display:none}
  .card{padding:10px 10px 20px;border-radius:22px}.card h3{font-size:17px;padding:14px 6px 0}.slider{grid-auto-columns:86%;gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
- .band{margin-top:72px;padding:44px 0 48px}
+ .band{margin-top:72px;padding:44px 0 32px}
  .news{padding:36px 22px;border-radius:26px;margin-top:72px}.news form{flex-direction:column}.news input{flex:none}
  .foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}
  .pager{gap:2px}.pager button{min-width:32px;height:36px;padding:0 6px}
@@ -268,7 +268,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
 <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--text)"/><g style="fill:var(--bg)"><rect x="7" y="7" width="5" height="5" rx="1.5"/><rect x="13.5" y="7" width="5" height="5" rx="1.5"/><rect x="7" y="13.5" width="5" height="5" rx="1.5"/><rect x="13.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="7" y="20" width="5" height="5" rx="1.5"/><rect x="13.5" y="20" width="5" height="5" rx="1.5"/><rect x="20" y="20" width="5" height="5" rx="1.5"/></g><rect x="21" y="6" width="5" height="5" rx="1.5" style="fill:#6d63ff"/></svg><b class="word"><em>alphex</em><span>byte</span></b></a>
 <button class="search-btn" id="openSearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search for “ai chips”, “iPhone 20”, “best laptops”</span><kbd>Ctrl K</kbd></button>
 <button class="icon-btn" id="theme" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
-<a class="sub-btn" href="#subscribe">Subscribe <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="sub-btn" href="#subscribe">Subscribe</a>
 </div></header>
 <div class="navbar"><nav class="wrap" id="nav" aria-label="Main"><a href="#featured">Featured</a><a href="#latest">Latest News</a><a href="#gadgets">Recent Launches</a><a href="#ai">AI &amp; Articles</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div>
 <h1 class="sr" id="top">Alphex Byte: tech, AI and gadget news</h1>

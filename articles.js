@@ -319,4 +319,14 @@ const ARTICLES = [
   featured: true,
   trending: 1
 },
+{
+  slug: 'deepseek-huawei-nvidia-ai-training-december-2026',
+  date: '2026-12-16',
+  category: 'AI',
+  title: 'DeepSeek Confirms AI Model Training on Huawei and NVIDIA Chips',
+  summary: 'DeepSeek says its upgraded V4.1-Flash-1214 model was jointly trained using NVIDIA GPUs and Huawei Ascend 950DT accelerators, while leaving the hardware split undisclosed.',
+  image: 'images/deepseek-huawei-nvidia-ai-training-december-2026/cover.png',
+  featured: false,
+  trending: 10
+},
 ];

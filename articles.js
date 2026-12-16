@@ -309,5 +309,14 @@ const ARTICLES = [
   featured: false,
   trending: 9
 },
-
+{
+  slug: 'motorola-razr-flex-27-january-6-2027',
+  date: '2026-12-16',
+  category: 'Tech',
+  title: 'Motorola Razr Flex 27: January 6 Reveal Confirmed, Leaked Specs and Price',
+  summary: 'Motorola has confirmed a January 6, 2027 foldable reveal. Leaks point to the Razr Flex 27 with a wide design, 6.92-inch inner display, dual 50MP cameras and a €1,799 European price.',
+  image: 'images/motorola-razr-flex-27-january-6-2027/cover.png',
+  featured: true,
+  trending: 1
+},
 ];

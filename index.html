@@ -97,15 +97,10 @@ section{margin-top:64px}
 .lead .art{position:absolute;inset:0;border-radius:0}
 .glass{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:26px 28px;border-radius:22px;color:var(--text);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .glass h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:16px;text-wrap:balance}
-.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.1fr 1fr;gap:20px}
-.fc.wide{grid-column:1/-1}
-.fc.wide h3{font-size:clamp(19px,1.8vw,24px)}
-.fc{position:relative;min-height:240px;border-radius:26px;overflow:hidden;isolation:isolate;background:#0b0b0f;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.fc:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px var(--brand)}
-.fc .art{position:absolute;inset:0;border-radius:0}
-.fc .bd{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:18px;color:var(--text);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
-.fc h3{font-size:16.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.fc .by2{font-size:13px}
+.side{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:20px}
+.srow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding:14px;border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 62%,transparent);transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.srow:hover{border-color:var(--accent);transform:translateY(-3px)}
+.srow .art{height:100%;min-height:130px}
 .tx{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:6px 8px 4px 0}
 .tx h3{font-size:22px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
@@ -220,8 +215,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
  section{margin-top:48px}#latest{margin-top:72px}#ai{padding:32px 0 48px}#featured{padding:30px 0 48px}
  .ttl{gap:14px}.trend{flex-direction:column;align-items:flex-start;gap:12px}.tags{width:100%;padding:10px}.tags a{padding:8px 20px}
  .lead{min-height:420px;border-radius:24px}.glass{left:12px;right:12px;bottom:12px;padding:20px}
- .side{gap:12px;grid-template-rows:none}.fc,.fc.wide{min-height:210px;border-radius:20px}.fc.wide{min-height:250px}.fc.wide h3{font-size:16px}.fc .bd{left:8px;right:8px;bottom:8px;padding:10px 12px;gap:6px;border-radius:14px}.fc h3{font-size:13.5px}.fc .by2 b{display:none}.fc .by2{font-size:11.5px}.fc:hover{transform:none}
- .tx h3{font-size:16.5px}
+ .srow{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:10px;border-radius:20px}.srow .art{min-height:104px}.tx h3{font-size:16.5px}
  .row{grid-template-columns:minmax(0,1fr) 108px;gap:14px;padding:14px;border-radius:20px;margin-bottom:18px}.row .art{aspect-ratio:1}.row h3{font-size:16.5px}
  .group{padding-left:20px}.when::before{left:-21.5px}
  .rail,.grid4{grid-template-columns:1fr}.grid4{gap:16px}.head{flex-wrap:wrap;row-gap:6px}.head h2{font-size:26px}.head a{font-size:14px;white-space:nowrap}.slider-nav{display:none}
@@ -444,7 +438,7 @@ if (FEATURED.length) {
   const [lead, ...rest] = FEATURED;
   $('#featGrid').innerHTML =
     `<a class="post lead" href="${link(lead)}">${art(lead)}<span class="glass"><h3>${esc(lead.title)}</h3><span class="by2"><b>${by(lead)}</b><i>${ago(lead)}</i></span></span></a>` +
-    `<div class="side">${rest.map((p,i)=>`<a class="post fc${i===0?' wide':''}" href="${link(p)}">${art(p)}<span class="bd"><h3>${esc(p.title)}</h3><span class="by2"><b>${by(p)}</b><i>${ago(p)}</i></span></span></a>`).join('')}</div>`;
+    `<div class="side">${rest.map(p=>`<a class="post srow" href="${link(p)}">${art(p)}<span class="tx"><h3>${esc(p.title)}</h3><span class="by2"><b>${by(p)}</b><i>${ago(p)}</i></span></span></a>`).join('')}</div>`;
 } else {
   $('#featGrid').style.display = 'block';
   $('#featGrid').innerHTML = EMPTY('Our first stories are on the way. Check back soon.');

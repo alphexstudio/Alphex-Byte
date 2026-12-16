@@ -1,68 +1,97 @@
-<p>DeepSeek has confirmed that its upgraded V4.1-Flash-1214 AI model was jointly trained using NVIDIA GPUs and Huawei’s Ascend 950DT accelerators. The disclosure, published in the company’s December 14 update, is a notable development for China’s AI hardware ecosystem: a leading model developer is now publicly describing a training setup that uses both foreign and domestic accelerator platforms.</p>
 
-<p>The announcement does not mean NVIDIA has been replaced. DeepSeek has not revealed which NVIDIA GPU models were involved, how much work each platform handled, or which specific stages of training ran on Huawei hardware. But the confirmation shows that Ascend accelerators have become part of the company’s stated model-training workflow.</p>
+<p>What happens when an AI company trains its latest model using chips from two very different hardware ecosystems? DeepSeek has given us an interesting answer. The company says its upgraded V4.1-Flash-1214 model was trained using both NVIDIA GPUs and Huawei’s Ascend 950DT accelerators.</p>
 
-<h2>DeepSeek confirms a mixed NVIDIA and Huawei training setup</h2>
-<p>In its official API changelog, DeepSeek says V4.1-Flash was jointly trained on NVIDIA and Ascend 950DT GPUs before being updated to version V4.1-Flash-1214. The refreshed model became available across DeepSeek’s website, mobile app and API. Existing API calls continue to use the <code>deepseek-flash</code> model name, with the company saying the calling method and pricing remain unchanged.</p>
+<p>That’s worth paying attention to. NVIDIA has long been a major name in AI computing, while Huawei is working to make its own chips a stronger option for China's AI industry. DeepSeek's latest update shows that the two platforms can both play a role in its model development. But this doesn't mean NVIDIA has been replaced. There's more to the story.</p>
+
+<h2>DeepSeek confirms a mix of NVIDIA and Huawei chips</h2>
+
+<p>In its December 14 update, DeepSeek confirmed that V4.1-Flash was jointly trained on NVIDIA and Huawei Ascend 950DT GPUs. The updated version, called V4.1-Flash-1214, was then made available through DeepSeek's website, mobile app and API.</p>
+
+<p>In simple terms, DeepSeek used computing hardware from both companies during its model-training work. This is an interesting development because AI training usually depends on large groups of powerful accelerators working together to process enormous amounts of data.</p>
 
 <figure>
-  <img src="images/deepseek-huawei-nvidia-ai-training-december-2026/cover.png" alt="Conceptual illustration of two AI accelerator platforms connected by data pathways" width="1600" height="900">
-  <figcaption>Conceptual illustration of a mixed AI-accelerator environment. Image: ALPHEX BYTE.</figcaption>
+  <img src="images/deepseek-huawei-nvidia-ai-training-december-2026/cover.png" alt="Conceptual illustration representing DeepSeek AI, Huawei and NVIDIA chip ecosystems" width="1600" height="900">
+  <figcaption>DeepSeek's latest update highlights the use of both Huawei and NVIDIA accelerator platforms. Conceptual illustration: ALPHEX BYTE.</figcaption>
 </figure>
 
-<p>The wording matters. “Jointly trained” confirms that both platforms were used in the training effort, but DeepSeek has not explained whether they handled different training stages, separate experiments or a more tightly integrated workflow. It has also not published a hardware allocation or a detailed system diagram.</p>
+<p>There is one important detail, though. DeepSeek has not revealed exactly how the two platforms shared the workload. We don't yet know which NVIDIA GPU models were used, how many chips were involved or whether Huawei and NVIDIA hardware handled different stages of training.</p>
 
-<h2>What we know about the hardware</h2>
-<p>Huawei’s Ascend 950DT is an AI accelerator in the company’s Ascend computing portfolio. NVIDIA GPUs, meanwhile, remain widely used across AI training infrastructure because of their mature hardware and software ecosystem. Supporting more than one accelerator family can give a model developer additional options when planning compute capacity, adapting workloads and managing hardware supply.</p>
+<h2>Meet the chips behind the update</h2>
+
+<p>One of the key names in this story is Huawei's Ascend 950DT. It belongs to Huawei's Ascend computing family, which is designed for demanding AI and data-centre workloads.</p>
+
+<p>NVIDIA GPUs are another part of the picture. They are widely used in AI infrastructure, supported by a mature hardware and software ecosystem. By working with both platforms, DeepSeek is building experience beyond a single accelerator family.</p>
+
+<p>Here's a quick breakdown of what the company has disclosed:</p>
 
 <table>
-<thead><tr><th>Specification</th><th>Reported details</th></tr></thead>
+<thead>
+<tr><th>Detail</th><th>What we know</th></tr>
+</thead>
 <tbody>
-<tr><td>Updated model</td><td>DeepSeek-V4.1-Flash-1214</td></tr>
-<tr><td>Training hardware</td><td>NVIDIA GPUs and Huawei Ascend 950DT accelerators</td></tr>
-<tr><td>Training split</td><td>Not disclosed</td></tr>
+<tr><td>AI model</td><td>DeepSeek V4.1-Flash-1214</td></tr>
+<tr><td>Training hardware</td><td>NVIDIA GPUs and Huawei Ascend 950DT</td></tr>
 <tr><td>NVIDIA GPU models</td><td>Not disclosed</td></tr>
-<tr><td>Public availability</td><td>DeepSeek website, app and API</td></tr>
+<tr><td>Hardware allocation</td><td>Not disclosed</td></tr>
+<tr><td>Latest update</td><td>December 14, 2026</td></tr>
+<tr><td>Availability</td><td>Website, mobile app and API</td></tr>
 <tr><td>API model name</td><td><code>deepseek-flash</code></td></tr>
-<tr><td>Model weights</td><td>Published on Hugging Face under the MIT License</td></tr>
-<tr><td>Update date</td><td>December 14, 2026</td></tr>
-</tbody></table>
+<tr><td>Model weights</td><td>Available on Hugging Face under the MIT License</td></tr>
+</tbody>
+</table>
 
 <figure>
-  <img src="images/deepseek-huawei-nvidia-ai-training-december-2026/chip-comparison-concept.png" alt="Conceptual illustration of Huawei Ascend and NVIDIA AI accelerator chips" width="1600" height="900">
-  <figcaption>Illustrative representation of the two accelerator ecosystems; not a photograph of the hardware used by DeepSeek. Image: ALPHEX BYTE.</figcaption>
+  <img src="images/deepseek-huawei-nvidia-ai-training-december-2026/chip-comparison-concept.png" alt="Illustrative comparison of Huawei Ascend and NVIDIA AI accelerator ecosystems" width="1600" height="900">
+  <figcaption>Illustrative representation of the two AI accelerator ecosystems. Image: ALPHEX BYTE.</figcaption>
 </figure>
 
-<h2>The model update also brings stronger agent performance</h2>
-<p>The hardware disclosure arrived alongside performance updates for V4.1-Flash-1214. DeepSeek published results across several benchmarks, including Terminal-Bench 4.1, Terminal-Bench Science 0.1, SWE-sweep, OSWorld V2.1 and THU-ResearchMath.</p>
+<h2>The model update is about more than chips</h2>
+
+<p>Alongside the hardware disclosure, DeepSeek also shared performance results for its updated Flash model. The company reported improvements in several areas, including coding, computer-use tasks and mathematical research problems.</p>
+
+<p>Why does that matter? These capabilities are important for AI agents: systems that can do more than answer questions. They can work through coding tasks, interact with software and complete multi-step activities.</p>
+
+<p>DeepSeek published the following comparison between V4.1-Flash-1214 and its earlier V4.1-Flash-1017 version:</p>
 
 <table>
-<thead><tr><th>Benchmark</th><th>V4.1-Flash-1214</th><th>Previous V4.1-Flash-1017</th></tr></thead>
+<thead>
+<tr><th>Benchmark</th><th>Updated model</th><th>Previous model</th></tr>
+</thead>
 <tbody>
 <tr><td>Terminal-Bench 4.1</td><td>61.1</td><td>39.2</td></tr>
 <tr><td>Terminal-Bench Science 0.1</td><td>46.5</td><td>11.3</td></tr>
 <tr><td>SWE-sweep</td><td>13.1</td><td>4.9</td></tr>
 <tr><td>OSWorld V2.1</td><td>83.3*</td><td>74.9*</td></tr>
 <tr><td>THU-ResearchMath</td><td>65.7</td><td>42.7</td></tr>
-</tbody></table>
+</tbody>
+</table>
 
-<p>These figures are DeepSeek-published results, not an independent benchmark audit. The company notes that coding-agent scores used the Claude Code harness, OSWorld results marked with an asterisk were measured on an 82-task offline subset, and THU-ResearchMath is a private set of 65 research-level mathematics problems. Readers should treat the numbers as the developer’s own evaluation rather than a universal ranking.</p>
+<p>These are DeepSeek's own published benchmark results, not scores independently verified by ALPHEX BYTE. The company also provides specific testing notes for some of these evaluations, so the numbers should be viewed in that context rather than treated as a universal ranking of AI models.</p>
 
-<h2>Why Huawei Ascend support matters</h2>
-<p>Training a large AI model is not just a matter of connecting powerful chips. The software stack must schedule work across accelerators, move data efficiently, manage memory and keep compute operations running reliably. Different chip platforms have different programming tools, kernels and communication requirements.</p>
+<h2>Why Huawei's role is getting attention</h2>
 
-<p>That is why DeepSeek’s additional work on Ascend-specific kernel development is significant. A kernel is a low-level program that performs a particular operation on an accelerator. Efficient kernels help translate a model’s mathematical operations into work that a specific chip can execute effectively. Improving this software layer can make domestic hardware more useful for demanding AI workloads.</p>
+<p>Here's where things get particularly interesting. Getting an AI model to run efficiently on a chip is not as simple as plugging it in and pressing start.</p>
 
-<p>DeepSeek says V4.1-Flash-1214 also improves its ability to write complex kernels for Ascend 950DT and describes this work as part of a broader effort towards recursive self-improvement. That phrase refers to AI systems helping improve parts of the tools, software or infrastructure used to develop future systems. It does not mean the model can independently redesign and manufacture its own chips.</p>
+<p>The software needs to understand how that chip handles calculations, memory and data movement. Developers often write specialised pieces of low-level software called <strong>kernels</strong> to help hardware perform particular AI operations more efficiently.</p>
 
-<h2>Does this mean DeepSeek is moving away from NVIDIA?</h2>
-<p>Not based on the information currently available. DeepSeek explicitly names NVIDIA GPUs as part of the joint training setup. The company has not disclosed the GPU models or the proportion of compute supplied by NVIDIA and Huawei. It is therefore too early to describe this as a full transition to domestic chips or a replacement of NVIDIA hardware.</p>
+<p>DeepSeek says its updated model has improved capabilities for writing complex kernels for Huawei's Ascend 950DT. In everyday terms, that means the company is also working on the software needed to make AI workloads run more effectively on Huawei hardware.</p>
 
-<p>The more defensible interpretation is that DeepSeek is expanding its ability to work across different accelerator platforms. For Chinese AI developers facing supply constraints and pressure to build domestic semiconductor capabilities, that flexibility could become increasingly valuable. The extent of the shift will depend on future model releases, hardware disclosures and independent technical evaluations.</p>
+<p>This matters because strong chips are only part of the equation. The software ecosystem around them is just as important. Better tools and more efficient code can make a hardware platform more useful to AI developers.</p>
 
-<h2>What happens next?</h2>
-<p>The next important evidence will be more detail about the training workflow: which NVIDIA GPUs were used, what tasks Ascend 950DT handled, and whether the same approach can be repeated at larger scale. Independent developers will also be able to examine the publicly released model weights and test its performance outside DeepSeek’s own benchmark environment.</p>
+<h2>Is DeepSeek replacing NVIDIA with Huawei?</h2>
 
-<p>For now, DeepSeek’s December update marks a meaningful milestone, but not the end of NVIDIA’s role in its infrastructure. The company has confirmed a mixed-hardware training approach; the balance between the two platforms remains unknown.</p>
+<p>Not according to what has been disclosed so far. In fact, DeepSeek explicitly says that NVIDIA GPUs were part of the training process.</p>
 
-<p><strong>Source note:</strong> ALPHEX BYTE based this report on DeepSeek’s official API changelog and model documentation, cross-checked against reporting from Caixin Global, South China Morning Post and Tom’s Hardware. Benchmark figures are attributed to DeepSeek and have not been independently reproduced by ALPHEX BYTE.</p>
+<p>What we are seeing is a more flexible approach to AI computing. Instead of relying on just one hardware platform, DeepSeek is demonstrating experience with both NVIDIA and Huawei accelerators.</p>
+
+<p>That could be valuable for China's AI industry, where building domestic computing capabilities has become an important priority. But we should avoid jumping to conclusions: the company has not shared enough information to show how much work each platform handled or whether Huawei hardware can take on the same workloads independently.</p>
+
+<h2>What should we watch next?</h2>
+
+<p>The next big question is how this approach develops. Will DeepSeek share more details about the hardware setup? Which NVIDIA GPUs were involved? How much of the training workload can Huawei's Ascend platform handle?</p>
+
+<p>Independent testing of the released model will also help give developers a clearer picture of its real-world performance.</p>
+
+<p>For now, one thing is clear: DeepSeek has confirmed that both NVIDIA and Huawei hardware were used in its latest Flash model's training. It's an important step towards a more diverse AI computing ecosystem, but it is not evidence that NVIDIA has lost its place in DeepSeek's infrastructure.</p>
+
+<p><strong>Sources:</strong> DeepSeek's official API changelog and model update, with additional reporting from Caixin Global, South China Morning Post and Tom's Hardware. Benchmark figures are attributed to DeepSeek and have not been independently reproduced by ALPHEX BYTE.</p>

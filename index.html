@@ -97,18 +97,13 @@ section{margin-top:64px}
 .lead .art{position:absolute;inset:0;border-radius:0}
 .glass{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:26px 28px;border-radius:22px;color:var(--text);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .glass h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:16px;text-wrap:balance}
-.side{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:16px}
-.fc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:24px;padding:24px 26px 24px 30px;border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent);overflow:hidden;transition:border-color .25s,background .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.fc::before{content:"";position:absolute;left:0;top:26%;bottom:26%;width:3px;border-radius:0 3px 3px 0;background:var(--accent);transform:scaleY(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.fc:hover{border-color:var(--accent);background:var(--bg);transform:translateX(4px)}
-.fc:hover::before{transform:scaleY(1)}
-.fc .bd{display:flex;flex-direction:column;gap:10px;min-width:0}
-.fc .kick{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
-.fc .kick svg{width:16px;height:16px;opacity:0;transform:translateX(-6px);transition:.3s}
-.fc:hover .kick svg{opacity:1;transform:none}
-.fc h3{font-size:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.fc .art{width:104px;height:104px;border-radius:50%}
-.fc .art svg{width:26px;height:26px}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:20px}
+.fc{display:flex;flex-direction:column;aspect-ratio:1;padding:14px;border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 62%,transparent);transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.fc:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 20px 38px -28px var(--brand)}
+.fc .art{flex:1;min-height:0;border-radius:16px}
+.fc .bd{display:flex;flex-direction:column;gap:10px;padding:14px 6px 4px}
+.fc h3{font-size:17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fc .by2{font-size:13px}
 .tx{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:6px 8px 4px 0}
 .tx h3{font-size:22px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
@@ -223,7 +218,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
  section{margin-top:48px}#latest{margin-top:72px}#ai{padding:32px 0 48px}#featured{padding:30px 0 48px}
  .ttl{gap:14px}.trend{flex-direction:column;align-items:flex-start;gap:12px}.tags{width:100%;padding:10px}.tags a{padding:8px 20px}
  .lead{min-height:420px;border-radius:24px}.glass{left:12px;right:12px;bottom:12px;padding:20px}
- .fc{grid-template-columns:minmax(0,1fr) 72px;gap:14px;padding:16px 16px 16px 20px;border-radius:20px}.fc h3{font-size:16.5px}.fc .art{width:72px;height:72px}.fc .kick svg{display:none}.fc:hover{transform:none}
+ .side{gap:12px}.fc{padding:10px;border-radius:20px}.fc .art{border-radius:12px}.fc .bd{padding:10px 4px 2px;gap:6px}.fc h3{font-size:14.5px;-webkit-line-clamp:3}.fc .by2 b{display:none}.fc .by2{font-size:12px}.fc:hover{transform:none}
  .tx h3{font-size:16.5px}
  .row{grid-template-columns:minmax(0,1fr) 108px;gap:14px;padding:14px;border-radius:20px;margin-bottom:18px}.row .art{aspect-ratio:1}.row h3{font-size:16.5px}
  .group{padding-left:20px}.when::before{left:-21.5px}
@@ -435,7 +430,7 @@ $('#theme').onclick = () => {
 };
 
 /* Featured: lead card + three side stories */
-const FEATURED = [...POSTS.filter(p=>p.featured), ...POSTS.filter(p=>!p.featured)].slice(0,4);
+const FEATURED = [...POSTS.filter(p=>p.featured), ...POSTS.filter(p=>!p.featured)].slice(0,5);
 const EMPTY = t => `<p class="empty">${t}</p>`;
 if (POSTS.length) {
   const items = POSTS.slice(0,8).map(p=>`<a href="${link(p)}">${esc(p.title)}</a>`).join('');
@@ -447,7 +442,7 @@ if (FEATURED.length) {
   const [lead, ...rest] = FEATURED;
   $('#featGrid').innerHTML =
     `<a class="post lead" href="${link(lead)}">${art(lead)}<span class="glass"><h3>${esc(lead.title)}</h3><span class="by2"><b>${by(lead)}</b><i>${ago(lead)}</i></span></span></a>` +
-    `<div class="side">${rest.map(p=>`<a class="post fc" href="${link(p)}"><span class="bd"><span class="kick">${esc(p.cat)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>${esc(p.title)}</h3><span class="by2"><b>${by(p)}</b><i>${ago(p)}</i></span></span>${art(p)}</a>`).join('')}</div>`;
+    `<div class="side">${rest.map(p=>`<a class="post fc" href="${link(p)}">${art(p)}<span class="bd"><h3>${esc(p.title)}</h3><span class="by2"><b>${by(p)}</b><i>${ago(p)}</i></span></span></a>`).join('')}</div>`;
 } else {
   $('#featGrid').style.display = 'block';
   $('#featGrid').innerHTML = EMPTY('Our first stories are on the way. Check back soon.');

@@ -279,4 +279,14 @@ const ARTICLES = [
     featured: true,
     trending: 1
   },
+  {
+  slug: 'meta-muse-ai-agent-india-launch',
+  date: '2026-12-16',
+  category: 'AI',
+  title: 'Meta Muse AI Agent Launches in India: WhatsApp, Features and Indian App Connectors',
+  summary: 'Meta brings its Muse personal AI agent to India on iOS and WhatsApp, with nearly 20 local service partners. Here is what it can do, how permissions work and what users should know.',
+  image: 'images/meta-muse-ai-agent-india-launch/cover.png',
+  featured: true,
+  trending: 1
+},
 ];

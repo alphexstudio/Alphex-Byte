@@ -398,7 +398,7 @@ const ARTICLES = [
   title: "OPPO Reno 17 India Launch Tipped for January 2027; Reno 17c Could Join the Lineup",
   summary: "OPPO is tipped to bring the Reno 17 and Reno 17c to India in January 2027, while the Reno 17 Pro may skip the market. Here's what leaks suggest about their specifications, expected pricing and possible India lineup.",
   image: "images/oppo-reno-17-india-launch-specifications/cover.png",
-  featured: true,
+  featured: false,
   trending: 14
 },
 {
@@ -408,7 +408,7 @@ const ARTICLES = [
   title: "Galaxy S27 Ultra Tipped to Feature a 5.1GHz Snapdragon Chip",
   summary: "A new leak claims Samsung’s Galaxy S27 Ultra could use a Galaxy-tuned Snapdragon 8 Elite Extreme Gen 6 processor clocked at up to 5.1GHz. Here’s what the reported speed could mean for performance, heat and battery life.",
   image: "images/galaxy-s27-ultra-snapdragon-5-1ghz-leak/cover.png",
-  featured: false,
+  featured: true,
   trending: 1
 },
 ];

@@ -401,4 +401,14 @@ const ARTICLES = [
   featured: true,
   trending: 14
 },
+{
+  slug: "galaxy-s27-ultra-snapdragon-5-1ghz-leak",
+  date: "2026-12-17",
+  category: "Tech",
+  title: "Galaxy S27 Ultra Tipped to Feature a 5.1GHz Snapdragon Chip",
+  summary: "A new leak claims Samsung’s Galaxy S27 Ultra could use a Galaxy-tuned Snapdragon 8 Elite Extreme Gen 6 processor clocked at up to 5.1GHz. Here’s what the reported speed could mean for performance, heat and battery life.",
+  image: "images/galaxy-s27-ultra-snapdragon-5-1ghz-leak/cover.png",
+  featured: false,
+  trending: 1
+},
 ];

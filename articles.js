@@ -339,4 +339,16 @@ const ARTICLES = [
   featured: false,
   trending: 11
 },
+
+{
+  slug: 'spacex-broadcom-custom-ai-chip-report-musk-denial-december-2026',
+  date: '2026-12-17',
+  category: 'AI',
+  title: 'SpaceX’s AI Chip Plans Hit a Twist: Musk Disputes Report of Broadcom Partnership',
+  summary: 'Reuters reports that SpaceX is working with Broadcom on a custom AI chip potentially manufactured by TSMC. Elon Musk has disputed the report, leaving the project unconfirmed.',
+  image: 'images/spacex-broadcom-custom-ai-chip-report-musk-denial-december-2026/cover.png',
+  featured: false,
+  trending: 12
+},
+
 ];

@@ -384,11 +384,21 @@ const ARTICLES = [
 {
   slug: "redmi-note-18-pro-display-durability-launch",
   date: "2026-12-17",
-  category: "Gadgets",
+  category: "Tech",
   title: "Redmi Note 18 Pro Teased With 3,500-Nit Display and Extreme Durability Claims",
   summary: "Redmi has teased a 1.5K AMOLED display with 3,500 nits brightness and ambitious durability claims for the Note 18 Pro series ahead of its December 22 China launch. The Pro Max battery and standard model specifications remain unconfirmed leaks.",
   image: "images/redmi-note-18-pro-display-durability-launch/cover.png",
   featured: true,
   trending: 15
+},
+{
+  slug: "oppo-reno-17-india-launch-specifications",
+  date: "2026-12-17",
+  category: "Tech",
+  title: "OPPO Reno 17 India Launch: 8,000mAh Battery, 50MP Cameras and Reno 17c Rumours",
+  summary: "OPPO’s Reno 17 is official in China with a Snapdragon 7 Gen 4 chip, 8,000mAh battery and triple 50MP rear cameras. Here is what leaks suggest about its India launch, the Reno 17c or 17 F, and expected pricing.",
+  image: "images/oppo-reno-17-india-launch-specifications/cover.png",
+  featured: true,
+  trending: 14
 },
 ];

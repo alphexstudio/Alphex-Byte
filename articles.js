@@ -329,4 +329,14 @@ const ARTICLES = [
   featured: false,
   trending: 10
 },
+{
+  slug: 'google-gemini-notebook-immersive-audio-overviews',
+  date: '2026-12-17',
+  category: 'AI',
+  title: 'Google Gemini Notebook Gets a Major Audio Upgrade: AI Summaries Now Sound More Like Podcasts',
+  summary: 'Google is bringing Immersive Audio Overviews to Gemini Notebook, adding music, sound effects, multiple speakers and custom styles to AI-generated summaries of your sources.',
+  image: 'images/google-gemini-notebook-immersive-audio-overviews/cover.png',
+  featured: false,
+  trending: 11
+},
 ];

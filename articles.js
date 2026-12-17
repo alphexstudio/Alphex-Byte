@@ -369,5 +369,16 @@ const ARTICLES = [
   image: 'images/nikon-lithography-technology-bigger-ai-chips/cover.png',
   featured: false,
   trending: 19
-}
+},
+{
+  slug: "vivo-v80-fe-launched-india-price-specifications",
+  date: "2026-12-17",
+  category: "Tech",
+  title: "Vivo V80 FE Debuts in India With ZEISS Cameras and a 7,000mAh Battery",
+  summary: "Vivo’s V80 FE starts at ₹52,999 in India, bringing three 50MP ZEISS cameras, a Dimensity 7400 Turbo chipset, a 120Hz OLED display and 7,000mAh battery. Here’s what buyers get — and what’s missing.",
+  image: "images/vivo-v80-fe-launched-india-price-specifications/cover.png",
+  featured: true,
+  trending: 1,
+  launch: true
+},
 ];

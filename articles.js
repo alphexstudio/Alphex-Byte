@@ -381,4 +381,14 @@ const ARTICLES = [
   trending: 1,
   launch: true
 },
+{
+  slug: "redmi-note-18-pro-display-durability-launch",
+  date: "2026-12-17",
+  category: "Gadgets",
+  title: "Redmi Note 18 Pro Teased With 3,500-Nit Display and Extreme Durability Claims",
+  summary: "Redmi has teased a 1.5K AMOLED display with 3,500 nits brightness and ambitious durability claims for the Note 18 Pro series ahead of its December 22 China launch. The Pro Max battery and standard model specifications remain unconfirmed leaks.",
+  image: "images/redmi-note-18-pro-display-durability-launch/cover.png",
+  featured: true,
+  trending: 15
+},
 ];

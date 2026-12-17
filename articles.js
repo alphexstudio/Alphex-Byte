@@ -395,8 +395,8 @@ const ARTICLES = [
   slug: "oppo-reno-17-india-launch-specifications",
   date: "2026-12-17",
   category: "Tech",
-  title: "OPPO Reno 17 India Launch: 8,000mAh Battery, 50MP Cameras and Reno 17c Rumours",
-  summary: "OPPO’s Reno 17 is official in China with a Snapdragon 7 Gen 4 chip, 8,000mAh battery and triple 50MP rear cameras. Here is what leaks suggest about its India launch, the Reno 17c or 17 F, and expected pricing.",
+  title: "OPPO Reno 17 India Launch Tipped for January 2027; Reno 17c Could Join the Lineup",
+  summary: "OPPO is tipped to bring the Reno 17 and Reno 17c to India in January 2027, while the Reno 17 Pro may skip the market. Here's what leaks suggest about their specifications, expected pricing and possible India lineup.",
   image: "images/oppo-reno-17-india-launch-specifications/cover.png",
   featured: true,
   trending: 14

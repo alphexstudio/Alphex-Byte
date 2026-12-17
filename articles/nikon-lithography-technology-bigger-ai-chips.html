@@ -1,0 +1,68 @@
+<p>AI chips are getting bigger, but building a powerful processor is no longer just about squeezing more transistors onto one piece of silicon. Many high-performance designs bring together several smaller chips — known as <strong>chiplets</strong> — alongside high-bandwidth memory (HBM). Getting all those pieces to communicate reliably is becoming a major manufacturing challenge. Nikon is now pushing further into the technology that helps make those connections possible.</p>
+
+<p>The Japanese precision-equipment company is expanding its digital lithography work for <strong>advanced semiconductor packaging</strong>. Its upcoming DSP-110 system is designed to pattern fine wiring on large substrates. A proposed collaboration with Deca Technologies could make those wiring patterns more adaptable when individual chiplets shift during manufacturing. Nikon is also developing a finer-resolution system for the next stage of packaging technology.</p>
+
+<h2>Why are bigger AI chips harder to build?</h2>
+<p>Think of a modern AI processor as a small team rather than one giant chip. A package may combine compute dies, input/output dies and stacks of HBM. Each component has a different job, but they need fast, reliable connections to work together as one system.</p>
+
+<p>That is where advanced packaging comes in. It brings multiple dies together and connects them through extremely fine wiring. One important part of this process is the <strong>redistribution layer (RDL)</strong> — a set of tiny conductive routes that helps connect contact points on the chips to the wider package.</p>
+
+<figure>
+  <img src="images/nikon-lithography-technology-bigger-ai-chips/chiplet-packaging-explainer.png" alt="Simplified illustration of compute, I/O and HBM chiplets connected by redistribution-layer wiring on a package substrate" width="1600" height="900">
+  <figcaption>A simplified illustration of how chiplets can be connected through fine redistribution-layer wiring. Illustration: Alphex Byte.</figcaption>
+</figure>
+
+<p>As packages become larger and the number of connections increases, those wiring paths need to be formed with extreme precision. A small alignment error can affect connections, reduce manufacturing yield or make it harder to scale to denser designs.</p>
+
+<h2>Meet the Nikon DSP-110: built for speed and large panels</h2>
+<p>Nikon’s DSP-110 is a digital lithography system for the <strong>back-end</strong> of semiconductor manufacturing — specifically, advanced packaging. Nikon says the system is scheduled for release in <strong>April 2027</strong>.</p>
+
+<p>Its headline improvement is throughput. On a 510 × 515 mm substrate, Nikon rates the DSP-110 at up to 72 panels per hour, around 40% higher than the DSP-100. There is a detail worth noting: the DSP-110’s standard resolution is 1.5 micrometres, while the DSP-100 offers 1.0 micrometre. Nikon says the DSP-110’s optical system can be replaced to upgrade it to 1.0 µm resolution.</p>
+
+<h3>Nikon DSP-110: key specifications</h3>
+<table>
+  <thead><tr><th>Specification</th><th>Nikon DSP-110</th></tr></thead>
+  <tbody>
+    <tr><td>Application</td><td>Semiconductor advanced packaging</td></tr>
+    <tr><td>Resolution (line and space)</td><td>1.5 µm</td></tr>
+    <tr><td>Overlay accuracy</td><td>≤ ±0.3 µm</td></tr>
+    <tr><td>Throughput</td><td>Up to 72 panels/hour on 510 × 515 mm substrates</td></tr>
+    <tr><td>Supported square substrates</td><td>310 × 310 mm, 510 × 515 mm, 600 × 600 mm, 730 × 920 mm and others</td></tr>
+    <tr><td>Wafer support</td><td>300 mm and others</td></tr>
+    <tr><td>Planned release</td><td>April 2027</td></tr>
+  </tbody>
+</table>
+
+<p><strong>What does “line and space” mean?</strong> It describes the width of a circuit line and the gap between neighbouring lines. A 1.5 µm line-and-space specification describes the pattern the system can form — it is not the size of the chip itself.</p>
+
+<p>The large-substrate support matters because panel-level packaging can process multiple package areas across a broad panel. Nikon’s stated 72-panels-per-hour figure applies specifically to 510 × 515 mm substrates; it should not be assumed to apply to every supported panel size.</p>
+
+<h2>The clever part: adapting wiring to chiplets that move</h2>
+<p>Here is where Nikon’s December 7 announcement adds another layer to the story. The company signed a memorandum of understanding with US-based Deca Technologies to explore a potential licence for Deca’s <strong>Adaptive Patterning</strong> technology. This is not yet a completed licence agreement.</p>
+
+<p>Why does it matter? During advanced packaging, individual dies can shift from their intended positions by tens of micrometres. The wiring design may be precise, but if a chiplet lands slightly off-centre, the original connection pattern may no longer line up with its contact points.</p>
+
+<p>Deca’s approach is designed to use measured position data from each die and generate a corrected wiring pattern for that specific position. That adjusted pattern can then be sent to a compatible digital lithography system to expose the RDL. In everyday terms, it is like changing a road’s route to meet a building that was not placed exactly where the original map expected it to be.</p>
+
+<p>If Nikon and Deca move from the MOU to a formal licence and successfully integrate the technology, the combination could help manufacturers maintain reliable connections as packages become denser. Nikon says the companies are continuing discussions; the announcement does not confirm a final commercial agreement or production deployment.</p>
+
+<h2>Nikon is also working towards 0.5 µm resolution</h2>
+<p>The DSP-110 is not the only part of Nikon’s plan. In October 2026, Nikon said it had begun developing a digital lithography system targeting <strong>0.5 µm line-and-space resolution</strong>, with support from Japan’s New Energy and Industrial Technology Development Organization (NEDO).</p>
+
+<p>Nikon’s development targets include overlay accuracy of ±0.15 µm or better and a 50% reduction in energy consumption compared with conventional systems, based on 510 × 515 mm substrates. These are <strong>development targets</strong>, not specifications of a product already available to customers.</p>
+
+<p>The direction is clear: finer wiring, tighter alignment and more efficient processing on large substrates. Those capabilities could become increasingly important as chipmakers connect more compute dies and memory in a single package.</p>
+
+<h2>Is Nikon replacing ASML’s EUV machines? Not quite</h2>
+<p>The word “lithography” can make this story sound like Nikon is challenging the machines used to print transistor patterns onto silicon wafers. That is not what these announcements describe.</p>
+
+<p>Nikon’s DSP systems are aimed at <strong>back-end packaging</strong>. They form fine wiring patterns that connect chips and components after the individual dies have been manufactured. Extreme ultraviolet (EUV) lithography, associated with companies such as ASML, is used in front-end wafer fabrication to create the tiny features that make up transistors and circuits on the silicon die.</p>
+
+<p>Both involve precision patterning, but they solve different problems at different stages of semiconductor manufacturing.</p>
+
+<h2>Why this matters for the future of AI hardware</h2>
+<p>AI performance is not determined by the processor alone. Memory bandwidth, power consumption, the number of chiplets that can be integrated and the reliability of the connections between them all matter. As AI accelerators grow more complex, advanced packaging is becoming a bigger part of the performance equation.</p>
+
+<p>Nikon’s DSP-110 is a near-term step focused on higher throughput for large-panel packaging. The Deca MOU points to a possible way of handling chiplet-placement variation, while the 0.5 µm project shows where Nikon wants to take its technology next.</p>
+
+<p>None of this means the next generation of AI chips is guaranteed to become faster or cheaper overnight. The systems still need to be qualified by customers, integrated into manufacturing processes and proven at production scale. But the message is important: the race for better AI chips is not happening only inside the silicon. The technology that connects those chips is becoming just as critical.</p>

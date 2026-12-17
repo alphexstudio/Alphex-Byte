@@ -360,4 +360,14 @@ const ARTICLES = [
   featured: false,
   trending: 14
 },
+{ 
+  slug: 'nikon-lithography-technology-bigger-ai-chips',
+  date: '2026-12-17',
+  category: 'Tech',
+  title: 'Nikon’s New Lithography Technology Targets the Hidden Challenge Behind Bigger AI Chips',
+  summary: 'Nikon’s DSP-110, a proposed Adaptive Patterning collaboration with Deca and a 0.5 µm development project show how the company is tackling the precision wiring needed for advanced AI-chip packaging.',
+  image: 'images/nikon-lithography-technology-bigger-ai-chips/cover.png',
+  featured: false,
+  trending: 19
+}
 ];

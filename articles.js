@@ -350,5 +350,14 @@ const ARTICLES = [
   featured: false,
   trending: 12
 },
-
+{
+  slug: 'apple-micron-8-5-billion-lpddr5x-memory-deal-2026',
+  date: '2026-12-17',
+  category: 'Tech',
+  title: 'Apple Locks In $8.5 Billion Micron Memory Deal for Its Future 5G Chips',
+  summary: 'Apple and Micron have signed agreements worth around $8.5 billion for LPDDR5X memory made in Virginia for Apple’s in-house 5G modems, with production expected to begin in 2028.',
+  image: 'images/apple-micron-8-5-billion-lpddr5x-memory-deal-2026/cover.png',
+  featured: false,
+  trending: 14
+},
 ];

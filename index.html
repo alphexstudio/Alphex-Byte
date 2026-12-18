@@ -97,18 +97,12 @@ section{margin-top:64px}
 .lead .art{position:absolute;inset:0;border-radius:0}
 .glass{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:26px 28px;border-radius:22px;color:var(--text);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .glass h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:16px;text-wrap:balance}
-.side{display:flex;flex-direction:column;min-width:0}
-.sl-track{flex:1;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.side{position:relative;min-width:0;min-height:560px}
+.sl-track{position:absolute;inset:0;display:flex;flex-direction:column;gap:20px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
 .sl-track::-webkit-scrollbar{display:none}
-.sl-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:18px;padding:14px;border-radius:28px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 62%,transparent);transition:border-color .25s}
-.sl-slide:hover{border-color:var(--accent)}
-.sl-slide .art{flex:1;min-height:280px;border-radius:20px}
-.sl-slide .tx{padding:2px 10px 8px}
-.sl-slide .tx h3{font-size:26px}
-.sl-ctl{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
-.sl-dots{display:flex;gap:8px;align-items:center}
-.sl-dots button{width:9px;height:9px;padding:0;border-radius:99px;background:var(--line);transition:.25s}
-.sl-dots button[aria-current="true"]{width:28px;background:var(--accent)}
+.srow{flex:0 0 calc((100% - 40px)/3);min-height:0;scroll-snap-align:start;display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding:14px;border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 62%,transparent);transition:border-color .25s}
+.srow:hover{border-color:var(--accent)}
+.srow .art{height:100%;min-height:0}
 .tx{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:6px 8px 4px 0}
 .tx h3{font-size:22px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
@@ -212,7 +206,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
 
 /* responsive */
 @media(max-width:1060px){
- .hero,.split{grid-template-columns:1fr}.split{gap:48px}.lead{min-height:460px}
+ .hero,.split{grid-template-columns:1fr}.split{gap:48px}.lead{min-height:460px}.side{min-height:0;height:520px}
  .rail{grid-template-columns:1fr 1fr;align-items:start}
  .grid4{grid-template-columns:repeat(2,1fr)}.slider{grid-auto-columns:calc((100% - 24px)/2)}
 }
@@ -223,7 +217,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
  section{margin-top:48px}#latest{margin-top:72px}#ai{padding:32px 0 48px}#featured{padding:30px 0 48px}
  .ttl{gap:14px}.trend{flex-direction:column;align-items:flex-start;gap:12px}.tags{width:100%;padding:10px}.tags a{padding:8px 20px}
  .lead{min-height:420px;border-radius:24px}.glass{left:12px;right:12px;bottom:12px;padding:20px}
- .sl-slide{padding:10px;border-radius:22px}.sl-slide .art{min-height:210px}.sl-slide .tx h3{font-size:19px}.tx h3{font-size:16.5px}
+ .side{min-height:0;height:400px}.sl-track{gap:14px}.srow{flex-basis:calc((100% - 28px)/3);grid-template-columns:112px minmax(0,1fr);gap:14px;padding:10px;border-radius:20px}.tx h3{font-size:16.5px}
  .row{grid-template-columns:minmax(0,1fr) 108px;gap:14px;padding:14px;border-radius:20px;margin-bottom:18px}.row .art{aspect-ratio:1}.row h3{font-size:16.5px}
  .group{padding-left:20px}.when::before{left:-21.5px}
  .rail,.grid4{grid-template-columns:1fr}.grid4{gap:16px}.head{flex-wrap:wrap;row-gap:6px}.head h2{font-size:26px}.head a{font-size:14px;white-space:nowrap}.slider-nav{display:none}
@@ -446,25 +440,21 @@ if (FEATURED.length) {
   const [lead, ...rest] = FEATURED;
   $('#featGrid').innerHTML =
     `<a class="post lead" href="${link(lead)}">${art(lead)}<span class="glass"><h3>${esc(lead.title)}</h3><span class="by2"><b>${by(lead)}</b><i>${ago(lead)}</i></span></span></a>` +
-    `<div class="side"><div class="sl-track" id="slTrack">${rest.map(p=>`<a class="post sl-slide" href="${link(p)}">${art(p)}<span class="tx"><h3>${esc(p.title)}</h3><span class="by2"><b>${by(p)}</b><i>${ago(p)}</i></span></span></a>`).join('')}</div>`+
-    `<div class="sl-ctl"><div class="sl-dots" id="slDots">${rest.map((_,n)=>`<button aria-label="Go to story ${n+1}"${n?'':' aria-current="true"'} data-i="${n}"></button>`).join('')}</div>`+
-    `<div class="slider-nav"><button id="slPrev" aria-label="Previous story"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="slNext" aria-label="Next story"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div>`;
+    `<div class="side"><div class="sl-track" id="slTrack">${rest.map(p=>`<a class="post srow" href="${link(p)}">${art(p)}<span class="tx"><h3>${esc(p.title)}</h3><span class="by2"><b>${by(p)}</b><i>${ago(p)}</i></span></span></a>`).join('')}</div></div>`;
   (function(){
-    const tr=$('#slTrack'), dots=[...document.querySelectorAll('#slDots button')], n=dots.length;
-    const step=()=>{const f=tr.firstElementChild; return f ? f.getBoundingClientRect().width + (parseFloat(getComputedStyle(tr).columnGap)||0) : tr.clientWidth};
-    const cur=()=>Math.min(n-1,Math.max(0,Math.round(tr.scrollLeft/step())));
-    const go=i=>tr.scrollTo({left:((i%n)+n)%n*step(),behavior:'smooth'});
-    tr.addEventListener('scroll',()=>{const c=cur();dots.forEach((d,k)=>k===c?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'))},{passive:true});
-    dots.forEach(d=>d.onclick=()=>go(+d.dataset.i));
-    $('#slPrev').onclick=()=>go(cur()-1);
-    $('#slNext').onclick=()=>go(cur()+1);
-    if(n<2){$('.sl-ctl').hidden=true;return}
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    let t=setInterval(()=>go(cur()+1),6000);
-    const side=$('.side');
-    side.addEventListener('mouseenter',()=>clearInterval(t));
-    side.addEventListener('mouseleave',()=>{clearInterval(t);t=setInterval(()=>go(cur()+1),6000)});
-    side.addEventListener('focusin',()=>clearInterval(t));
+    const tr=$('#slTrack'), rows=tr.children;
+    if(rows.length<4||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const step=()=>rows[1].offsetTop-rows[0].offsetTop;
+    const tick=()=>{
+      if(tr.scrollTop+tr.clientHeight>=tr.scrollHeight-4) tr.scrollTo({top:0,behavior:'smooth'});
+      else tr.scrollBy({top:step(),behavior:'smooth'});
+    };
+    let t=setInterval(tick,3500);
+    const stop=()=>clearInterval(t), start=()=>{clearInterval(t);t=setInterval(tick,3500)};
+    tr.addEventListener('mouseenter',stop);
+    tr.addEventListener('mouseleave',start);
+    tr.addEventListener('focusin',stop);
+    tr.addEventListener('focusout',start);
   })();
 } else {
   $('#featGrid').style.display = 'block';

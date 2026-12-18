@@ -411,4 +411,14 @@ const ARTICLES = [
   featured: false,
   trending: 1
 },
+{
+  slug: "oneplus-16-oneplus-17-india-launch-rumour",
+  date: "2026-12-18",
+  category: "Tech",
+  title: "OnePlus 16 and OnePlus 17 May Skip India: What the Latest Report Says",
+  summary: "Tipster Yogesh Brar claims OnePlus may skip India launches for both the OnePlus 16 and OnePlus 17. Earlier reports suggested India software testing and launch discussions, while OnePlus has yet to confirm its plans. Here is what is known so far.",
+  image: "images/oneplus-16-oneplus-17-india-launch-rumour/cover.png",
+  featured: true,
+  trending: 0
+},
 ];

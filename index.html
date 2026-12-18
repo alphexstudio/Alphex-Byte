@@ -97,19 +97,12 @@ section{margin-top:64px}
 .lead .art{position:absolute;inset:0;border-radius:0}
 .glass{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:26px 28px;border-radius:22px;color:var(--text);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .glass h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:16px;text-wrap:balance}
-.side{position:relative;isolation:isolate;min-width:0;min-height:560px;display:flex;flex-direction:column;padding:24px 20px 10px;border-radius:28px;overflow:hidden;
-  background:linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.16));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
-  border:1px solid rgba(255,255,255,.6);box-shadow:0 30px 60px -34px rgba(70,50,160,.45),inset 0 1px 0 rgba(255,255,255,.7)}
-.side::before,.side::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(34px)}
-.side::before{width:340px;height:340px;left:-90px;top:-80px;background:radial-gradient(closest-side,rgba(255,160,205,.6),transparent);animation:smokeA 15s ease-in-out infinite alternate}
-.side::after{width:380px;height:380px;right:-110px;bottom:-100px;background:radial-gradient(closest-side,rgba(120,140,255,.55),transparent);animation:smokeB 19s ease-in-out infinite alternate}
-@keyframes smokeA{to{transform:translate(70px,60px) scale(1.25)}}
-@keyframes smokeB{to{transform:translate(-60px,-50px) scale(1.2)}}
-:root[data-theme="dark"] .side{background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-color:rgba(255,255,255,.12);box-shadow:0 30px 60px -34px #000,inset 0 1px 0 rgba(255,255,255,.1)}
-:root[data-theme="dark"] .side::before{background:radial-gradient(closest-side,rgba(255,90,170,.32),transparent)}
-:root[data-theme="dark"] .side::after{background:radial-gradient(closest-side,rgba(80,120,255,.36),transparent)}
+.side{position:relative;min-width:0;min-height:560px;display:flex;flex-direction:column;padding:24px 20px 10px;border-radius:28px;overflow:hidden;
+  background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
 .sm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 16px;margin-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
-.sm-head h4{font-size:20px;font-weight:500;letter-spacing:-.02em}
+.sm-head h4{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.sm-head h4 i{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 1.8s infinite}
 .sl-wrap{position:relative;flex:1;min-height:0}
 .sl-track{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
 .srow{flex:0 0 calc(100%/3);min-height:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;padding:10px 8px;border-radius:20px;transition:background .25s}
@@ -458,7 +451,7 @@ if (FEATURED.length) {
   const [lead, ...rest] = FEATURED;
   $('#featGrid').innerHTML =
     `<a class="post lead" href="${link(lead)}">${art(lead)}<span class="glass"><h3>${esc(lead.title)}</h3><span class="by2"><b>${by(lead)}</b><i>${ago(lead)}</i></span></span></a>` +
-    `<div class="side"><div class="sm-head"><h4>Byte news</h4></div><div class="sl-wrap"><div class="sl-track" id="slTrack">${rest.slice(0,3).map(p=>`<a class="post srow" href="${link(p)}">${art(p)}<span class="tx"><span class="eyebrow">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><span class="meta"><b>${by(p)}</b><u></u>${ago(p)}</span></span></a>`).join('')}</div></div></div>`;
+    `<div class="side"><div class="sm-head"><h4><i></i>Byte news</h4></div><div class="sl-wrap"><div class="sl-track" id="slTrack">${rest.slice(0,3).map(p=>`<a class="post srow" href="${link(p)}">${art(p)}<span class="tx"><span class="eyebrow">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><span class="meta"><b>${by(p)}</b><u></u>${ago(p)}</span></span></a>`).join('')}</div></div></div>`;
 
 } else {
   $('#featGrid').style.display = 'block';

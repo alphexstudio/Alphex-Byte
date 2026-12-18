@@ -421,4 +421,14 @@ const ARTICLES = [
   featured: true,
   trending: 0
 },
+{
+  slug: "galaxy-s27-series-may-miss-lpddr6-ufs-5-0-ice-universe",
+  date: "2026-12-18",
+  category: "Gadgets",
+  title: "Samsung Galaxy S27 Ultra May Miss Two Major Hardware Upgrades, Leak Claims",
+  summary: "Ice Universe claims Samsung's entire Galaxy S27 lineup, including the Ultra, could miss LPDDR6 RAM and UFS 5.0 storage. The claim contradicts earlier reports of selective upgrades for premium variants.",
+  image: "images/galaxy-s27-series-may-miss-lpddr6-ufs-5-0-ice-universe/cover.png",
+  featured: true,
+  trending: 1
+}
 ];

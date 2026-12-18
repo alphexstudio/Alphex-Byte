@@ -97,18 +97,33 @@ section{margin-top:64px}
 .lead .art{position:absolute;inset:0;border-radius:0}
 .glass{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:26px 28px;border-radius:22px;color:var(--text);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .glass h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:16px;text-wrap:balance}
-.side{position:relative;min-width:0;min-height:560px}
-.sl-track{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent)}
+.side{position:relative;isolation:isolate;min-width:0;min-height:560px;display:flex;flex-direction:column;padding:24px 20px 10px;border-radius:28px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.16));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid rgba(255,255,255,.6);box-shadow:0 30px 60px -34px rgba(70,50,160,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+.side::before,.side::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(34px)}
+.side::before{width:340px;height:340px;left:-90px;top:-80px;background:radial-gradient(closest-side,rgba(255,160,205,.6),transparent);animation:smokeA 15s ease-in-out infinite alternate}
+.side::after{width:380px;height:380px;right:-110px;bottom:-100px;background:radial-gradient(closest-side,rgba(120,140,255,.55),transparent);animation:smokeB 19s ease-in-out infinite alternate}
+@keyframes smokeA{to{transform:translate(70px,60px) scale(1.25)}}
+@keyframes smokeB{to{transform:translate(-60px,-50px) scale(1.2)}}
+:root[data-theme="dark"] .side{background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-color:rgba(255,255,255,.12);box-shadow:0 30px 60px -34px #000,inset 0 1px 0 rgba(255,255,255,.1)}
+:root[data-theme="dark"] .side::before{background:radial-gradient(closest-side,rgba(255,90,170,.32),transparent)}
+:root[data-theme="dark"] .side::after{background:radial-gradient(closest-side,rgba(80,120,255,.36),transparent)}
+.sm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 16px;margin-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
+.sm-head h4{font-size:20px;font-weight:500;letter-spacing:-.02em}
+.sm-head span{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sm-head i{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:pulse 1.8s infinite}
+.sl-wrap{position:relative;flex:1;min-height:0}
+.sl-track{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
 .sl-track::-webkit-scrollbar{display:none}
-.srow{flex:0 0 calc(100%/3);min-height:0;scroll-snap-align:start;display:grid;grid-template-columns:56px minmax(0,1fr) 104px;gap:20px;align-items:center;padding:0 4px;border-bottom:1px solid color-mix(in srgb,var(--text) 13%,transparent)}
-.srow .no{font-size:34px;font-weight:300;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--faint);transition:color .25s}
-.srow .tx{justify-content:center;gap:8px;padding:0}
+.srow{flex:0 0 calc(100%/3);min-height:0;scroll-snap-align:start;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;padding:10px 8px;border-radius:20px;transition:background .25s}
+.srow:hover{background:rgba(255,255,255,.4)}
+:root[data-theme="dark"] .srow:hover{background:rgba(255,255,255,.07)}
+.srow .art{width:96px;height:96px;border-radius:18px}
+.srow .tx{justify-content:center;gap:6px;padding:0}
 .srow .eyebrow{font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.srow h3{font-size:21px;line-height:1.28;-webkit-line-clamp:3}
+.srow h3{font-size:18.5px;line-height:1.3;-webkit-line-clamp:3}
+.srow:hover h3{color:var(--accent)}
 .srow .meta b{font-weight:500;color:var(--text)}
-.srow .art{width:104px;height:104px;border-radius:20px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.srow:hover .no,.srow:hover h3{color:var(--accent)}
-.srow:hover .art{transform:translateY(-3px) rotate(-2deg)}
 .tx{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:6px 8px 4px 0}
 .tx h3{font-size:22px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
@@ -223,7 +238,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
  section{margin-top:48px}#latest{margin-top:72px}#ai{padding:32px 0 48px}#featured{padding:30px 0 48px}
  .ttl{gap:14px}.trend{flex-direction:column;align-items:flex-start;gap:12px}.tags{width:100%;padding:10px}.tags a{padding:8px 20px}
  .lead{min-height:420px;border-radius:24px}.glass{left:12px;right:12px;bottom:12px;padding:20px}
- .side{min-height:0;height:420px}.srow{grid-template-columns:30px minmax(0,1fr) 72px;gap:12px}.srow .no{font-size:22px}.srow h3{font-size:16.5px}.srow .art{width:72px;height:72px;border-radius:16px}
+ .side{min-height:0;height:500px;padding:18px 12px 6px;border-radius:24px}.srow{grid-template-columns:76px minmax(0,1fr);gap:14px}.srow h3{font-size:16px}.srow .art{width:76px;height:76px;border-radius:16px}
  .row{grid-template-columns:minmax(0,1fr) 108px;gap:14px;padding:14px;border-radius:20px;margin-bottom:18px}.row .art{aspect-ratio:1}.row h3{font-size:16.5px}
  .group{padding-left:20px}.when::before{left:-21.5px}
  .rail,.grid4{grid-template-columns:1fr}.grid4{gap:16px}.head{flex-wrap:wrap;row-gap:6px}.head h2{font-size:26px}.head a{font-size:14px;white-space:nowrap}.slider-nav{display:none}
@@ -446,7 +461,7 @@ if (FEATURED.length) {
   const [lead, ...rest] = FEATURED;
   $('#featGrid').innerHTML =
     `<a class="post lead" href="${link(lead)}">${art(lead)}<span class="glass"><h3>${esc(lead.title)}</h3><span class="by2"><b>${by(lead)}</b><i>${ago(lead)}</i></span></span></a>` +
-    `<div class="side"><div class="sl-track" id="slTrack">${rest.map((p,n)=>`<a class="post srow" href="${link(p)}"><span class="no">${String(n+2).padStart(2,'0')}</span><span class="tx"><span class="eyebrow">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><span class="meta"><b>${by(p)}</b><u></u>${ago(p)}</span></span>${art(p)}</a>`).join('')}</div></div>`;
+    `<div class="side"><div class="sm-head"><h4>Featured posts</h4><span><i></i>Live</span></div><div class="sl-wrap"><div class="sl-track" id="slTrack">${rest.map(p=>`<a class="post srow" href="${link(p)}">${art(p)}<span class="tx"><span class="eyebrow">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><span class="meta"><b>${by(p)}</b><u></u>${ago(p)}</span></span></a>`).join('')}</div></div></div>`;
   (function(){
     const tr=$('#slTrack'), rows=tr.children;
     if(rows.length<4||matchMedia('(prefers-reduced-motion:reduce)').matches) return;

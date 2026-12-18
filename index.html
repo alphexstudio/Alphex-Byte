@@ -461,7 +461,7 @@ if (FEATURED.length) {
   const [lead, ...rest] = FEATURED;
   $('#featGrid').innerHTML =
     `<a class="post lead" href="${link(lead)}">${art(lead)}<span class="glass"><h3>${esc(lead.title)}</h3><span class="by2"><b>${by(lead)}</b><i>${ago(lead)}</i></span></span></a>` +
-    `<div class="side"><div class="sm-head"><h4>Featured posts</h4><span><i></i>Live</span></div><div class="sl-wrap"><div class="sl-track" id="slTrack">${rest.map(p=>`<a class="post srow" href="${link(p)}">${art(p)}<span class="tx"><span class="eyebrow">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><span class="meta"><b>${by(p)}</b><u></u>${ago(p)}</span></span></a>`).join('')}</div></div></div>`;
+    `<div class="side"><div class="sm-head"><h4>Hot off the byte</h4><span><i></i>Live</span></div><div class="sl-wrap"><div class="sl-track" id="slTrack">${rest.map(p=>`<a class="post srow" href="${link(p)}">${art(p)}<span class="tx"><span class="eyebrow">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><span class="meta"><b>${by(p)}</b><u></u>${ago(p)}</span></span></a>`).join('')}</div></div></div>`;
   (function(){
     const tr=$('#slTrack'), rows=tr.children;
     if(rows.length<4||matchMedia('(prefers-reduced-motion:reduce)').matches) return;

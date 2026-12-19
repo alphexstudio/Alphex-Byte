@@ -36,7 +36,7 @@ const ago = p => {
   return day(p);
 };
 const meta = (p, extra) => esc(`${p.author || 'Alphex Byte'} · ${ago(p)}${extra ? ' · ' + extra : ''}`);
-const link = p => 'article.html?slug=' + encodeURIComponent(p.slug);
+const link = p => '/article?slug=' + encodeURIComponent(p.slug);
 const art = (p, alt = '', badge = '') => `<span class="art">${badge}<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[DEFAULT_ICON[p.cat]]}</svg>${p.image ? `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : ''}</span>`;
 const card = (p, badge = '') => `<a class="post card" href="${link(p)}">${art(p, '', badge)}<h3>${esc(p.title)}</h3></a>`;
 

@@ -448,7 +448,7 @@ const ARTICLES = [
   title: "Huawei Targets 2 Million AI Chips in 2027, but HBM Shortages Could Derail the Plan",
   summary: "Huawei is reportedly targeting more than 2 million AI-chip shipments in 2027. But limited high-bandwidth memory supplies and advanced chipmaking constraints could make the goal difficult to reach.",
   image: "images/huawei-2-million-ai-chips-2027-hbm-shortage/cover.png",
-  featured: true,
+  featured: false,
   trending: 4
 },
 {

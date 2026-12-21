@@ -487,7 +487,7 @@ const ARTICLES = [
   category: "Tech",
   title: "Lava Shark 3 5G launched in India With Vayu AI and 6,000mAh Battery",
   summary: "Lava's Shark 3 5G arrives at ₹13,999 with a 120Hz display, Unisoc T8200 chipset, Android 16-based Neo UI, Vayu AI and a 6,000mAh battery.",
-  image: "images/lava-shark-3-5g-india-launch/cover-lava-shark-3-5g.png",
+  image: "images/lava-shark-3-5g-india-launch/cover.png",
   featured: true,
   trending: 3,
   launch: true

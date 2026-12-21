@@ -503,4 +503,14 @@ const ARTICLES = [
   trending: 5,
   launch: true
 },
+{
+  slug: "samsung-galaxy-s27-fe-development-price-leak",
+  date: "2026-12-21",
+  category: "Tech",
+  title: "Samsung Galaxy S27 FE Development Begins Early, but Its Price Remains a Mystery",
+  summary: "A Samsung device carrying model number SM-S751U has reportedly appeared in customs records, hinting at early Galaxy S27 FE development. Here's what we know about its possible specifications, launch timeline and pricing.",
+  image: "images/samsung-galaxy-s27-fe-development-price-leak/cover.jpg",
+  featured: false,
+  trending: 1
+}
 ];

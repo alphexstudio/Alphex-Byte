@@ -183,6 +183,19 @@ section{margin-top:64px}
 .pager button[aria-current="page"]{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}
 .pager button:disabled{opacity:.35;cursor:default}
 .pager .gap{min-width:20px;text-align:center;color:var(--faint)}
+/* latest: editorial arrangement (lead + two-up + rows) */
+.lt-lead,.lt-duo .post{display:block;border:1px solid var(--line);border-radius:24px;padding:14px 14px 26px;background:var(--bg);transition:border-color .25s,box-shadow .3s}
+.lt-lead:hover,.lt-duo .post:hover{border-color:var(--accent);box-shadow:0 18px 40px -26px var(--brand)}
+.lt-lead{margin-bottom:26px}
+.lt-lead .art{aspect-ratio:16/9;border-radius:18px}
+.lt-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:44px}
+.lt-duo .art{aspect-ratio:16/10;border-radius:18px}
+.lt-b{display:flex;flex-direction:column;gap:12px;padding:20px 12px 0}
+.lt-lead h3{font-size:clamp(26px,2.8vw,34px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.lt-duo h3{font-size:20px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lt-lead:hover h3,.lt-duo .post:hover h3,.row:hover h3{color:var(--accent)}
+.sum{font-size:15.5px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.row .sum{-webkit-line-clamp:2;font-size:14.5px}
 /* cards */
 .band{margin-top:104px;padding:64px 0 48px;background:linear-gradient(180deg,var(--bg),var(--lav))}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -252,6 +265,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
  .side{min-height:0;height:500px;padding:18px 12px 6px;border-radius:24px}.srow{grid-template-columns:76px minmax(0,1fr);gap:14px}.srow h3{font-size:16px}.srow .art{width:76px;height:76px;border-radius:16px}
  .row{grid-template-columns:minmax(0,1fr) 108px;gap:14px;padding:14px;border-radius:20px;margin-bottom:18px}.row .art{aspect-ratio:1}.row h3{font-size:16.5px}
  .group{padding-left:20px}.when::before{left:-21.5px}
+ .lt-duo{grid-template-columns:1fr;gap:16px;margin-bottom:32px}.lt-lead,.lt-duo .post{border-radius:20px;padding:10px 10px 22px}.row .sum{display:none}
  .rail,.grid4{grid-template-columns:1fr}.grid4{gap:16px}.head{flex-wrap:wrap;row-gap:6px}.head h2{font-size:26px}.head a{font-size:14px;white-space:nowrap}.slider-nav{display:none}
  .card{padding:10px 10px 20px;border-radius:22px}.card h3{font-size:17px;padding:14px 6px 0}.slider{grid-auto-columns:86%;gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
  .band{margin-top:72px;padding:44px 0 32px}
@@ -515,7 +529,7 @@ function drawTabs(){
 $('#tabs').onclick = e => { const b=e.target.closest('[data-tab]'); if(!b) return; tabNow=b.dataset.tab; drawTabs(); };
 drawTabs();
 /* Latest feed with topic filters and pagination */
-const PER_PAGE = 6;
+const PER_PAGE = 9;
 let filter='All', page=1;
 function pageList(current,total){
   if(total<=7) return Array.from({length:total},(_,i)=>i+1);
@@ -527,9 +541,18 @@ function renderFeed(){
   const list = POSTS.filter(p=>filter==='All'||p.cat===filter);
   const total = Math.max(1,Math.ceil(list.length/PER_PAGE));
   page = Math.min(Math.max(page,1),total);
+  let items = list.slice((page-1)*PER_PAGE,page*PER_PAGE), top = '';
+  const sm = p => p.summary ? `<p class="sum">${esc(p.summary)}</p>` : '';
+  const mt = p => `<span class="meta"><b>${by(p)}</b><u></u>${p.cat}<u></u>${ago(p)}</span>`;
+  if (page === 1 && items.length) {
+    const lead = items[0], duo = items.slice(1,3);
+    top += `<a class="post lt-lead" href="${link(lead)}">${art(lead)}<span class="lt-b"><h3>${esc(lead.title)}</h3>${sm(lead)}${mt(lead)}</span></a>`;
+    if (duo.length) top += `<div class="lt-duo">${duo.map(p=>`<a class="post" href="${link(p)}">${art(p)}<span class="lt-b"><h3>${esc(p.title)}</h3>${mt(p)}</span></a>`).join('')}</div>`;
+    items = items.slice(3);
+  }
   const groups = [];
-  list.slice((page-1)*PER_PAGE,page*PER_PAGE).forEach(p=>{ const k=ago(p); let g=groups.find(x=>x.k===k); if(!g) groups.push(g={k,l:[]}); g.l.push(p); });
-  $('#feed').innerHTML = groups.map(g=>`<div class="group"><h3 class="when">${esc(g.k)}</h3>${g.l.map(p=>`<a class="post row" href="${link(p)}"><span class="tx"><h3>${esc(p.title)}</h3><span class="meta"><b>${by(p)}</b><u></u>${p.cat}</span></span>${art(p)}</a>`).join('')}</div>`).join('') || '<p class="empty">No stories in this topic yet.</p>';
+  items.forEach(p=>{ const k=ago(p); let g=groups.find(x=>x.k===k); if(!g) groups.push(g={k,l:[]}); g.l.push(p); });
+  $('#feed').innerHTML = top + groups.map(g=>`<div class="group"><h3 class="when">${esc(g.k)}</h3>${g.l.map(p=>`<a class="post row" href="${link(p)}"><span class="tx"><h3>${esc(p.title)}</h3>${sm(p)}<span class="meta"><b>${by(p)}</b><u></u>${p.cat}</span></span>${art(p)}</a>`).join('')}</div>`).join('') || '<p class="empty">No stories in this topic yet.</p>';
   $('#pager').hidden = total<2;
   $('#pager').innerHTML =
     `<button data-page="${page-1}" aria-label="Previous page"${page===1?' disabled':''}>‹</button>`+

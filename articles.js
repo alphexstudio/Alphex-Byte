@@ -461,4 +461,14 @@ const ARTICLES = [
   featured: true,
   trending: 3
 },
+{
+  slug: "qualcomm-next-snapdragon-sm8a75-64-bit-memory-bus",
+  date: "2026-12-21",
+  category: "Tech",
+  title: "Qualcomm’s Next Snapdragon Could Keep a 64-Bit Memory Bus",
+  summary: "Qualcomm’s upcoming SM8A75 flagship chip may retain a 64-bit LPDDR5X interface, limiting peak memory bandwidth to 84.8 GB/s despite a reported 32GB RAM capacity.",
+  image: "images/qualcomm-next-snapdragon-sm8a75-64-bit-memory-bus/cover.png",
+  featured: false,
+  trending: 4
+},
 ];

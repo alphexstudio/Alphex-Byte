@@ -313,6 +313,9 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
 .ed-line{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
 .ed-line h3{font-size:21px}
 @media(max-width:600px){.ed-pair{grid-template-columns:1fr}.ed-half+.ed-half{padding:24px 0;border-left:0;border-top:1px solid var(--line)}.ed-half{padding:24px 0}.ed-line{grid-template-columns:104px minmax(0,1fr);gap:14px}.ed-line .art{aspect-ratio:1}.ed-line h3{font-size:16.5px}}
+/* in-feed ad */
+.feed-ad{padding:22px 0;border-bottom:1px solid var(--line);min-width:0}
+.feed-ad:has(ins[data-ad-status="unfilled"]){display:none}
 /* cinema ad */
 .promo{display:block;position:relative;width:100%;max-width:380px;justify-self:center;border-radius:12px;overflow:hidden}
 .promo img{display:block;width:100%;height:auto}
@@ -531,6 +534,13 @@ const trend = POSTS.filter(p=>p.trending).sort((a,b)=>a.trending-b.trending).sli
 fillSection('#trending', trend, trend.map(mini).join(''), 'Nothing trending yet.');
 /* Latest feed with topic filters and pagination */
 const PER_PAGE = 6;
+const AD_AFTER = [3]; // show an ad after these story numbers on each page, e.g. [2, 4]
+const FEED_AD = `<div class="feed-ad"><ins class="adsbygoogle"
+  style="display:block"
+  data-ad-format="fluid"
+  data-ad-layout-key="-fg-3b+e9-84-tr"
+  data-ad-client="ca-pub-6628755152175236"
+  data-ad-slot="3967091047"></ins></div>`;
 let filter='All', page=1;
 function pageList(current,total){
   if(total<=7) return Array.from({length:total},(_,i)=>i+1);
@@ -543,7 +553,11 @@ function renderFeed(){
   const total = Math.max(1,Math.ceil(list.length/PER_PAGE));
   page = Math.min(Math.max(page,1),total);
   const story = (p,type) => `<a class="post ed ${type}" href="${link(p)}">${art(p)}<span class="ed-tx"><span class="ed-cat">${p.cat}</span><h3>${esc(p.title)}</h3>${type==='ed-lead'&&(p.excerpt||p.description)?`<p>${esc(p.excerpt||p.description)}</p>`:''}<span class="meta">${by(p)}<u></u>${esc(ago(p))}</span></span></a>`;
-  $('#feed').innerHTML = list.slice((page-1)*PER_PAGE,page*PER_PAGE).map(p=>story(p,'ed-line')).join('') || '<p class="empty">No stories in this topic yet.</p>';
+  $('#feed').innerHTML = list.slice((page-1)*PER_PAGE,page*PER_PAGE).map((p,i,shown)=>story(p,'ed-line') + (AD_AFTER.includes(i+1) && i<shown.length-1 ? FEED_AD : '')).join('') || '<p class="empty">No stories in this topic yet.</p>';
+  // Scripts added through innerHTML don't run, so request each ad here
+  $('#feed').querySelectorAll('ins.adsbygoogle').forEach(() => {
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  });
   $('#pager').hidden = total<2;
   $('#pager').innerHTML =
     `<button data-page="${page-1}" aria-label="Previous page"${page===1?' disabled':''}>‹</button>`+

@@ -306,6 +306,7 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
 .ed-pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
 .ed-half{padding:28px 24px 28px 0}.ed-half+.ed-half{padding:28px 0 28px 24px;border-left:1px solid var(--line)}
 .ed-half .art{margin-bottom:14px}.ed-half h3{font-size:21px}
+.ed-line:first-child{padding-top:0}
 .ed-line{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
 .ed-line h3{font-size:21px}
 @media(max-width:600px){.ed-pair{grid-template-columns:1fr}.ed-half+.ed-half{padding:24px 0;border-left:0;border-top:1px solid var(--line)}.ed-half{padding:24px 0}.ed-line{grid-template-columns:104px minmax(0,1fr);gap:14px}.ed-line .art{aspect-ratio:1}.ed-line h3{font-size:16.5px}}
@@ -543,10 +544,7 @@ function renderFeed(){
   const total = Math.max(1,Math.ceil(list.length/PER_PAGE));
   page = Math.min(Math.max(page,1),total);
   const story = (p,type) => `<a class="post ed ${type}" href="${link(p)}">${art(p)}<span class="ed-tx"><span class="ed-cat">${p.cat}</span><h3>${esc(p.title)}</h3>${type==='ed-lead'&&(p.excerpt||p.description)?`<p>${esc(p.excerpt||p.description)}</p>`:''}<span class="meta">${by(p)}<u></u>${esc(ago(p))}</span></span></a>`;
-  const [first,...rest] = list.slice((page-1)*PER_PAGE,page*PER_PAGE);
-  $('#feed').innerHTML = first
-    ? story(first,'ed-lead') + (rest.length?`<div class="ed-pair">${rest.slice(0,2).map(p=>story(p,'ed-half')).join('')}</div>`:'') + rest.slice(2).map(p=>story(p,'ed-line')).join('')
-    : '<p class="empty">No stories in this topic yet.</p>';
+  $('#feed').innerHTML = list.slice((page-1)*PER_PAGE,page*PER_PAGE).map(p=>story(p,'ed-line')).join('') || '<p class="empty">No stories in this topic yet.</p>';
   $('#pager').hidden = total<2;
   $('#pager').innerHTML =
     `<button data-page="${page-1}" aria-label="Previous page"${page===1?' disabled':''}>‹</button>`+

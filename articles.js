@@ -454,7 +454,7 @@ const ARTICLES = [
 {
   slug: "google-pixel-11a-specs-leak-tensor-g6-3300-nits",
   date: "2026-12-21",
-  category: "Gadgets",
+  category: "Tech",
   title: "Google Pixel 11a Leak Reveals Tensor G6, 3300-Nit Display and More",
   summary: "A retail display photographed at JB Hi-Fi in Australia reportedly reveals the Google Pixel 11a with Tensor G6, 8GB RAM, a brighter 6.3-inch display, an autofocus selfie camera and 36+ hours of battery life.",
   image: "images/google-pixel-11a-specs-leak-tensor-g6-3300-nits/cover.png",

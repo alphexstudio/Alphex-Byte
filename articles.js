@@ -492,4 +492,15 @@ const ARTICLES = [
   trending: 3,
   launch: true
 },
+{
+  slug: "infinix-inbook-air-i3-india-launch",
+  date: "2026-12-21",
+  category: "Tech",
+  title: "Infinix INBOOK Air i3 Launched in India: Price, Specs and Sale Date",
+  summary: "Infinix's new lightweight laptop brings a 13th Gen Intel Core i3 processor, 14-inch WUXGA display and 57Wh battery, with prices starting at Rs. 54,999.",
+  image: "images/infinix-inbook-air-i3-india-launch/cover.png",
+  featured: false,
+  trending: 5,
+  launch: true
+},
 ];

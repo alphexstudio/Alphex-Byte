@@ -26,15 +26,15 @@
   --ab-acc:var(--accent);
   --ab-line:color-mix(in srgb,var(--text) 12%,transparent);
   --ab-muted:color-mix(in srgb,var(--text) 62%,var(--bg));
-  --ab-navy:#5b1527;
-  --ab-sage-ink:#5b2330;
+  --ab-navy:#1a1a1d;
+  --ab-sage-ink:#1a1a1d;
   --ab-sum-bg:color-mix(in srgb,#ee1127 8%,var(--bg));
   --ab-sum-line:color-mix(in srgb,#ee1127 26%,var(--bg));
   --ab-tr-bg:var(--sage-soft);
   --ab-tr-line:var(--sage);
   margin:0;padding:0 0 64px;
 }
-[data-theme="dark"] .a-page{--ab-navy:#ffd5dc;--ab-sage-ink:#ffd9df}
+[data-theme="dark"] .a-page{--ab-navy:#f0f0f2;--ab-sage-ink:#f0f0f2}
 /* remove any top spacing the site stylesheet puts on <main> so the hero meets the navbar */
 main#top{padding-top:0!important;margin-top:0!important}
 
@@ -69,11 +69,11 @@ main#top{padding-top:0!important;margin-top:0!important}
 .ag-main{min-width:0}
 
 /* Highlights */
-.hl{background:var(--ab-sum-bg);border:1px solid var(--ab-sum-line);border-radius:22px;padding:28px 30px;margin:0 0 32px}
-.hl h2{margin:0 0 14px;font-size:1.6rem;line-height:1.2;font-weight:500;color:var(--text)}
+.hl{background:#ee1127;border:0;border-radius:22px;padding:28px 30px;margin:0 0 32px}
+.hl h2{margin:0 0 14px;font-size:1.6rem;line-height:1.2;font-weight:500;color:#fff}
 .hl ul{margin:0;padding:0 0 0 22px;display:grid;gap:14px}
-.hl li{font-size:1.08rem;line-height:1.55;font-weight:500;color:var(--ab-navy)}
-.hl li::marker{color:var(--ab-navy)}
+.hl li{font-size:1.08rem;line-height:1.55;font-weight:500;color:#fff}
+.hl li::marker{color:#fff}
 
 /* Body */
 .a-page .a-body{max-width:none;padding:0;margin:0}

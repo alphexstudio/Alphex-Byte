@@ -471,4 +471,14 @@ const ARTICLES = [
   featured: false,
   trending: 4
 },
+{
+  slug: "nothing-cmf-seven-smartphones-2027-leak-model-numbers",
+  date: "2026-12-21",
+  category: "Tech",
+  title: "Nothing and CMF Could Launch Seven Smartphones in 2027, Leak Suggests",
+  summary: "A tipster has listed five Nothing and two CMF phone model numbers for 2027. A separate DevCheck listing also reveals possible entry-level specifications for the Nothing A036.",
+  image: "images/nothing-cmf-seven-smartphones-2027-leak-model-numbers/cover.png",
+  featured: false,
+  trending: 1
+},
 ];

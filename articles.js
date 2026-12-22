@@ -526,7 +526,7 @@ const ARTICLES = [
 {
   slug: "redmi-note-18-series-launched-china-10080mah-battery",
   date: "2026-12-22",
-  category: "Gadgets",
+  category: "Tech",
   title: "Redmi Note 18 Series Goes Official in China With Three New Smartphones",
   summary: "Xiaomi has launched the Redmi Note 18 series in China, led by the 10,080mAh Redmi Note 18 Pro Max. Here's a look at prices, specifications, charging trade-offs and India availability.",
   image: "images/redmi-note-18-series-launched-china-10080mah-battery/cover.webp",

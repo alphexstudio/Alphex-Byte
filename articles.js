@@ -520,7 +520,7 @@ const ARTICLES = [
   "title": "Samsung Exynos 2700 Goes Official: 2nm Chip, Xclipse 970 GPU and Galaxy S27 Details",
   "summary": "Samsung’s Exynos 2700 brings a second-generation 2nm process, a redesigned 10-core CPU, Xclipse 970 graphics and a new Side-by-Side package designed to improve thermal performance.",
   "image": "images/samsung-exynos-2700-2nm-chip-galaxy-s27-specifications/cover.webp",
-  "featured": true,
+  "featured": false,
   "trending": 2
 },
 ];

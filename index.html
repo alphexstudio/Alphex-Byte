@@ -313,6 +313,9 @@ dialog::backdrop{background:rgba(5,6,10,.45);-webkit-backdrop-filter:blur(6px);b
 .ed-line{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
 .ed-line h3{font-size:21px}
 @media(max-width:600px){.ed-pair{grid-template-columns:1fr}.ed-half+.ed-half{padding:24px 0;border-left:0;border-top:1px solid var(--line)}.ed-half{padding:24px 0}.ed-line{grid-template-columns:104px minmax(0,1fr);gap:14px}.ed-line .art{aspect-ratio:1}.ed-line h3{font-size:16.5px}}
+/* collapse the in-feed ad slot when AdSense has no ad to show */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+@media(max-width:760px){.pager{margin-top:16px}.feed .ed-line:last-child{border-bottom:0;padding-bottom:8px}}
 /* cinema ad */
 .promo{display:block;position:relative;width:100%;max-width:380px;justify-self:center;border-radius:12px;overflow:hidden}
 .promo img{display:block;width:100%;height:auto}
@@ -541,7 +544,7 @@ const mini = p => `<a class="post mini" href="${link(p)}">${art(p)}<span><h3>${e
 const trend = POSTS.filter(p=>p.trending).sort((a,b)=>a.trending-b.trending).slice(0,5);
 fillSection('#trending', trend, trend.map(mini).join(''), 'Nothing trending yet.');
 /* Latest feed with topic filters and pagination */
-const PER_PAGE = 6;
+const PER_PAGE = 10;
 let filter='All', page=1;
 function pageList(current,total){
   if(total<=7) return Array.from({length:total},(_,i)=>i+1);

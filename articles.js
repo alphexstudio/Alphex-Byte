@@ -540,7 +540,7 @@ const ARTICLES = [
   category: "Tech",
   title: "Nothing Phone (4c) Leak Reveals New Design Without Glyph Lights",
   summary: "A leaked image shows the rumoured Nothing Phone (4c) with a solid blue back and no Glyph lights. Here’s what we know about its expected specifications and India launch.",
-  image: "images/nothing-phone-4c-leak-india-launch/cover.png",
+  image: "images/nothing-phone-4c-leak-india-launch/cover.webp",
   featured: true,
   trending: 1
 },

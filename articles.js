@@ -564,4 +564,17 @@ const ARTICLES = [
   featured: false,
   trending: 6
 },
+   
+{
+  slug: "nubia-pad-se-10-1-launched-malaysia-4g-lte-keyboard-case",
+  date: "2026-12-26",
+  category: "Gadgets",
+  title: "nubia Pad SE 10.1 Launched With 4G LTE and Free Keyboard Case",
+  summary: "The nubia Pad SE 10.1 is now available to pre-order in Malaysia for RM 699. It features a 10.1-inch HD+ display, Unisoc T310, Android 16, a 6,500mAh battery and a bundled Bluetooth keyboard case.",
+  image: "images/nubia-pad-se-10-1-launched-malaysia-4g-lte-keyboard-case/cover.webp",
+  featured: true,
+  trending: 1,
+  launch: true
+},
+
 ];

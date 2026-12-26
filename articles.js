@@ -544,4 +544,14 @@ const ARTICLES = [
   featured: true,
   trending: 1
 },
+{
+  slug: "redmi-watch-6-lite-india-launch-january-5-2027",
+  date: "2026-12-26",
+  category: "Gadgets",
+  title: "Redmi Watch 6 Lite India Launch Set for January 5: Expected Specs and Price",
+  summary: "Redmi Watch 6 Lite will launch in India on January 5, 2027. Here are its expected specifications, AMOLED display, GPS features, battery life and price details.",
+  image: "images/redmi-watch-6-lite-india-launch-january-5-2027/cover.png",
+  featured: true,
+  trending: true
+},
 ];

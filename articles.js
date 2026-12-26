@@ -552,6 +552,16 @@ const ARTICLES = [
   summary: "Redmi Watch 6 Lite will launch in India on January 5, 2027. Here are its expected specifications, AMOLED display, GPS features, battery life and price details.",
   image: "images/redmi-watch-6-lite-india-launch-january-5-2027/cover.png",
   featured: true,
-  trending: true
+  trending: 2
+},
+{
+  slug: "samsung-galaxy-fit-4-retail-listing-leak-specs-price",
+  date: "2026-12-26",
+  category: "Gadgets",
+  title: "Samsung Galaxy Fit 4 Leak Reveals 1.7-inch AMOLED Display, 237mAh Battery and Price",
+  summary: "Samsung Galaxy Fit 4 has appeared in a retailer listing with a 1.7-inch AMOLED display, 237mAh battery and 5ATM rating. Here's a look at its leaked specifications, features and expected India price.",
+  image: "images/samsung-galaxy-fit-4-retail-listing-leak-specs-price/cover.png",
+  featured: true,
+  trending: 6
 },
 ];

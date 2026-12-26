@@ -572,9 +572,18 @@ const ARTICLES = [
   title: "nubia Pad SE 10.1 Launched With 4G LTE and Free Keyboard Case",
   summary: "The nubia Pad SE 10.1 is now available to pre-order in Malaysia for RM 699. It features a 10.1-inch HD+ display, Unisoc T310, Android 16, a 6,500mAh battery and a bundled Bluetooth keyboard case.",
   image: "images/nubia-pad-se-10-1-launched-malaysia-4g-lte-keyboard-case/cover.webp",
-  featured: true,
+  featured: false,
   trending: 1,
   launch: true
 },
-
+{
+  slug: "vivo-15000mah-battery-phone-2027",
+  date: "2026-12-26",
+  category: "Tech",
+  title: "Vivo Reportedly Developing a 15,000mAh Battery Smartphone for 2027",
+  summary: "Vivo is reportedly exploring a smartphone with a massive 15,000mAh battery for 2027. The rumoured device could push smartphone battery capacity to a new level, although its launch plans and specifications remain unconfirmed.",
+  image: "images/vivo-15000mah-battery-phone-2027/cover.webp",
+  featured: true,
+  trending: 2
+},
 ];

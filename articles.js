@@ -561,7 +561,7 @@ const ARTICLES = [
   title: "Samsung Galaxy Fit 4 Leak Reveals 1.7-inch AMOLED Display, 237mAh Battery and Price",
   summary: "Samsung Galaxy Fit 4 has appeared in a retailer listing with a 1.7-inch AMOLED display, 237mAh battery and 5ATM rating. Here's a look at its leaked specifications, features and expected India price.",
   image: "images/samsung-galaxy-fit-4-retail-listing-leak-specs-price/cover.png",
-  featured: true,
+  featured: false,
   trending: 6
 },
 ];

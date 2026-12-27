@@ -586,4 +586,14 @@ const ARTICLES = [
   featured: true,
   trending: 2
 },
+   {
+  slug: "iphone-18-18e-air-2-design-leak",
+  date: "2026-12-27",
+  category: "Gadgets",
+  title: "iPhone 18, 18e and Air 2 Dummy Images Reveal Major Camera Design Changes",
+  summary: "Fresh dummy-unit images offer an early look at the iPhone 18, iPhone 18e and iPhone Air 2. The standard models may share a cleaner rear design, while the Air 2 could gain a second camera.",
+  image: "images/iphone-18-18e-air-2-design-leak/cover.png",
+  featured: true,
+  trending: true
+},
 ];

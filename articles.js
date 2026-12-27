@@ -596,4 +596,14 @@ const ARTICLES = [
   featured: true,
   trending: true
 },
+{
+  slug: "iqoo-16r-china-launch-9100mah-battery-dimensity-9500m",
+  date: "2026-12-27",
+  category: "Gadgets",
+  title: "iQOO 16R Spotted Ahead of Launch With Dimensity 9500M and 9,100mAh Battery",
+  summary: "The iQOO 16R has appeared on a China Telecom listing with official-looking images, a Dimensity 9500M chipset, a 9,100mAh battery and 100W fast charging. The listing also points to a January 13 launch in China.",
+  image: "images/iqoo-16r-china-launch-9100mah-battery-dimensity-9500m/cover.webp",
+  featured: true,
+  trending: false
+},
 ];

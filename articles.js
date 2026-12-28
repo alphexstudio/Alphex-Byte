@@ -589,7 +589,7 @@ const ARTICLES = [
    {
   slug: "iphone-18-18e-air-2-design-leak",
   date: "2026-12-27",
-  category: "Gadgets",
+  category: "Tech",
   title: "iPhone 18, 18e and Air 2 Dummy Images Reveal Major Camera Design Changes",
   summary: "Fresh dummy-unit images offer an early look at the iPhone 18, iPhone 18e and iPhone Air 2. The standard models may share a cleaner rear design, while the Air 2 could gain a second camera.",
   image: "images/iphone-18-18e-air-2-design-leak/cover.png",
@@ -599,11 +599,21 @@ const ARTICLES = [
 {
   slug: "iqoo-16r-china-launch-9100mah-battery-dimensity-9500m",
   date: "2026-12-27",
-  category: "Gadgets",
+  category: "Tech",
   title: "iQOO 16R Spotted Ahead of Launch With Dimensity 9500M and 9,100mAh Battery",
   summary: "The iQOO 16R has appeared on a China Telecom listing with official-looking images, a Dimensity 9500M chipset, a 9,100mAh battery and 100W fast charging. The listing also points to a January 13 launch in China.",
   image: "images/iqoo-16r-china-launch-9100mah-battery-dimensity-9500m/cover.webp",
   featured: true,
   trending: false
+},
+{
+  slug: 'nothing-phone-4c-launched-india',
+  date: '2026-12-28',
+  category: 'Tech',
+  title: 'Nothing Phone (4c) Launched in India at ₹23,999: Price, Specs and Sale Date',
+  summary: 'Nothing Phone (4c) brings a distinctive new design, Dimensity 6300 chipset, 120Hz display and 5,200mAh battery to India. Check its price, specifications, features and sale date.',
+  image: 'images/nothing-phone-4c-launched-india/cover.png',
+  featured: true,
+  launch: true
 },
 ];

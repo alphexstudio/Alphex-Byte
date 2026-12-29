@@ -646,4 +646,14 @@ const ARTICLES = [
   featured: true,
   launch: false
 },
+{
+  slug: 'sk-hynix-hbm4e-8-high-32gb-mass-production',
+  date: '2026-12-29',
+  category: 'AI & Semiconductors',
+  title: 'SK hynix Starts HBM4E Mass Production With Over 16Gbps Per Pin for Next-Gen AI Systems',
+  summary: 'SK hynix has completed HBM4E development and started mass production of its 8-High 32GB AI memory stack. The company claims data rates above 16Gbps per pin and over 20% better power efficiency than HBM4, with production-grade units entering customer qualification.',
+  image: 'images/sk-hynix-hbm4e-8-high-32gb-mass-production/cover.png',
+  featured: true,
+  launch: false
+},
 ];

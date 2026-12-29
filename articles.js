@@ -636,4 +636,14 @@ const ARTICLES = [
   featured: true,
   launch: false
 },
+{
+  slug: 'samsung-isocell-hpu-200mp-camera-sensor',
+  date: '2026-12-29',
+  category: 'Technology',
+  title: 'Samsung Unveils Near-1-Inch 200MP Camera Sensor With 4x In-Sensor Zoom',
+  summary: 'Samsung’s ISOCELL HPU is a 200MP mobile image sensor with a 1/1.1-inch optical format, 0.7μm pixels, claimed 36% higher sensitivity than the ISOCELL HPC and continuous 4x in-sensor zoom. It has entered mass production.',
+  image: 'images/samsung-isocell-hpu-200mp-camera-sensor/cover.png',
+  featured: true,
+  launch: false
+},
 ];

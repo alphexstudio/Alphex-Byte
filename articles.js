@@ -616,4 +616,14 @@ const ARTICLES = [
   featured: true,
   launch: true
 },
+{
+  slug: 'meizu-ai-cube-january-6-launch',
+  date: '2026-12-29',
+  category: 'Gadgets',
+  title: 'Meizu AI Cube: Tiny 99g AI Companion With 4-Inch Display Set for January 6 Launch',
+  summary: 'Meizu’s pocket-sized AI Cube pairs a 4-inch square display with a 99g body and Flyme AIOS. Here is what we know about its AI features, 5G certification and January 6 launch.',
+  image: 'images/meizu-ai-cube-january-6-launch/cover.png',
+  featured: true,
+  launch: false
+},
 ];

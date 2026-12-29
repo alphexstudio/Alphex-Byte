@@ -1,0 +1,85 @@
+<!--
+ Copy this file and keep the filename aligned with the slug in articles.js.
+ Put images in images/sk-hynix-hbm4e-8-high-32gb-mass-production/
+-->
+<p>SK hynix has completed development of its next-generation HBM4E memory and started mass production of an eight-layer version designed for AI accelerators. Announced on December 27, the new stack combines 32GB of capacity with data rates exceeding 16Gbps per pin. The company also claims more than 20% better power efficiency than its previous-generation HBM4.</p>
+
+<p>The headline numbers are impressive, but the bigger story is what is happening behind the scenes. AI processors need memory that can feed them enormous amounts of data without wasting too much power. HBM4E is built for that job, and SK hynix is moving the 32GB version into production earlier than originally planned.</p>
+
+<h2>SK hynix HBM4E: Key specifications</h2>
+<table>
+  <thead>
+    <tr><th>Specification</th><th>HBM4E 8-High</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Memory type</td><td>High Bandwidth Memory (HBM4E)</td></tr>
+    <tr><td>Stack configuration</td><td>8-High (eight DRAM dies)</td></tr>
+    <tr><td>Total stack capacity</td><td>32GB</td></tr>
+    <tr><td>Capacity per DRAM die</td><td>32Gb</td></tr>
+    <tr><td>Data rate</td><td>More than 16Gbps per pin</td></tr>
+    <tr><td>Power efficiency</td><td>More than 20% better than HBM4 (SK hynix claim)</td></tr>
+    <tr><td>DRAM process</td><td>Sixth-generation 10nm-class (1c)</td></tr>
+    <tr><td>Base die</td><td>12nm</td></tr>
+    <tr><td>Packaging</td><td>Advanced MR-MUF</td></tr>
+    <tr><td>Production status</td><td>Mass production started; customer qualification units</td></tr>
+  </tbody>
+</table>
+
+<h2>Why HBM matters for AI accelerators</h2>
+<p>Training and running large AI models involves moving huge amounts of data between processors and memory. A powerful GPU or AI accelerator can only work efficiently if the memory beside it can keep supplying that data quickly. If memory cannot keep up, the processor may spend time waiting rather than doing useful computation.</p>
+
+<p>High Bandwidth Memory, or HBM, addresses this bottleneck by stacking DRAM dies vertically and connecting them through a wide interface. The finished memory stack is placed close to the processor in an advanced package. This arrangement provides much more data bandwidth in a compact footprint than conventional memory modules can typically offer.</p>
+
+<p>That is why HBM has become a critical component in modern AI infrastructure. The race is no longer only about building faster GPUs; memory bandwidth, capacity, power use and packaging are also becoming major parts of the equation.</p>
+
+<h2>Eight layers deliver 32GB of memory</h2>
+<p>The version entering mass production stacks eight DRAM dies, each with a density of 32 gigabits, to create a 32-gigabyte HBM4E package. It is important not to mix up the units: gigabits (Gb) describe the capacity of each individual die, while gigabytes (GB) describe the capacity of the complete stack. Eight 32Gb dies add up to 256Gb, equivalent to 32GB.</p>
+
+<p>The eight-layer product is notable because SK hynix had already begun sampling a taller 12-High, 48GB HBM4E configuration in June 2026. The company says customer requirements have shifted towards the eight-layer, 32GB option, so it prepared that version in parallel and brought its production schedule forward.</p>
+
+<figure>
+  <img src="images/sk-hynix-hbm4e-8-high-32gb-mass-production/photo-1.png" alt="Illustrative close-up render of an HBM4E high-bandwidth memory package" width="1600" height="900">
+  <figcaption>Illustrative HBM4E-style memory package. Image credit: AlphexByte.</figcaption>
+</figure>
+
+<h2>More than 16Gbps per pin: What does it mean?</h2>
+<p>SK hynix says the new HBM4E exceeds 16 gigabits per second per pin. In simple terms, each data connection can transfer more than 16 billion bits every second. HBM uses a very wide interface with thousands of connections working in parallel, which is how these memory stacks move large volumes of information to AI processors.</p>
+
+<p>The per-pin figure is a data rate, not the total bandwidth of an entire memory package or AI accelerator. Overall system performance also depends on the interface width, the number of memory stacks, the processor design and how efficiently the software uses the hardware.</p>
+
+<h2>Over 20% better power efficiency, according to SK hynix</h2>
+<p>Power consumption is a growing concern for AI data centres. Large accelerator systems contain many processors and memory stacks, and the electricity used by those components adds to both operating costs and cooling requirements.</p>
+
+<p>SK hynix says HBM4E improves power efficiency by more than 20% compared with HBM4. The company has not provided a detailed independent benchmark in the announcement, so this should be treated as a manufacturer-reported comparison rather than a result verified by third-party testing.</p>
+
+<p>If the improvement carries through to deployed systems, it could help data-centre operators move data with less energy. The actual benefit will depend on the workload, system configuration and how the memory is integrated into each accelerator platform.</p>
+
+<h2>Inside the package: 1c DRAM, a 12nm base die and MR-MUF</h2>
+<p>HBM4E combines three important pieces of technology. The DRAM dies use SK hynix's sixth-generation 10nm-class process, known as 1c. At the bottom of the stack sits a 12nm base die, which manages communication between the stacked memory dies and the host system.</p>
+
+<p>The package also uses Advanced Mass Reflow Molded Underfill, or MR-MUF. In this process, a protective material is introduced into the gaps between stacked chips and then cured. It helps support the stacked structure and manage the mechanical and thermal challenges that come with packing several memory dies so closely together.</p>
+
+<p>SK hynix says it selected the 12nm base-die process after weighing performance, quality and supply stability. Its position is that a proven manufacturing process, paired with its own design work, can deliver the required performance while keeping production dependable.</p>
+
+<h2>Mass production has started, but customer shipments are a separate milestone</h2>
+<p>There is an important detail behind the phrase “mass production”. SK hynix says it has started producing production-grade HBM4E units so multiple global customers can qualify them and optimise their systems around the memory. The company has not identified those customers or announced a date for large-scale commercial shipments.</p>
+
+<p>That distinction matters in the semiconductor industry. Memory can enter a production phase while customers are still testing it inside their accelerator platforms. Qualification checks compatibility, reliability and performance under the conditions expected in a finished product. Broader supply follows when those customers are ready and production is scaled to match demand.</p>
+
+<p>SK hynix says it will expand HBM4E volume in line with customer requirements. It also plans to offer both eight-layer and 12-layer standard configurations while working with customers on custom HBM products for specific AI systems.</p>
+
+<h2>What this means for the AI memory race</h2>
+<p>SK hynix's move adds pressure to an already competitive HBM market. The company is positioning the eight-layer 32GB product around a mix of speed, power efficiency and manufacturing readiness, rather than simply leading with the tallest possible stack.</p>
+
+<p>For AI hardware makers, the right memory configuration depends on more than capacity alone. Bandwidth, power draw, packaging, supply availability and the needs of a particular accelerator all matter. A 32GB stack may be a better fit for some systems, while larger 48GB configurations remain relevant for others.</p>
+
+<p>The next milestone to watch is customer qualification and the transition to volume shipments. SK hynix has reached an important production step, but the impact on upcoming AI accelerators will become clearer as customers complete validation and disclose their products.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://news.skhynix.com/en/mass-production-hbm4e/" target="_blank" rel="noopener">SK hynix Newsroom – HBM4E development and mass production announcement</a></li>
+  <li><a href="https://en.yna.co.kr/view/AEN20261227000500320" target="_blank" rel="noopener">Yonhap News Agency – SK hynix begins mass production of HBM4E</a></li>
+  <li><a href="https://www.thelec.net/news/articleView.html?idxno=16786" target="_blank" rel="noopener">The Elec – HBM4E production and customer qualification details</a></li>
+  <li><a href="https://www.reuters.com/world/asia-pacific/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-2026-12-27/" target="_blank" rel="noopener">Reuters – SK hynix starts HBM4E chip production</a></li>
+  <li><a href="https://www.tomshardware.com/pc-components/dram/sk-hynix-starts-hbm4e-mass-production-months-ahead-of-samsungs-reported-march-target-32gb-stacks-use-eight-dram-dies-instead-of-12-as-ai-chipmakers-chase-supply" target="_blank" rel="noopener">Tom's Hardware – HBM4E 8-High production and architecture</a></li>
+</ul>

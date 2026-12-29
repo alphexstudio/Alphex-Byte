@@ -626,4 +626,14 @@ const ARTICLES = [
   featured: false,
   launch: false
 },
+{
+  slug: 'vivo-t6-lite-5g-india-teaser',
+  date: '2026-12-29',
+  category: 'Tech',
+  title: 'Vivo T6 Lite 5G Teased in India With 6,500mAh Battery; More Details on December 31',
+  summary: 'Vivo has teased the T6 Lite 5G on Flipkart with a confirmed 6,500mAh battery. Here is what is known about its India availability, expected specifications and December 31 reveal.',
+  image: 'images/vivo-t6-lite-5g-india-teaser/cover.png',
+  featured: true,
+  launch: false
+},
 ];

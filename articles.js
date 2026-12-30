@@ -660,7 +660,7 @@ const ARTICLES = [
   slug: 'iphone-20-samsung-m17-oled-upgrade',
   date: '2026-12-30',
   category: 'Tech',
-  title: "iPhone 20 Could Get a Major OLED Upgrade as Apple's M17 Materials Get Initial Approval",
+  title: "Apple’s iPhone 20 Could Get Its Biggest OLED Upgrade Yet With Samsung’s New M17 Technology",
   summary: "Apple has reportedly given initial approval to Samsung Display's next-generation M17 OLED materials for its 20th-anniversary iPhone. The new green-emitting technology could deliver more precise colours, but final panel approval and iPhone specifications remain unconfirmed.",
   image: 'images/iphone-20-samsung-m17-oled-upgrade/cover.png',
   featured: true,

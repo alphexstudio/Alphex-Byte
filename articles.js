@@ -670,7 +670,7 @@ const ARTICLES = [
   slug: 'india-smartphone-market-2026-vivo-vs-samsung-market-share-explained',
   date: '2027-01-01',
   category: 'Tech',
-  title: "Vivo vs Samsung: Who Really Led India's Smartphone Market in 2026?",
+  title: "India’s Smartphone Race in 2026: Vivo Leads as Xiaomi and Realme Chase",
   summary: "A viral graphic claims to show India's best-selling smartphone brands in 2026, but its figures mix up web usage and sales. Here's what Statcounter and Omdia's latest data actually show.",
   image: 'images/india-smartphone-market-2026-vivo-vs-samsung-market-share-explained/cover.png',
   featured: false,

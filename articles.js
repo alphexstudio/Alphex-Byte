@@ -676,4 +676,14 @@ const ARTICLES = [
   featured: false,
   launch: false
 },
+{
+  slug: 'oppo-find-x10-pro-max-phone-of-the-year-2026',
+  date: '2027-01-01',
+  category: 'Tech',
+  title: 'Why the OPPO Find X10 Pro Max Is Our Phone of the Year 2026',
+  summary: 'From its triple 200MP Hasselblad camera system and 8,000mAh battery to its powerful Dimensity 9600 Pro chipset, discover why we selected the OPPO Find X10 Pro Max as our Phone of the Year 2026.',
+  image: 'images/oppo-find-x10-pro-max-phone-of-the-year-2026/photo-1.png',
+  featured: true,
+  launch: false
+},
 ];

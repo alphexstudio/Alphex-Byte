@@ -696,5 +696,15 @@ const ARTICLES = [
   featured: true,
   launch: false
 },
+{
+  slug: "upcoming-smartphones-india-2027",
+  date: "2027-01-02",
+  category: "Smartphones",
+  title: "Upcoming Smartphones in India 2027: Xiaomi 18 Pro, iQOO 16, OPPO Reno 17 and More",
+  summary: "2027 is starting with a wave of smartphone launches in India. Check out upcoming phones from Xiaomi, iQOO, OPPO, Vivo, Redmi, Samsung and Apple, along with their expected launch dates and key specifications.",
+  image: "images/upcoming-smartphones-india-2027/cover.png",
+  featured: true,
+  launch: false
+},
 
 ];

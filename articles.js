@@ -685,5 +685,16 @@ const ARTICLES = [
   image: 'images/oppo-find-x10-pro-max-phone-of-the-year-2026/photo-1.png',
   featured: true,
   launch: false
+},  
+{
+  slug: 'vivo-x500-pro-max-vs-oppo-find-x10-pro-max-dxomark-camera-ranking',
+  date: '2027-01-02',
+  category: 'Tech',
+  title: 'Vivo X500 Pro Max Edges Oppo Find X10 Pro Max in DxOMark Camera Rankings',
+  summary: 'Vivo X500 Pro Max scores 170 points in DxOMark camera rankings, narrowly beating Oppo Find X10 Pro Max at 169. Explore their photography and video performance, camera scores and key differences.',
+  image: 'images/vivo-x500-pro-max-vs-oppo-find-x10-pro-max-dxomark-camera-ranking/cover.png',
+  featured: true,
+  launch: false
 },
+
 ];

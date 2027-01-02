@@ -706,5 +706,14 @@ const ARTICLES = [
   featured: true,
   launch: false
 },
-
+{
+  slug: "samsung-galaxy-s27-pro-leaks",
+  date: "2027-01-02",
+  category: "Smartphones",
+  title: "Samsung Galaxy S27 Pro: Ultra-Level Features in a Smaller Phone?",
+  summary: "Samsung could expand its Galaxy S27 lineup with a new Pro model featuring a 6.5-inch display, reported 200MP camera and 5,200mAh battery. Here's what the leaks suggest.",
+  image: "images/samsung-galaxy-s27-pro-leaks/cover.png",
+  featured: true,
+  launch: false
+},
 ];
